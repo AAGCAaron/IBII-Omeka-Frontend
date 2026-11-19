@@ -41,12 +41,13 @@ IBII-Omeka-Frontend/
 │   │   ├── bootstrap-5.3.8-dist/
 │   │   ├── bootstrap-icons-1.13.1/
 │   │   ├── pdfjs/                #   Instalado en el servidor (vendor/pdfjs/)
-│   │   └── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
+│   │   ├── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
+│   │   └── papiit-difusion/      #   Iconos de subsecciones de Difusión (PENDIENTE de instalar en el servidor)
 │   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
 │
 ├── design/                       # Insumos originales de diseño (NO se publican tal cual)
 │   ├── papiit-2026/              #   PDF maestro, SVG de Illustrator, fuentes y plan de animación
-│   └── iconos-extras/            #   Iconos adicionales entregados por diseño (sin usar aún)
+│   └── iconos-extras/            #   Iconos y paleta de Difusión entregados por diseño (origen de papiit-difusion/)
 │
 ├── docs/                         # Documentación
 │   ├── actualizacion Iconos.md   #   Entregable: rediseño de iconos/Hero 2026 y despliegue al servidor

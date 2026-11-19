@@ -315,3 +315,37 @@ body:has(.papiit-theme-wrapper) { overflow-x: clip; }
 - Después, ocupa todo el ancho, sin barra horizontal.
 
 > En la vista local sin Omeka (abriendo los HTML de `src/`) el ajuste no tiene efecto visible, porque no existe el contenedor de Lively. Solo se nota en el sitio real.
+
+---
+
+## 12. Iconos y colores de Difusión y Divulgación («iconos extras» de la diseñadora)
+
+**Insumo:** `design/iconos-extras/`. Son 16 SVG: 15 iconos y 1 muestra de la paleta. Según la diseñadora, **los colores son definitivos** y los iconos todavía pueden cambiar.
+
+**Paleta (Pantone → HEX), una por subsección de la página de Difusión:**
+
+| Subsección | Pantone | Color |
+| :--- | :--- | :--- |
+| Blogs, Wikis y Sitios Web | P120-16U | `#00546C` |
+| Ponencias | P34-16U `#D3530F` → **cambiado a rojo YouTube `#D32F2F`** por decisión del usuario | `#D32F2F` |
+| Presentaciones de Libro | P11-16U | `#B08900` |
+| Podcast | P3282C | `#00837B` |
+| Glosarios | P3965C | `#EDDB00` |
+| Bibliografías | P47-8U | `#91230D` |
+
+**Qué se hizo:**
+1. **Optimización.** Cada SVG traía un PNG incrustado solo para la sombra (150 KB–1 MB). Se extrajo únicamente el dibujo vectorial, sin el fondo gris ni el PNG, y la sombra se recreó con CSS. Resultado: 15 iconos de 0.5 a 4 KB en `assets/vendor/papiit-difusion/` (6 `seccion_*.svg` y 9 `tarjeta_*.svg`).
+2. **Cajas de subsección.** Las 6 cajas de 250×120 px, que tenían estilos en línea y un icono de Bootstrap semitransparente, ahora usan el color de la diseñadora con su icono, una sombra y una franja diagonal sutil (`.papiit-section-badge`).
+3. **Títulos.** Cada `h2` de subsección lleva un filete lateral del mismo color.
+4. **Portadas de las 14 tarjetas.** Los degradados genéricos (naranja, rojo, gris, verde, azul, violeta) se sustituyeron por el estilo de la diseñadora: fondo gris `#EDEDED`, icono a color con sombra, etiqueta en Antonio Bold, borde inferior y una esquina triangular del color de la subsección. El icono se agranda ligeramente al pasar el cursor por la tarjeta.
+5. **Legibilidad.** En Glosarios, el texto de la etiqueta usa un tono oliva oscuro (`#7A7100`), porque el amarillo sobre gris no se lee. El icono y la caja conservan el amarillo exacto.
+6. **Sin cambios:** los textos, los enlaces y los botones de acción (YouTube en rojo, Spotify en verde, etc.).
+
+**Ajuste posterior: iconos de sección sin recuadro.** Los 6 `seccion_*.svg` traían su propio cuadrado de color detrás del dibujo. Puestos dentro de la caja de color de cada subsección, se veía un **doble fondo**. Se eliminó ese cuadrado y el icono quedó en blanco puro (`#FFFFFF`) sobre el color de la caja. Además, el icono se agrandó de 92 a 104 px y, en Glosarios (blanco sobre amarillo), se reforzó la sombra para que el icono se lea. Los 9 iconos de tarjeta no tenían recuadro y no cambiaron.
+
+**Ajuste posterior: Ponencias en rojo con el icono de YouTube.** A petición del usuario, las 6 tarjetas de Ponencias usan el **estilo nuevo** de las demás islas (fondo gris `#EDEDED`, etiqueta en Antonio, borde inferior y esquina de color), pero con el **icono de YouTube de Bootstrap** (`bi-youtube`), que el usuario prefirió al de la diseñadora. Toda la isla pasó al **rojo YouTube `#D32F2F`** (texto en `#B71C1C`): la caja del título, su filete, el icono, el borde y la esquina. Esto se aparta del naranja `#D3530F` que proponía la diseñadora para Ponencias, por decisión del usuario.
+
+**Para cambiar un icono** cuando la diseñadora entregue la versión final, basta con reemplazar el SVG en `assets/vendor/papiit-difusion/` (y en el servidor) **con el mismo nombre de archivo**.
+
+**Pendiente en el servidor:** instalar la carpeta nueva `vendor/papiit-difusion/` con el mismo procedimiento de la sección 10.
+

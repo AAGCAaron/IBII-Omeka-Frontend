@@ -157,6 +157,29 @@ Misma identidad que el Home, con el **icono de la sección como protagonista** y
 * **Logos:** `logo_{unam|iibi|cisan|dgapa}.svg`, separados de `logos_institucionales.svg`.
 * Los SVG originales de Illustrator de 2 a 6 MB (cinta, cabezal y fondos) **no se usan**: se reconstruyeron con CSS, texto real y un patrón de ~1 KB en data URI.
 
+### K. Iconos y Tonos de Difusión y Divulgación (`productosDeDifusionYDivulgacion.html`)
+Fuente: `design/iconos-extras/` (diseñadora, 2026). **Los colores son definitivos; los iconos aún pueden cambiar.** Para cambiar un icono, reemplazar el SVG en `assets/vendor/papiit-difusion/` conservando el nombre; no hay que tocar el HTML ni el CSS.
+* **Paleta por subsección** (clases `.papiit-tone-*`, que definen `--tone` y `--tone-ink`):
+  | Subsección | Clase | Pantone | `--tone` | `--tone-ink` (texto) |
+  | :--- | :--- | :--- | :--- | :--- |
+  | Blogs, Wikis y Sitios Web | `.papiit-tone-sitios` | P120-16U | `#00546C` | `#00546C` |
+  | Ponencias | `.papiit-tone-ponencias` | Rojo YouTube (la diseñadora proponía P34-16U `#D3530F`) | `#D32F2F` | `#B71C1C` |
+  | Presentaciones de Libro | `.papiit-tone-presentaciones` | P11-16U | `#B08900` | `#866900` |
+  | Podcast | `.papiit-tone-podcast` | P3282C | `#00837B` | `#006A63` |
+  | Glosarios | `.papiit-tone-glosarios` | P3965C | `#EDDB00` | `#7A7100` (el amarillo no se lee como texto) |
+  | Bibliografías | `.papiit-tone-bibliografias` | P47-8U | `#91230D` | `#91230D` |
+* **Caja de la subsección:** `.papiit-section-badge.papiit-tone-*` > `span.papiit-section-badge-icon.papiit-dicon-seccion-*`. Sustituye a las antiguas cajas `250×120` con `style=""` y un `bi-*` semitransparente.
+  * Los `seccion_*.svg` son **solo el icono en blanco, sin recuadro**: el color lo pone la caja. Se retiró el cuadrado de color que traían de origen porque, sobre la caja, se veía como un doble fondo. Si la diseñadora entrega versiones nuevas, también hay que quitarles ese cuadrado (el `<rect>` de 387×387).
+  * En Glosarios (blanco sobre amarillo) el icono lleva una sombra más marcada para dar contraste.
+* **Título de la subsección:** el `h2` lleva `.papiit-section-title.papiit-tone-*`, que le pone un filete lateral del color del tono.
+* **Portada de tarjeta:** `.papiit-cover.papiit-tone-*` (gris `#EDEDED`, el gris de la diseñadora, con borde inferior del tono) > `span.papiit-cover-icon.papiit-dicon-tarjeta-*` y `span.papiit-cover-label`. Sustituye a `.cover-web`, `.cover-ponencia`, `.cover-podcast`, etc. en esta página.
+* **Iconos disponibles (`.papiit-dicon-*`):**
+  * Secciones: `seccion-sitios-web`, `seccion-ponencias`, `seccion-presentaciones`, `seccion-podcast`, `seccion-glosarios`, `seccion-bibliografias`.
+  * Tarjetas: `tarjeta-sitio-web`, `tarjeta-medium`, `tarjeta-video`, `tarjeta-presentacion`, `tarjeta-spotify`, `tarjeta-youtube`, `tarjeta-glosario`, `tarjeta-zotero`, `tarjeta-en-prensa`.
+* **Cómo se optimizaron:** los SVG de la diseñadora traían un PNG incrustado solo para la sombra (150 KB–1 MB por archivo). Se quitaron ese PNG y el fondo gris, y la sombra se recreó con `filter: drop-shadow(...)`, de modo que cada icono pesa entre 0.5 y 4 KB. El archivo `iconosextras_Mesa de trabajo 1.svg` es solo la muestra de la paleta.
+* Los botones de acción siguen la convención semántica de la sección D (YouTube en rojo, Spotify en verde, etc.); no se recolorearon.
+* **Ponencias (decisión del usuario):** sus tarjetas usan el estilo nuevo (`.papiit-cover`), pero con el icono de Bootstrap **`bi-youtube`** (`i.bi.bi-youtube.papiit-cover-bi`) en lugar de un SVG, y todo el tono de la isla (caja, filete del título, icono, borde y esquina) en **rojo YouTube `#D32F2F`**. `.papiit-cover-bi` permite usar cualquier icono `bi-*` dentro de una portada nueva y lo colorea con `--tone`. El SVG `tarjeta_video.svg` queda disponible, pero no se usa.
+
 ---
 
 ## 5. Solución de Problemas Críticos en Omeka S (Quirks)
@@ -253,12 +276,13 @@ IBII-Omeka-Frontend/
 │   │   ├── bootstrap-5.3.8-dist/
 │   │   ├── bootstrap-icons-1.13.1/
 │   │   ├── pdfjs/                #   Instalado en el servidor (vendor/pdfjs/)
-│   │   └── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
+│   │   ├── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
+│   │   └── papiit-difusion/      #   Iconos de subsecciones de Difusión (PENDIENTE de instalar en el servidor)
 │   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
 │
 ├── design/                       # Insumos originales de diseño (NO se publican tal cual)
 │   ├── papiit-2026/              #   PDF maestro, SVG de Illustrator, fuentes y plan de animación
-│   └── iconos-extras/            #   Iconos adicionales entregados por diseño (sin usar aún)
+│   └── iconos-extras/            #   Iconos y paleta de Difusión entregados por diseño (origen de papiit-difusion/)
 │
 ├── docs/                         # Documentación
 │   ├── actualizacion Iconos.md   #   Entregable: rediseño de iconos/Hero 2026 y despliegue al servidor

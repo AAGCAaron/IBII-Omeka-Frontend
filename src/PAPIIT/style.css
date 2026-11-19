@@ -1957,3 +1957,205 @@ nav.sub-menu {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   ICONOS Y COLORES DE DIFUSIÓN Y DIVULGACIÓN (diseño "iconos extras", 2026)
+   --------------------------------------------------------------------------
+   Paleta de la diseñadora (Pantone → HEX). Cada subsección de la página
+   tiene su tono; los iconos SVG viven en vendor/papiit-difusion/.
+   Para cambiar un icono basta con reemplazar el SVG con el mismo nombre.
+   ========================================================================== */
+.papiit-theme-wrapper .papiit-tone-sitios { --tone: #00546C; --tone-ink: #00546C; }        /* P120-16U */
+.papiit-theme-wrapper .papiit-tone-ponencias { --tone: #D32F2F; --tone-ink: #B71C1C; }     /* Rojo YouTube (decisión del usuario; la diseñadora proponía P34-16U #D3530F) */
+.papiit-theme-wrapper .papiit-tone-presentaciones { --tone: #B08900; --tone-ink: #866900; }/* P11-16U  */
+.papiit-theme-wrapper .papiit-tone-podcast { --tone: #00837B; --tone-ink: #006A63; }       /* P3282C   */
+.papiit-theme-wrapper .papiit-tone-glosarios { --tone: #EDDB00; --tone-ink: #7A7100; }     /* P3965C (texto en tono oscuro por contraste) */
+.papiit-theme-wrapper .papiit-tone-bibliografias { --tone: #91230D; --tone-ink: #91230D; } /* P47-8U   */
+
+/* Iconos (fondo transparente; sombra recreada con CSS) */
+.papiit-theme-wrapper .papiit-dicon-seccion-sitios-web {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_sitios_web.svg"), url("../../assets/vendor/papiit-difusion/seccion_sitios_web.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-seccion-ponencias {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_ponencias.svg"), url("../../assets/vendor/papiit-difusion/seccion_ponencias.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-seccion-presentaciones {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_presentaciones.svg"), url("../../assets/vendor/papiit-difusion/seccion_presentaciones.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-seccion-podcast {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_podcast.svg"), url("../../assets/vendor/papiit-difusion/seccion_podcast.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-seccion-glosarios {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_glosarios.svg"), url("../../assets/vendor/papiit-difusion/seccion_glosarios.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-seccion-bibliografias {
+  background-image: url("/application/asset/vendor/papiit-difusion/seccion_bibliografias.svg"), url("../../assets/vendor/papiit-difusion/seccion_bibliografias.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-sitio-web {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_sitio_web.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_sitio_web.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-medium {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_medium.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_medium.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-video {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_video.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_video.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-presentacion {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_presentacion.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_presentacion.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-spotify {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_spotify.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_spotify.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-youtube {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_youtube.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_youtube.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-glosario {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_glosario.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_glosario.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-zotero {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_zotero.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_zotero.svg");
+}
+
+.papiit-theme-wrapper .papiit-dicon-tarjeta-en-prensa {
+  background-image: url("/application/asset/vendor/papiit-difusion/tarjeta_en_prensa.svg"), url("../../assets/vendor/papiit-difusion/tarjeta_en_prensa.svg");
+}
+
+/* Caja de icono junto al título de cada subsección */
+.papiit-theme-wrapper .papiit-section-badge {
+  position: relative;
+  width: 250px;
+  height: 120px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: var(--tone);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Franja diagonal sutil (eco del apuntador de las pestañas del Home) */
+.papiit-theme-wrapper .papiit-section-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.14) 70%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.papiit-theme-wrapper .papiit-section-badge-icon {
+  position: relative;
+  display: block;
+  width: 104px;
+  height: 104px;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.25));
+}
+
+/* Título de subsección con filete del color de su tono */
+.papiit-theme-wrapper .papiit-section-title {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 6px solid var(--tone);
+}
+
+/* Portada de tarjeta: gris claro de la diseñadora + icono a color */
+.papiit-theme-wrapper .papiit-cover {
+  position: relative;
+  min-height: 170px;
+  background-color: #EDEDED;
+  border-bottom: 5px solid var(--tone);
+  overflow: hidden;
+}
+
+.papiit-theme-wrapper .papiit-cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70px;
+  height: 70px;
+  background-color: var(--tone);
+  opacity: 0.18;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+.papiit-theme-wrapper .papiit-cover-icon {
+  display: block;
+  width: 84px;
+  height: 84px;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.18));
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.papiit-theme-wrapper .card:hover .papiit-cover-icon {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.papiit-theme-wrapper .papiit-cover-label {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tone-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papiit-theme-wrapper .papiit-cover-icon {
+    transition: none;
+  }
+}
+
+/* Glosarios: icono blanco sobre amarillo -> sombra más marcada para dar contraste */
+.papiit-theme-wrapper .papiit-tone-glosarios .papiit-section-badge-icon {
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.38)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.35));
+}
+
+/* Icono de Bootstrap Icons dentro de la portada nueva (.papiit-cover).
+   Usado en Ponencias: bi-youtube a color sobre el gris de la diseñadora. */
+.papiit-theme-wrapper .papiit-cover-bi {
+  display: block;
+  font-size: 4.6rem;
+  line-height: 1;
+  color: var(--tone);
+  filter: drop-shadow(3px 4px 0 rgba(0, 0, 0, 0.18));
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.papiit-theme-wrapper .card:hover .papiit-cover-bi {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papiit-theme-wrapper .papiit-cover-bi {
+    transition: none;
+  }
+}
+
