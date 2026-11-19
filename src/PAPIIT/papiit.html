@@ -7,8 +7,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test - PAPIIT</title>
-  <link rel="stylesheet" href="../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../../assets/bootstrap-icons-1.13.1/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../assets/vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../PAPIIT/style.css">
 </head>
 
@@ -21,90 +21,152 @@
 
 
 
-    <!-- 1. Sección Héroe (Hero Section) inspirado en captura -->
-    <div class="floating-section mx-3 mx-lg-5 mt-4 position-relative overflow-hidden"
-      style="border-radius: 3rem !important; box-shadow: 0 30px 60px rgba(10, 54, 99, 0.15), 0 -10px 40px rgba(13, 71, 161, 0.1) !important; background-color: #ffffff; padding-top: 0 !important; padding-bottom: 0 !important;">
+    <!-- 1. HERO INTERACTIVO PAPIIT (Diseño "Final_el completo.pdf") -->
+    <!-- Solo CSS: sin JavaScript, sin etiquetas <svg> y sin estilos en línea (compatible con HTML Purifier) -->
+    <div class="papiit-hero mx-3 mx-lg-5 mt-4">
 
-      <div class="container position-relative" style="z-index: 2; padding-top: 5rem; padding-bottom: 4rem;">
-        <div class="mx-auto" style="max-width: 1100px;">
-          <div class="row g-5">
-            <!-- Arriba: Textos -->
-            <div class="col-12 mb-2">
-              <span class="badge rounded-pill bg-light mb-3 px-3 py-2 fw-bold text-uppercase shadow-sm"
-                style="color: #001a33 !important; letter-spacing: 1.5px; font-size: 0.75rem; border: 1px solid rgba(10, 54, 99, 0.1);">
-                PROYECTO PAPIIT IG300724
-              </span>
-              <h1 class="display-4 fw-bold text-primary mb-4" style="line-height: 1.2;">
-                Comunidades digitales <span style="color: #1a5cff;">emergentes</span> de creación de conocimiento
+      <!-- Cabezal institucional: logos + título -->
+      <div class="papiit-hero-head">
+        <div class="papiit-hero-ribbon">&zwj;</div>
+        <div class="container papiit-hero-head-inner">
+          <div class="row align-items-center g-0 g-lg-4">
+            <div class="col-12 col-lg-5">
+              <div class="papiit-logos">
+                <span class="papiit-logo papiit-logo-unam" title="Universidad Nacional Autónoma de México">&zwj;</span>
+                <span class="papiit-logo papiit-logo-iibi"
+                  title="Instituto de Investigaciones Bibliotecológicas y de la Información">&zwj;</span>
+                <span class="papiit-logo papiit-logo-cisan"
+                  title="Centro de Investigaciones sobre América del Norte">&zwj;</span>
+                <span class="papiit-logo papiit-logo-dgapa"
+                  title="Dirección General de Asuntos del Personal Académico">&zwj;</span>
+              </div>
+            </div>
+            <div class="col-12 col-lg-7">
+              <h1 class="papiit-hero-title">
+                <span class="papiit-title-line-1">Comunidades digitales emergentes</span>
+                <span class="papiit-title-line-2">de creación de conocimiento</span>
               </h1>
-              <p class="mb-0 text-dark" style="line-height: 1.7; font-size: 1.1rem; text-align: justify;">
-                Con el avance de las tecnologías de la información y la comunicación, se observa un aumento
-                significativo
-                en la formación de comunidades virtuales cuya finalidad explícita o implícita es la colaboración y el
-                intercambio de conocimientos en entornos digitales. Dada la importancia de entender cómo estas
-                comunidades
-                emergentes se desarrollan e interactúan, y cómo su integración en espacios digitales puede impulsar la
-                generación y el acceso a conocimientos relevantes, presentamos las publicaciones y los diversos
-                productos
-                de difusión y divulgación generadas a través del desarrollo del Proyecto multidisciplinario: Comunidades
-                digitales emergentes de creación de conocimiento PAPIIT IG300724.
-              </p>
-            </div>
-            <!-- Abajo: Ilustración -->
-            <div class="col-12 text-center" style="margin-bottom: 2rem;">
-              <img src="http://132.248.159.9/files/asset/aaf7c5d058b44f0679f1f8d5c5280b2e9f950723.gif" alt="Hero PAPIIT"
-                class="img-fluid rounded-4 shadow-lg"
-                style="width: 100%; height: auto; object-fit: contain; border: 1px solid rgba(255,255,255,0.1);">
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Info box at the bottom of the hero -->
-      <div class="position-absolute bottom-0 start-0 w-100 py-3 px-4"
-        style="background-color: #020c1b; border-top: 1px solid #1c2b42; z-index: 2;">
+      <!-- Cuerpo: proyecto + texto institucional + navegación -->
+      <div class="papiit-hero-body">
         <div class="container">
-          <div class="row">
-            <div class="col-12 text-center">
-              <p class="mb-0" style="font-size: 0.95rem; color: #8892b0; line-height: 1.6;">
-                <i class="bi bi-info-circle me-2" style="color: #64ffda;">&zwj;</i> El cual fue llevado a cabo en
-                colaboración entre el Instituto de Investigaciones Bibliotecológicas y de la Información y el Centro de
-                Investigaciones sobre América del Norte, ambos de la Universidad Nacional Autónoma de México.
-              </p>
+          <div class="row align-items-start g-4">
+            <div class="col-12 col-lg-4 pt-lg-3">
+              <!-- Sello del proyecto -->
+              <div class="papiit-project-tag">
+                <span class="papiit-project-tag-eyebrow">Proyecto multidisciplinario</span>
+                <span class="papiit-project-tag-main">
+                  <span class="papiit-project-tag-name">PAPIIT</span>
+                  <span class="papiit-project-tag-code">IG300724</span>
+                </span>
+              </div>
+              <div class="papiit-color-stripe">&zwj;</div>
+              <!-- Leyenda: cada color de la franja corresponde a una sección -->
+              <div class="papiit-project-legend">
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion" class="papiit-legend-item papiit-sec-difusion">Difusión y divulgación</a>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/publicaciones" class="papiit-legend-item papiit-sec-publicaciones">Publicaciones</a>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/responsables" class="papiit-legend-item papiit-sec-responsables">Responsables</a>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes" class="papiit-legend-item papiit-sec-participantes">Participantes</a>
+              </div>
+            </div>
+            <div class="col-12 col-lg-8">
+              <!-- Texto institucional: SIEMPRE azul petróleo #013E4C (nunca gris) -->
+              <div class="papiit-desc-box">
+                <div class="papiit-desc-header">
+                  <span class="papiit-desc-badge"><i class="bi bi-diagram-3-fill">&zwj;</i></span>
+                  <span class="papiit-desc-eyebrow">Acerca del proyecto</span>
+                </div>
+                <p class="papiit-desc-lead">
+                  Con el avance de las tecnologías de la información y la comunicación, se observa un aumento
+                  significativo en la formación de comunidades virtuales cuya finalidad explícita o implícita es la
+                  colaboración y el intercambio de conocimientos en entornos digitales.
+                </p>
+                <p class="papiit-desc-text">
+                  Dada la importancia de entender cómo estas comunidades emergentes se desarrollan e interactúan, y cómo
+                  su integración en espacios digitales puede impulsar la generación y el acceso a conocimientos
+                  relevantes, presentamos las publicaciones y los diversos productos de difusión y divulgación generadas
+                  a través del desarrollo del Proyecto multidisciplinario: Comunidades digitales emergentes de creación
+                  de conocimiento PAPIIT IG300724.
+                </p>
+                <div class="papiit-desc-collab">
+                  <span class="papiit-desc-collab-icon"><i class="bi bi-buildings">&zwj;</i></span>
+                  <div class="papiit-desc-collab-body">
+                    <p class="papiit-desc-collab-text">
+                      El cual fue llevado a cabo en colaboración entre el <strong>Instituto de Investigaciones
+                        Bibliotecológicas y de la Información</strong> y el <strong>Centro de Investigaciones sobre
+                        América del Norte</strong>, ambos de la <strong>Universidad Nacional Autónoma de
+                        México</strong>.
+                    </p>
+                    <div class="papiit-desc-chips">
+                      <span class="papiit-desc-chip">IIBI</span>
+                      <span class="papiit-desc-chip">CISAN</span>
+                      <span class="papiit-desc-chip">UNAM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Banners Informativos Rápidos -->
-    <div class="container position-relative mt-4 mb-5" style="z-index: 10;">
-      <div class="row g-4 justify-content-center">
-        <div class="col-md-4">
-          <div
-            class="bg-white rounded-4 shadow p-4 text-center d-flex flex-column align-items-center justify-content-center h-100"
-            style="border-bottom: 5px solid #0a3663;">
-            <i class="bi bi-diagram-3 display-6 mb-3" style="color: #0a3663;">&zwj;</i>
-            <h4 class="h5 fw-bold text-dark mb-1">Enfoque</h4>
-            <p class="small text-muted mb-0">Investigación Multidisciplinaria</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div
-            class="bg-white rounded-4 shadow p-4 text-center d-flex flex-column align-items-center justify-content-center h-100"
-            style="border-bottom: 5px solid #1565c0;">
-            <i class="bi bi-collection display-6 mb-3" style="color: #1565c0;">&zwj;</i>
-            <h4 class="h5 fw-bold text-dark mb-1">4 Secciones</h4>
-            <p class="small text-muted mb-0">Repositorio Digital Integrado</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div
-            class="bg-white rounded-4 shadow p-4 text-center d-flex flex-column align-items-center justify-content-center h-100"
-            style="border-bottom: 5px solid #f59e0b;">
-            <i class="bi bi-bank display-6 mb-3" style="color: #f59e0b;">&zwj;</i>
-            <h4 class="h5 fw-bold text-dark mb-1">Red Institucional</h4>
-            <p class="small text-muted mb-0">Alianza IIBI &bull; CISAN UNAM</p>
+          <!-- Navegación: 4 columnas en escritorio / 2x2 en tableta y móvil -->
+          <div class="row g-4 justify-content-center papiit-nav-row">
+
+            <div class="col-6 col-lg-3">
+              <div class="papiit-nav-card papiit-sec-publicaciones">
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/publicaciones" class="papiit-nav-icon" title="Ir a Publicaciones">
+                  <span class="papiit-icon-layer papiit-icon-rest">&zwj;</span>
+                  <span class="papiit-icon-layer papiit-icon-active">&zwj;</span>
+                </a>
+                <div class="papiit-nav-tab">
+                  <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/publicaciones"
+                    class="papiit-nav-label stretched-link">Publicaciones</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="papiit-nav-card papiit-sec-difusion">
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion" class="papiit-nav-icon" title="Ir a Difusión y divulgación">
+                  <span class="papiit-icon-layer papiit-icon-rest">&zwj;</span>
+                  <span class="papiit-icon-layer papiit-icon-active">&zwj;</span>
+                </a>
+                <div class="papiit-nav-tab">
+                  <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion"
+                    class="papiit-nav-label stretched-link">Difusión y<br>divulgación</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="papiit-nav-card papiit-sec-responsables">
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/responsables" class="papiit-nav-icon" title="Ir a Responsables del proyecto">
+                  <span class="papiit-icon-layer papiit-icon-rest">&zwj;</span>
+                  <span class="papiit-icon-layer papiit-icon-active">&zwj;</span>
+                </a>
+                <div class="papiit-nav-tab">
+                  <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/responsables"
+                    class="papiit-nav-label stretched-link">Responsables<br>del proyecto</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+              <div class="papiit-nav-card papiit-sec-participantes">
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes" class="papiit-nav-icon" title="Ir a Participantes del proyecto">
+                  <span class="papiit-icon-layer papiit-icon-rest">&zwj;</span>
+                  <span class="papiit-icon-layer papiit-icon-active">&zwj;</span>
+                </a>
+                <div class="papiit-nav-tab">
+                  <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes"
+                    class="papiit-nav-label stretched-link">Participantes<br>del proyecto</a>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -130,27 +192,23 @@
 
           <!-- Tarjeta 1: Publicaciones -->
           <div class="col-12 col-lg-6">
-            <div class="horizontal-card position-relative h-100 p-4 d-flex flex-column justify-content-between"
-              style="border-left: 5px solid #0a3663 !important;">
+            <div
+              class="horizontal-card papiit-hub-card papiit-sec-publicaciones position-relative h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex align-items-center mb-3">
-                  <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
-                    style="width: 60px; height: 60px; border: 1px solid rgba(10, 54, 99, 0.1);">
-                    <i class="bi bi-journal-album text-primary display-6">&zwj;</i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-0 ms-3" style="color: #1e293b;">Publicaciones Académicas</h3>
+                  <span class="papiit-hub-icon">&zwj;</span>
+                  <h3 class="h4 fw-bold mb-0 ms-3 papiit-hub-title">Publicaciones Académicas</h3>
                 </div>
-                <p class="text-secondary small mb-4" style="line-height: 1.7;">
+                <p class="text-secondary small mb-4 papiit-hub-text">
                   Acceso completo a las aportaciones bibliográficas formales producidas bajo el marco de la
                   investigación. Incluye libros temáticos coordinados, capítulos específicos en antologías académicas y
                   artículos científicos publicados en revistas indizadas y arbitradas.
                 </p>
               </div>
               <div class="text-end">
-                <a href="http://132.248.159.9/s/papiit/page/publicaciones"
-                  class="btn btn-hero-primary px-4 py-2 rounded-pill fw-bold text-uppercase"
-                  style="font-size: 0.85rem; letter-spacing: 0.5px;">
-                  Ver Publicaciones <i class="bi bi-arrow-right ms-2">&nbsp;</i>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/publicaciones"
+                  class="btn btn-papiit-theme px-4 py-2 rounded-pill fw-bold text-uppercase">
+                  Ver Publicaciones <i class="bi bi-arrow-right ms-2">&zwj;</i>
                 </a>
               </div>
             </div>
@@ -158,27 +216,23 @@
 
           <!-- Tarjeta 2: Difusión y Divulgación -->
           <div class="col-12 col-lg-6">
-            <div class="horizontal-card position-relative h-100 p-4 d-flex flex-column justify-content-between"
-              style="border-left: 5px solid #1565c0 !important;">
+            <div
+              class="horizontal-card papiit-hub-card papiit-sec-difusion position-relative h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex align-items-center mb-3">
-                  <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
-                    style="width: 60px; height: 60px; border: 1px solid rgba(21, 101, 192, 0.1);">
-                    <i class="bi bi-broadcast text-accent display-6">&zwj;</i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-0 ms-3" style="color: #1e293b;">Difusión y Divulgación</h3>
+                  <span class="papiit-hub-icon">&zwj;</span>
+                  <h3 class="h4 fw-bold mb-0 ms-3 papiit-hub-title">Difusión y Divulgación</h3>
                 </div>
-                <p class="text-secondary small mb-4" style="line-height: 1.7;">
+                <p class="text-secondary small mb-4 papiit-hub-text">
                   Recursos y materiales orientados a la transferencia y socialización del conocimiento sobre comunidades
                   virtuales. Contiene blogs de avance, ponencias y conferencias en formato audiovisual, podcasts
                   temáticos de divulgación, glosarios especializados y repositorios bibliográficos.
                 </p>
               </div>
               <div class="text-end">
-                <a href="http://132.248.159.9/s/papiit/page/ProductosDeDifusionYDivulgacion"
-                  class="btn btn-hero-accent px-4 py-2 rounded-pill fw-bold text-uppercase"
-                  style="font-size: 0.85rem; letter-spacing: 0.5px;">
-                  Ver Difusión y Divulgación <i class="bi bi-arrow-right ms-2">&nbsp;</i>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion"
+                  class="btn btn-papiit-theme px-4 py-2 rounded-pill fw-bold text-uppercase">
+                  Ver Difusión y Divulgación <i class="bi bi-arrow-right ms-2">&zwj;</i>
                 </a>
               </div>
             </div>
@@ -186,26 +240,22 @@
 
           <!-- Tarjeta 3: Responsables -->
           <div class="col-12 col-lg-6">
-            <div class="horizontal-card position-relative h-100 p-4 d-flex flex-column justify-content-between"
-              style="border-left: 5px solid #f59e0b !important;">
+            <div
+              class="horizontal-card papiit-hub-card papiit-sec-responsables position-relative h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex align-items-center mb-3">
-                  <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
-                    style="width: 60px; height: 60px; border: 1px solid rgba(245, 158, 11, 0.1);">
-                    <i class="bi bi-person-badge display-6" style="color: #f59e0b;">&zwj;</i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-0 ms-3" style="color: #1e293b;">Responsables del Proyecto</h3>
+                  <span class="papiit-hub-icon">&zwj;</span>
+                  <h3 class="h4 fw-bold mb-0 ms-3 papiit-hub-title">Responsables del Proyecto</h3>
                 </div>
-                <p class="text-secondary small mb-4" style="line-height: 1.7;">
+                <p class="text-secondary small mb-4 papiit-hub-text">
                   Conozca al equipo directivo e investigadores principales encargados de la coordinación general, el
                   diseño metodológico y la dirección académica del proyecto PAPIIT.
                 </p>
               </div>
               <div class="text-end">
-                <a href="http://132.248.159.9/s/papiit/page/responsables"
-                  class="btn btn-hero-warning px-4 py-2 rounded-pill fw-bold text-uppercase"
-                  style="font-size: 0.85rem; letter-spacing: 0.5px;">
-                  Ver Responsables <i class="bi bi-arrow-right ms-2">&nbsp;</i>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/responsables"
+                  class="btn btn-papiit-theme px-4 py-2 rounded-pill fw-bold text-uppercase">
+                  Ver Responsables <i class="bi bi-arrow-right ms-2">&zwj;</i>
                 </a>
               </div>
             </div>
@@ -213,26 +263,22 @@
 
           <!-- Tarjeta 4: Participantes -->
           <div class="col-12 col-lg-6">
-            <div class="horizontal-card position-relative h-100 p-4 d-flex flex-column justify-content-between"
-              style="border-left: 5px solid #4f46e5 !important;">
+            <div
+              class="horizontal-card papiit-hub-card papiit-sec-participantes position-relative h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex align-items-center mb-3">
-                  <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
-                    style="width: 60px; height: 60px; border: 1px solid rgba(79, 70, 229, 0.1);">
-                    <i class="bi bi-people display-6" style="color: #4f46e5;">&zwj;</i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-0 ms-3" style="color: #1e293b;">Colaboradores y Participantes</h3>
+                  <span class="papiit-hub-icon">&zwj;</span>
+                  <h3 class="h4 fw-bold mb-0 ms-3 papiit-hub-title">Colaboradores y Participantes</h3>
                 </div>
-                <p class="text-secondary small mb-4" style="line-height: 1.7;">
+                <p class="text-secondary small mb-4 papiit-hub-text">
                   Directorio completo de los investigadores asociados, técnicos académicos y alumnos de posgrado que
                   participan activamente en el desarrollo y consolidación de la investigación.
                 </p>
               </div>
               <div class="text-end">
-                <a href="http://132.248.159.9/s/papiit/page/participantes"
-                  class="btn btn-hero-indigo px-4 py-2 rounded-pill fw-bold text-uppercase"
-                  style="font-size: 0.85rem; letter-spacing: 0.5px;">
-                  Ver Participantes <i class="bi bi-arrow-right ms-2">&nbsp;</i>
+                <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes"
+                  class="btn btn-papiit-theme px-4 py-2 rounded-pill fw-bold text-uppercase">
+                  Ver Participantes <i class="bi bi-arrow-right ms-2">&zwj;</i>
                 </a>
               </div>
             </div>
@@ -246,7 +292,7 @@
 
   <!-- ========================================================== -->
   <!-- DE INICIO A FIN DE ESTE BLOQUE: BORRAR PARA PRODUCCIÓN EN OMEKA S -->
-  <script src="../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/vendor/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>

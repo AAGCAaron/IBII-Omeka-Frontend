@@ -27,6 +27,32 @@ html {
   /* Fondo gris muy suave */
 }
 
+/* ==========================================================================
+   AJUSTE PARA OMEKA S (tema Lively): ANCHO COMPLETO ("full-bleed")
+   --------------------------------------------------------------------------
+   Lively mete el contenido en #content.container (máx. 1440 px + 30 px de
+   relleno lateral). Estas reglas hacen que el bloque PAPIIT "salga" de ese
+   contenedor y ocupe todo el ancho de la ventana, sin barra horizontal.
+   Solo actúan en páginas que contienen .papiit-theme-wrapper.
+   ========================================================================== */
+html:has(.papiit-theme-wrapper),
+body:has(.papiit-theme-wrapper) {
+  overflow-x: clip;
+}
+
+.papiit-theme-wrapper {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
+
+/* Menos espacio vacío arriba y abajo del bloque dentro de #content */
+#content:has(.papiit-theme-wrapper) {
+  padding-top: 1.5rem;
+  padding-bottom: 0;
+}
+
 .papiit-theme-wrapper {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   color: var(--text-dark);
@@ -725,4 +751,1209 @@ html {
    ========================================== */
 nav.sub-menu {
   display: none !important;
+}
+
+/* ==========================================================================
+   HERO INTERACTIVO PAPIIT (Diseño "Final_el completo.pdf" - Noviembre 2026)
+   --------------------------------------------------------------------------
+   - 100% CSS: no requiere JavaScript (compatible con temas de Omeka S que
+     no cargan scripts y con el HTML Purifier).
+   - Cada recurso declara DOS rutas en capas:
+       1) Producción : /application/asset/vendor/papiit-hero/...
+       2) Local      : ../../assets/vendor/papiit-hero/... (relativa a este style.css)
+     El navegador ignora la que no exista, por lo que el mismo CSS funciona
+     en local y en el servidor sin tocar nada.
+   - Estado reposo = Página 1 del PDF. Hover / foco / toque = Páginas 2 a 5.
+   ========================================================================== */
+
+/* --- Tipografías locales (sin CDN) --- */
+@font-face {
+  font-family: 'Antonio PAPIIT';
+  src: url('/application/asset/vendor/papiit-hero/antonio-bold.ttf') format('truetype'),
+    url('../../assets/vendor/papiit-hero/antonio-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto PAPIIT';
+  src: url('/application/asset/vendor/papiit-hero/roboto-regular.ttf') format('truetype'),
+    url('../../assets/vendor/papiit-hero/roboto-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto PAPIIT';
+  src: url('/application/asset/vendor/papiit-hero/roboto-medium.ttf') format('truetype'),
+    url('../../assets/vendor/papiit-hero/roboto-medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Paleta oficial del diseño --- */
+.papiit-theme-wrapper {
+  --papiit-petroleo: #013E4C;
+  --papiit-celeste: #84C2CC;
+  --papiit-titulo-dorado: #DDAA04;
+  --papiit-titulo-naranja: #D3530F;
+  --papiit-tag-naranja: #EA5B0C;
+  --papiit-pub: #B08900;
+  --papiit-pub-dark: #725915;
+  --papiit-dif: #00546C;
+  --papiit-dif-dark: #00242C;
+  --papiit-resp: #91230D;
+  --papiit-resp-dark: #5B150B;
+  --papiit-part: #D3530F;
+  --papiit-part-dark: #9A3915;
+}
+
+/* Variables temáticas por sección (se reutilizan en Hero y en Hub) */
+.papiit-theme-wrapper .papiit-sec-publicaciones {
+  --papiit-theme: var(--papiit-pub);
+  --papiit-theme-dark: var(--papiit-pub-dark);
+}
+
+.papiit-theme-wrapper .papiit-sec-difusion {
+  --papiit-theme: var(--papiit-dif);
+  --papiit-theme-dark: var(--papiit-dif-dark);
+}
+
+.papiit-theme-wrapper .papiit-sec-responsables {
+  --papiit-theme: var(--papiit-resp);
+  --papiit-theme-dark: var(--papiit-resp-dark);
+}
+
+.papiit-theme-wrapper .papiit-sec-participantes {
+  --papiit-theme: var(--papiit-part);
+  --papiit-theme-dark: var(--papiit-part-dark);
+}
+
+/* --- Contenedor (isla flotante) --- */
+.papiit-theme-wrapper .papiit-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3rem;
+  background-color: #ffffff;
+  box-shadow: 0 30px 60px rgba(1, 62, 76, 0.18);
+}
+
+/* --- 1. Cabezal oscuro con patrón --- */
+.papiit-theme-wrapper .papiit-hero-head {
+  position: relative;
+  padding: 2.25rem 0;
+  background-color: var(--papiit-petroleo);
+  background-image:
+    linear-gradient(180deg, rgba(0, 36, 44, 0.35) 0%, rgba(0, 36, 44, 0) 60%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzBCNTQ2Nicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  background-size: auto, 56px 100px;
+}
+
+/* Cinta gris degradada detrás de los logos */
+.papiit-theme-wrapper .papiit-hero-ribbon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60%;
+  height: 62%;
+  background: linear-gradient(90deg, #ffffff 0%, #eef0f1 45%, #c9cdd0 80%, rgba(201, 205, 208, 0) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.papiit-theme-wrapper .papiit-hero-head-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Logos institucionales (SVG cargados vía CSS, sin <svg> en el HTML) */
+.papiit-theme-wrapper .papiit-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  min-height: 100%;
+}
+
+.papiit-theme-wrapper .papiit-logo {
+  display: block;
+  height: clamp(54px, 7vw, 92px);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  flex: 0 0 auto;
+}
+
+.papiit-theme-wrapper .papiit-logo-unam {
+  aspect-ratio: 142 / 160;
+  background-image: url("/application/asset/vendor/papiit-hero/logo_unam.svg"), url("../../assets/vendor/papiit-hero/logo_unam.svg");
+}
+
+.papiit-theme-wrapper .papiit-logo-iibi {
+  aspect-ratio: 135 / 109;
+  height: clamp(44px, 5.6vw, 74px);
+  background-image: url("/application/asset/vendor/papiit-hero/logo_iibi.svg"), url("../../assets/vendor/papiit-hero/logo_iibi.svg");
+}
+
+.papiit-theme-wrapper .papiit-logo-cisan {
+  aspect-ratio: 104 / 136;
+  background-image: url("/application/asset/vendor/papiit-hero/logo_cisan.svg"), url("../../assets/vendor/papiit-hero/logo_cisan.svg");
+}
+
+.papiit-theme-wrapper .papiit-logo-dgapa {
+  aspect-ratio: 167 / 75;
+  height: clamp(30px, 3.6vw, 46px);
+  background-image: url("/application/asset/vendor/papiit-hero/logo_dgapa.svg"), url("../../assets/vendor/papiit-hero/logo_dgapa.svg");
+}
+
+/* Título institucional en Antonio Bold */
+.papiit-theme-wrapper .papiit-hero-title {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', 'Roboto Condensed', sans-serif !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3.1vw, 2.95rem) !important;
+  line-height: 1.12;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-shadow: 0 0 18px #00242C, 0 0 6px #00242C;
+}
+
+.papiit-theme-wrapper .papiit-title-line-1 {
+  display: block;
+  color: var(--papiit-titulo-dorado);
+}
+
+.papiit-theme-wrapper .papiit-title-line-2 {
+  display: block;
+  color: var(--papiit-titulo-naranja);
+}
+
+/* --- 2. Cuerpo con fondo de patrón celeste --- */
+.papiit-theme-wrapper .papiit-hero-body {
+  position: relative;
+  padding: 3rem 0 3.5rem;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(160deg, #ffffff 0%, rgba(255, 255, 255, 0.92) 30%, rgba(255, 255, 255, 0.55) 70%, rgba(255, 255, 255, 0.35) 100%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  background-size: auto, 56px 100px;
+}
+
+/* Sello "PROYECTO PAPIIT IG300724": bloque petróleo pegado al borde con corte diagonal
+   (mismo lenguaje que el apuntador de las pestañas inferiores) */
+.papiit-theme-wrapper .papiit-project-tag {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-left: -3rem;
+  padding: 1.1rem 3.25rem 1.15rem 3rem;
+  background-color: var(--papiit-petroleo);
+  background-image:
+    linear-gradient(120deg, rgba(0, 36, 44, 0) 40%, rgba(0, 36, 44, 0.55) 100%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzBCNTQ2Nicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  background-size: auto, 56px 100px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+  box-shadow: 0 14px 30px rgba(1, 62, 76, 0.25);
+}
+
+.papiit-theme-wrapper .papiit-project-tag-eyebrow {
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--papiit-celeste);
+}
+
+.papiit-theme-wrapper .papiit-project-tag-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  letter-spacing: 1px;
+}
+
+.papiit-theme-wrapper .papiit-project-tag-name {
+  color: #ffffff;
+}
+
+.papiit-theme-wrapper .papiit-project-tag-code {
+  color: var(--papiit-tag-naranja);
+}
+
+/* Franja de 4 colores (una por sección) */
+.papiit-theme-wrapper .papiit-color-stripe {
+  height: 6px;
+  max-width: 320px;
+  margin-top: 1.5rem;
+  font-size: 0;
+  line-height: 0;
+  background: linear-gradient(90deg,
+      var(--papiit-dif) 0 25%,
+      var(--papiit-pub) 25% 50%,
+      var(--papiit-resp) 50% 75%,
+      var(--papiit-part) 75% 100%);
+}
+
+/* Leyenda de secciones bajo la franja */
+.papiit-theme-wrapper .papiit-project-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  max-width: 320px;
+  margin-top: 1rem;
+}
+
+.papiit-theme-wrapper .papiit-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--papiit-petroleo) !important;
+  text-decoration: none !important;
+  padding: 0.15rem 0;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.papiit-theme-wrapper .papiit-legend-item:hover,
+.papiit-theme-wrapper .papiit-legend-item:focus {
+  color: var(--papiit-theme) !important;
+  transform: translateX(3px);
+}
+
+.papiit-theme-wrapper .papiit-legend-item::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background-color: var(--papiit-theme);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ---- Caja de texto institucional (rediseño) ----
+   Tarjeta blanca con velo celeste, franja de 4 colores arriba, triángulo
+   decorativo en la esquina y bloque inferior de colaboración institucional.
+   El texto es SIEMPRE azul petróleo #013E4C (nunca gris). */
+.papiit-theme-wrapper .papiit-desc-box {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2.25rem 1.75rem;
+  background: linear-gradient(140deg, #ffffff 0%, #ffffff 55%, #eef7f9 100%);
+  border: 1px solid rgba(132, 194, 204, 0.6);
+  border-radius: 0.9rem;
+  box-shadow: 0 22px 45px rgba(1, 62, 76, 0.13), 0 2px 6px rgba(1, 62, 76, 0.06);
+}
+
+/* Franja superior de 4 colores */
+.papiit-theme-wrapper .papiit-desc-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg,
+      var(--papiit-dif) 0 25%,
+      var(--papiit-pub) 25% 50%,
+      var(--papiit-resp) 50% 75%,
+      var(--papiit-part) 75% 100%);
+}
+
+/* Triángulo celeste decorativo (eco de los iconos) */
+.papiit-theme-wrapper .papiit-desc-box::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 0;
+  width: 110px;
+  height: 110px;
+  background: linear-gradient(225deg, rgba(132, 194, 204, 0.4) 0%, rgba(132, 194, 204, 0.05) 100%);
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  pointer-events: none;
+}
+
+.papiit-theme-wrapper .papiit-desc-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.papiit-theme-wrapper .papiit-desc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.papiit-theme-wrapper .papiit-desc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.6rem;
+  background-color: var(--papiit-petroleo);
+  color: var(--papiit-celeste);
+  font-size: 1.1rem;
+}
+
+.papiit-theme-wrapper .papiit-desc-eyebrow {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--papiit-petroleo);
+}
+
+.papiit-theme-wrapper .papiit-desc-box p {
+  color: var(--papiit-petroleo) !important;
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  margin: 0;
+}
+
+/* Frase de entrada destacada */
+.papiit-theme-wrapper .papiit-desc-box .papiit-desc-lead {
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+  padding-left: 1rem;
+  border-left: 3px solid var(--papiit-celeste);
+  margin-bottom: 1rem;
+}
+
+.papiit-theme-wrapper .papiit-desc-box .papiit-desc-text {
+  font-size: 0.97rem;
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
+  margin-bottom: 1.4rem;
+}
+
+/* Bloque de colaboración institucional */
+.papiit-theme-wrapper .papiit-desc-collab {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background-color: rgba(132, 194, 204, 0.18);
+  border-left: 4px solid var(--papiit-petroleo);
+  border-radius: 0 0.6rem 0.6rem 0;
+}
+
+.papiit-theme-wrapper .papiit-desc-collab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--papiit-petroleo);
+  font-size: 1.1rem;
+  box-shadow: 0 3px 8px rgba(1, 62, 76, 0.12);
+}
+
+.papiit-theme-wrapper .papiit-desc-box .papiit-desc-collab-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.papiit-theme-wrapper .papiit-desc-collab-text strong {
+  font-weight: 500;
+  color: var(--papiit-petroleo);
+}
+
+.papiit-theme-wrapper .papiit-desc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.papiit-theme-wrapper .papiit-desc-chip {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  padding: 0.35rem 0.7rem;
+  background-color: var(--papiit-petroleo);
+  color: #ffffff;
+  border-radius: 50rem;
+}
+
+/* --- 3. Tarjetas de navegación (4 en desktop, 2x2 en móvil/tableta) --- */
+.papiit-theme-wrapper .papiit-nav-row {
+  margin-top: 2.5rem;
+}
+
+.papiit-theme-wrapper .papiit-nav-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Zona del icono triangular (dos capas: reposo y activo) */
+.papiit-theme-wrapper .papiit-nav-icon {
+  position: relative;
+  display: block;
+  width: 130%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: -34%;
+  z-index: 3;
+  text-decoration: none !important;
+  /* El cuadro es más ancho que la columna: sólo el centro (::after) recibe el clic,
+     para no invadir el icono de la tarjeta vecina */
+  pointer-events: none;
+}
+
+.papiit-theme-wrapper .papiit-nav-icon::after {
+  content: "";
+  position: absolute;
+  top: 22%;
+  left: 24%;
+  width: 52%;
+  height: 58%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.papiit-theme-wrapper .papiit-nav-icon:focus-visible {
+  outline: none;
+}
+
+.papiit-theme-wrapper .papiit-nav-icon:focus-visible .papiit-icon-active {
+  filter: drop-shadow(0 0 6px rgba(1, 62, 76, 0.6));
+}
+
+.papiit-theme-wrapper .papiit-icon-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transform-origin: 50% 55%;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Reposo: icono pequeño (Página 1 del PDF) */
+.papiit-theme-wrapper .papiit-icon-rest {
+  opacity: 1;
+  transform: scale(0.65);
+}
+
+/* Activo: icono grande que "sale" del triángulo (Páginas 2-5 del PDF) */
+.papiit-theme-wrapper .papiit-icon-active {
+  opacity: 0;
+  transform: scale(0.65);
+}
+
+/* Publicaciones tiene su propio SVG de reposo (su triángulo ya viene al 60%) */
+.papiit-theme-wrapper .papiit-sec-publicaciones .papiit-icon-rest {
+  transform: scale(1.08);
+  background-image: url("/application/asset/vendor/papiit-hero/icono_publicaciones_reposo.svg"), url("../../assets/vendor/papiit-hero/icono_publicaciones_reposo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-publicaciones .papiit-icon-active,
+.papiit-theme-wrapper .papiit-sec-publicaciones .papiit-hub-icon {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_publicaciones_activo.svg"), url("../../assets/vendor/papiit-hero/icono_publicaciones_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-difusion .papiit-icon-layer,
+.papiit-theme-wrapper .papiit-sec-difusion .papiit-hub-icon {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_difusion_activo.svg"), url("../../assets/vendor/papiit-hero/icono_difusion_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-responsables .papiit-icon-layer,
+.papiit-theme-wrapper .papiit-sec-responsables .papiit-hub-icon {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_responsables_activo.svg"), url("../../assets/vendor/papiit-hero/icono_responsables_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-participantes .papiit-icon-layer,
+.papiit-theme-wrapper .papiit-sec-participantes .papiit-hub-icon {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_participantes_activo.svg"), url("../../assets/vendor/papiit-hero/icono_participantes_activo.svg");
+}
+
+/* Pestaña inferior con apuntador diagonal (cuadros_de_texto_Mesa de trabajo 1.svg) */
+.papiit-theme-wrapper .papiit-nav-tab {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  min-height: 4.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--papiit-petroleo);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1;
+}
+
+/* Apuntador triangular: geometría tomada del SVG original (polígono) */
+.papiit-theme-wrapper .papiit-nav-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 118%;
+  background-color: var(--papiit-petroleo);
+  clip-path: polygon(9.8% 0, 100% 100%, 93.3% 100%);
+  transition: background-color 0.3s ease;
+}
+
+.papiit-theme-wrapper .papiit-nav-label {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: clamp(1.05rem, 1.7vw, 1.55rem);
+  line-height: 1.08;
+  letter-spacing: 0.5px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+.papiit-theme-wrapper .papiit-nav-label:hover,
+.papiit-theme-wrapper .papiit-nav-label:focus {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+/* --- Estados activos: hover (escritorio), foco (teclado) y toque (móvil) --- */
+.papiit-theme-wrapper .papiit-nav-card:hover,
+.papiit-theme-wrapper .papiit-nav-card:focus-within {
+  transform: translateY(-6px);
+}
+
+.papiit-theme-wrapper .papiit-nav-card:hover .papiit-icon-rest,
+.papiit-theme-wrapper .papiit-nav-card:focus-within .papiit-icon-rest {
+  opacity: 0;
+  transform: scale(1.5);
+}
+
+.papiit-theme-wrapper .papiit-nav-card:hover .papiit-icon-active,
+.papiit-theme-wrapper .papiit-nav-card:focus-within .papiit-icon-active {
+  opacity: 1;
+  transform: translate(-3%, -9%) scale(1);
+}
+
+.papiit-theme-wrapper .papiit-nav-card:hover .papiit-nav-tab,
+.papiit-theme-wrapper .papiit-nav-card:focus-within .papiit-nav-tab,
+.papiit-theme-wrapper .papiit-nav-card:hover .papiit-nav-tab::before,
+.papiit-theme-wrapper .papiit-nav-card:focus-within .papiit-nav-tab::before {
+  background-color: var(--papiit-theme);
+}
+
+.papiit-theme-wrapper .papiit-nav-card:hover .papiit-nav-tab,
+.papiit-theme-wrapper .papiit-nav-card:focus-within .papiit-nav-tab {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.papiit-theme-wrapper .papiit-nav-label:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* --- 4. Hub inferior: tarjetas con los nuevos iconos --- */
+.papiit-theme-wrapper .papiit-hub-card {
+  border-left: 5px solid var(--papiit-theme) !important;
+}
+
+.papiit-theme-wrapper .papiit-hub-icon {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.papiit-theme-wrapper .papiit-hub-card:hover .papiit-hub-icon {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.papiit-theme-wrapper .papiit-hub-title {
+  color: #1e293b;
+}
+
+.papiit-theme-wrapper .papiit-hub-text {
+  line-height: 1.7;
+}
+
+.papiit-theme-wrapper .btn-papiit-theme {
+  background-color: var(--papiit-theme) !important;
+  border: 2px solid var(--papiit-theme) !important;
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease !important;
+}
+
+.papiit-theme-wrapper .btn-papiit-theme:hover,
+.papiit-theme-wrapper .btn-papiit-theme:focus {
+  background-color: var(--papiit-theme-dark) !important;
+  border-color: var(--papiit-theme-dark) !important;
+  color: #ffffff !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991.98px) {
+  .papiit-theme-wrapper .papiit-hero {
+    border-radius: 2rem;
+  }
+
+  .papiit-theme-wrapper .papiit-hero-head {
+    padding: 0 0 1.75rem;
+  }
+
+  /* En tableta/móvil la cinta ocupa todo el ancho, arriba del título */
+  .papiit-theme-wrapper .papiit-hero-ribbon {
+    display: none;
+  }
+
+  .papiit-theme-wrapper .papiit-logos {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem 0.75rem;
+    margin: 0 0 1.5rem;
+    background: linear-gradient(90deg, #ffffff 0%, #eef0f1 55%, #c9cdd0 100%);
+  }
+
+  .papiit-theme-wrapper .papiit-hero-title {
+    text-align: center;
+  }
+
+  .papiit-theme-wrapper .papiit-project-tag {
+    margin-left: -1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .papiit-theme-wrapper .papiit-project-legend {
+    margin-bottom: 0.5rem;
+  }
+
+  .papiit-theme-wrapper .papiit-color-stripe {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .papiit-theme-wrapper .papiit-desc-box {
+    padding: 1.6rem 1.15rem 1.15rem;
+  }
+
+  .papiit-theme-wrapper .papiit-desc-box::after {
+    width: 70px;
+    height: 70px;
+  }
+
+  .papiit-theme-wrapper .papiit-desc-box .papiit-desc-lead {
+    font-size: 1rem;
+  }
+
+  .papiit-theme-wrapper .papiit-desc-box .papiit-desc-text {
+    font-size: 0.92rem;
+    text-align: left;
+    hyphens: manual;
+  }
+
+  .papiit-theme-wrapper .papiit-desc-collab {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .papiit-theme-wrapper .papiit-nav-tab {
+    min-height: 3.6rem;
+  }
+}
+
+/* Accesibilidad: respetar "reducir movimiento" del sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+
+  .papiit-theme-wrapper .papiit-nav-card,
+  .papiit-theme-wrapper .papiit-icon-layer,
+  .papiit-theme-wrapper .papiit-nav-tab,
+  .papiit-theme-wrapper .papiit-nav-tab::before,
+  .papiit-theme-wrapper .papiit-hub-icon {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   HERO DE SUBPÁGINAS PAPIIT (Publicaciones, Difusión, Responsables, Participantes)
+   --------------------------------------------------------------------------
+   Misma identidad que el Hero del Home: franja compacta de logos, bloque
+   azul petróleo con patrón, icono de la sección como protagonista y una
+   mini navegación con "Estás aquí". 100% CSS, sin JavaScript.
+   ========================================================================== */
+
+/* Iconos independientes (no dependen de clases ancestro) */
+.papiit-theme-wrapper .papiit-ico-publicaciones {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_publicaciones_activo.svg"), url("../../assets/vendor/papiit-hero/icono_publicaciones_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-ico-difusion {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_difusion_activo.svg"), url("../../assets/vendor/papiit-hero/icono_difusion_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-ico-responsables {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_responsables_activo.svg"), url("../../assets/vendor/papiit-hero/icono_responsables_activo.svg");
+}
+
+.papiit-theme-wrapper .papiit-ico-participantes {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_participantes_activo.svg"), url("../../assets/vendor/papiit-hero/icono_participantes_activo.svg");
+}
+
+/* Tonos claros y halos por sección (para usarse sobre fondo oscuro) */
+.papiit-theme-wrapper .papiit-sec-publicaciones {
+  --papiit-theme-light: #F9BA0D;
+  --papiit-theme-glow: rgba(249, 186, 13, 0.28);
+}
+
+.papiit-theme-wrapper .papiit-sec-difusion {
+  --papiit-theme-light: #00A6C2;
+  /* Halo más claro: el triángulo cian casi coincide con el fondo petróleo */
+  --papiit-theme-glow: rgba(132, 194, 204, 0.55);
+}
+
+.papiit-theme-wrapper .papiit-sec-responsables {
+  --papiit-theme-light: #E2553A;
+  --papiit-theme-glow: rgba(188, 46, 24, 0.38);
+}
+
+.papiit-theme-wrapper .papiit-sec-participantes {
+  --papiit-theme-light: #EF7A4E;
+  --papiit-theme-glow: rgba(239, 122, 78, 0.32);
+}
+
+/* --- Contenedor --- */
+.papiit-theme-wrapper .papiit-subhero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3rem;
+  background-color: #ffffff;
+  box-shadow: 0 30px 60px rgba(1, 62, 76, 0.18);
+  margin-bottom: 4rem;
+}
+
+/* --- 1. Franja compacta de logos --- */
+.papiit-theme-wrapper .papiit-subhero-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 2.5rem;
+  background: linear-gradient(90deg, #ffffff 0%, #eef0f1 50%, #c9cdd0 100%);
+  border-bottom: 4px solid var(--papiit-petroleo);
+}
+
+.papiit-theme-wrapper .papiit-subhero-logos .papiit-logos {
+  gap: 1rem;
+}
+
+.papiit-theme-wrapper .papiit-subhero-logos .papiit-logo {
+  height: 46px;
+}
+
+.papiit-theme-wrapper .papiit-subhero-logos .papiit-logo-iibi {
+  height: 38px;
+}
+
+.papiit-theme-wrapper .papiit-subhero-logos .papiit-logo-dgapa {
+  height: 24px;
+}
+
+.papiit-theme-wrapper .papiit-subhero-project {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: right;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: var(--papiit-petroleo);
+}
+
+.papiit-theme-wrapper .papiit-subhero-project span {
+  display: block;
+  color: var(--papiit-tag-naranja);
+}
+
+/* --- 2. Bloque principal oscuro con el icono protagonista --- */
+.papiit-theme-wrapper .papiit-subhero-main {
+  position: relative;
+  padding: 3.5rem 0 3rem;
+  background-color: var(--papiit-petroleo);
+  background-image:
+    radial-gradient(circle at 80% 50%, var(--papiit-theme-glow) 0%, rgba(1, 62, 76, 0) 45%),
+    linear-gradient(180deg, rgba(0, 36, 44, 0.35) 0%, rgba(0, 36, 44, 0) 60%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzBCNTQ2Nicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  background-size: auto, auto, 56px 100px;
+  color: #ffffff;
+}
+
+/* Barra lateral en el color de la sección */
+.papiit-theme-wrapper .papiit-subhero-main::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background-color: var(--papiit-theme);
+}
+
+.papiit-theme-wrapper .papiit-subhero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--papiit-celeste);
+  margin-bottom: 0.9rem;
+}
+
+.papiit-theme-wrapper .papiit-subhero-eyebrow strong {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  color: var(--papiit-tag-naranja);
+}
+
+.papiit-theme-wrapper .papiit-subhero-title {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem) !important;
+  line-height: 1.02;
+  letter-spacing: 1px;
+  color: #ffffff !important;
+  margin: 0;
+  text-shadow: 0 0 18px #00242C;
+}
+
+.papiit-theme-wrapper .papiit-subhero-title span {
+  display: block;
+  color: var(--papiit-theme-light);
+}
+
+/* Franja de la sección + insignia "Estás aquí" */
+.papiit-theme-wrapper .papiit-subhero-marker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.papiit-theme-wrapper .papiit-subhero-stripe {
+  width: 90px;
+  height: 6px;
+  font-size: 0;
+  line-height: 0;
+  background-color: var(--papiit-theme-light);
+}
+
+.papiit-theme-wrapper .papiit-here-badge {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.4rem 0.8rem;
+  border-radius: 50rem;
+  background-color: var(--papiit-theme);
+  color: #ffffff;
+}
+
+.papiit-theme-wrapper .papiit-subhero-desc {
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #dcecef !important;
+  max-width: 680px;
+  margin: 0;
+}
+
+.papiit-theme-wrapper .papiit-subhero-desc-long {
+  font-size: 0.97rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* Icono protagonista: halo + flotación suave */
+.papiit-theme-wrapper .papiit-subhero-figure {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.papiit-theme-wrapper .papiit-subhero-figure::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--papiit-theme-glow) 0%, rgba(1, 62, 76, 0) 70%);
+}
+
+.papiit-theme-wrapper .papiit-subhero-icon {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+  animation: papiitFloat 5s ease-in-out infinite;
+}
+
+@keyframes papiitFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+/* --- 3. Mini navegación entre secciones ("Estás aquí") --- */
+.papiit-theme-wrapper .papiit-subnav {
+  padding: 1.25rem 0;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 100%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzg0QzJDQycgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  background-size: auto, 56px 100px;
+}
+
+.papiit-theme-wrapper .papiit-subnav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.8rem;
+  text-decoration: none !important;
+  color: var(--papiit-petroleo) !important;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.papiit-theme-wrapper .papiit-subnav-icon {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: grayscale(0.85);
+  opacity: 0.65;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.papiit-theme-wrapper .papiit-subnav-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.papiit-theme-wrapper .papiit-subnav-label {
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+.papiit-theme-wrapper .papiit-subnav-hint {
+  font-family: 'Roboto PAPIIT', Roboto, Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--papiit-petroleo);
+  opacity: 0.75;
+}
+
+/* Otras secciones: al pasar el cursor recuperan su color */
+.papiit-theme-wrapper a.papiit-subnav-item:hover,
+.papiit-theme-wrapper a.papiit-subnav-item:focus {
+  background-color: rgba(132, 194, 204, 0.18);
+  transform: translateY(-3px);
+}
+
+.papiit-theme-wrapper a.papiit-subnav-item:hover .papiit-subnav-icon,
+.papiit-theme-wrapper a.papiit-subnav-item:focus .papiit-subnav-icon {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.papiit-theme-wrapper a.papiit-subnav-item:hover .papiit-subnav-label,
+.papiit-theme-wrapper a.papiit-subnav-item:focus .papiit-subnav-label {
+  color: var(--papiit-theme);
+}
+
+/* Sección actual */
+.papiit-theme-wrapper .papiit-subnav-item.is-current {
+  background-color: #ffffff;
+  box-shadow: 0 10px 24px rgba(1, 62, 76, 0.12);
+  cursor: default;
+}
+
+.papiit-theme-wrapper .papiit-subnav-item.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--papiit-theme);
+}
+
+.papiit-theme-wrapper .papiit-subnav-item.is-current .papiit-subnav-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.papiit-theme-wrapper .papiit-subnav-item.is-current .papiit-subnav-label {
+  color: var(--papiit-theme);
+}
+
+.papiit-theme-wrapper .papiit-subnav-item.is-current .papiit-subnav-hint {
+  color: var(--papiit-theme);
+  opacity: 1;
+  font-weight: 500;
+}
+
+/* --- Responsive --- */
+@media (max-width: 991.98px) {
+  .papiit-theme-wrapper .papiit-subhero {
+    border-radius: 2rem;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-logos {
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-project {
+    display: none;
+  }
+
+  /* Anula el estilo móvil de los logos del Home dentro de la franja compacta */
+  .papiit-theme-wrapper .papiit-subhero-logos .papiit-logos {
+    padding: 0;
+    margin: 0;
+    background: none;
+    flex-wrap: nowrap;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-main {
+    background-image:
+      radial-gradient(circle at 50% 22%, var(--papiit-theme-glow) 0%, rgba(1, 62, 76, 0) 40%),
+      linear-gradient(180deg, rgba(0, 36, 44, 0.35) 0%, rgba(0, 36, 44, 0) 60%),
+      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1NicgaGVpZ2h0PScxMDAnIHZpZXdCb3g9JzAgMCA1NiAxMDAnPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzBCNTQ2Nicgc3Ryb2tlLXdpZHRoPScyLjQnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzEnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgMCknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgNyknPjxwYXRoIGQ9J00yOCA2NkwwIDUwTDAgMTZMMjggMEw1NiAxNkw1NiA1MEwyOCA2NkwyOCAxMDAnLz48cGF0aCBkPSdNMjggMEwyOCAzNEwwIDUwTDAgODRMMjggMTAwTDU2IDg0TDU2IDUwTDI4IDM0Jy8+PC9nPjxnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzA4NDk1QScgc3Ryb2tlLXdpZHRoPScxLjInIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIG9wYWNpdHk9JzAuNzUnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDAgLTkzKSc+PHBhdGggZD0nTTI4IDY2TDAgNTBMMCAxNkwyOCAwTDU2IDE2TDU2IDUwTDI4IDY2TDI4IDEwMCcvPjxwYXRoIGQ9J00yOCAwTDI4IDM0TDAgNTBMMCA4NEwyOCAxMDBMNTYgODRMNTYgNTBMMjggMzQnLz48L2c+PC9zdmc+");
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-main {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-figure {
+    max-width: 230px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .papiit-theme-wrapper .papiit-subhero-logos .papiit-logo {
+    height: 34px;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-logos .papiit-logo-iibi {
+    height: 28px;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-logos .papiit-logo-dgapa {
+    height: 18px;
+  }
+
+  .papiit-theme-wrapper .papiit-subhero-desc-long {
+    text-align: left;
+  }
+
+  .papiit-theme-wrapper .papiit-subnav-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.4rem;
+  }
+
+  .papiit-theme-wrapper .papiit-subnav-text {
+    align-items: center;
+  }
+
+  .papiit-theme-wrapper .papiit-subnav-icon {
+    flex-basis: auto;
+    width: 50px;
+    height: 50px;
+  }
+
+  .papiit-theme-wrapper .papiit-subnav-label {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papiit-theme-wrapper .papiit-subhero-icon {
+    animation: none;
+  }
+
+  .papiit-theme-wrapper .papiit-subnav-item,
+  .papiit-theme-wrapper .papiit-subnav-icon {
+    transition: none !important;
+  }
 }

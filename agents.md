@@ -7,7 +7,9 @@
 * **Proyecto:** PAPIIT IG300724 "Comunidades digitales emergentes de creación de conocimiento".
 * **Institución:** UNAM (Universidad Nacional Autónoma de México) / IIBI / CISAN.
 * **Objetivo:** Maquetar la interfaz pública (Frontend) que se inyectará en el CMS **Omeka S v4.2.0**.
-* **Contenido de Autoridad:** Todos los recursos, textos y enlaces oficiales provienen del archivo `Omeka_colecciones.md`. **Regla estricta:** No inventar contenido de relleno, métricas ni secciones que no existan en el documento base.
+* **Sitio público:** `https://mediateca.iibi.cisan.unam.mx` (sitio PAPIIT: `/s/papiit/`, sitio Tamazola: `/s/museo-Tamazola/`). **Usar siempre este dominio en enlaces absolutos**; la IP `132.248.159.9` está obsoleta para enlaces y no debe volver a aparecer en `src/PAPIIT/`.
+* **Tema de Omeka S en uso:** **Lively** (`/themes/lively/`). El CSS personalizado de cada sitio se carga mediante el módulo **CSS Editor** (`/s/<sitio>/css-editor`), después del CSS del tema.
+* **Contenido de Autoridad:** Todos los recursos, textos y enlaces oficiales provienen del archivo `docs/Omeka_colecciones.md`. **Regla estricta:** No inventar contenido de relleno, métricas ni secciones que no existan en el documento base.
 
 ---
 
@@ -17,7 +19,17 @@
 * **Frameworks Externos (vía CSS):** 
   * Bootstrap v5.3.8
   * Bootstrap Icons v1.11.3
-  * *Nota para la IA:* Estos frameworks se cargan localmente usando `@import` al inicio del archivo `style.css` (`/application/asset/vendor/...`).
+  * *Nota para la IA:* Estos frameworks se cargan localmente usando `@import` al inicio del archivo `style.css` (`/application/asset/vendor/...`). El tema Lively **no** carga Bootstrap por sí mismo: depende de esos `@import`.
+* **Recursos propios instalados en el servidor** (carpeta `vendor/`, ver sección 7):
+  * `/application/asset/vendor/papiit-hero/`: iconos de sección, logos institucionales y fuentes (Antonio Bold, Roboto) del rediseño PAPIIT 2026. Copia local: `assets/vendor/papiit-hero/`.
+  * `/application/asset/vendor/pdfjs/`: Mozilla PDF.js (`pdf.min.js`, `pdf.worker.min.js`, `cmaps/`) para los visores PDF. Copia local: `assets/vendor/pdfjs/`.
+* **Rutas duales producción/local en CSS (patrón obligatorio para recursos propios):** cada `url()` declara dos capas; el navegador ignora la que no exista, así que el mismo `style.css` funciona en local y en Omeka sin editar rutas:
+  ```css
+  background-image: url("/application/asset/vendor/papiit-hero/logo_unam.svg"), url("../../assets/vendor/papiit-hero/logo_unam.svg");
+  /* En @font-face se usa la lista de src, que también hace fallback: */
+  src: url('/application/asset/vendor/papiit-hero/antonio-bold.ttf') format('truetype'), url('../../assets/vendor/papiit-hero/antonio-bold.ttf') format('truetype');
+  ```
+* **Probar en local:** servir el repositorio con `python3 -m http.server 8000` desde la raíz y abrir `http://localhost:8000/src/PAPIIT/papiit.html`. Con `file://` Firefox bloquea las fuentes de carpetas superiores.
 * **Regla Estricta de Buenas Prácticas (Separación de Estilos vs HTML):**
   * **Prohibido saturar el HTML con atributos `style="..."` repetitivos.** Toda regla visual recurrente (dimensiones de cajas, recuadros de iconos, bordes coloreados, gradientes temáticos, tamaños de fuente, transformaciones, sellos y botones) **debe definirse obligatoriamente como clase CSS semántica en su respectivo archivo `style.css`**, encapsulada bajo el wrapper correspondiente (`.tamazola-theme-wrapper` o `.papiit-theme-wrapper`).
   * **Motivos de arquitectura y compatibilidad:**
@@ -35,7 +47,20 @@
   * **Azul Secundario (Interactivos):** `#0d47a1` (Para botones y elementos hover).
   * **Azul Acento:** `#1565c0` (Para detalles y pre-títulos).
   * **Fondo Principal:** `#f8f9fa` (Gris/Azul muy suave para contraste con tarjetas blancas).
-  * *Regla:* **Prohibido** usar colores naranjas (`#ee8219`) o amarillos, así como diseños tipo *Glassmorphism*.
+  * *Regla:* **Prohibido** usar colores naranjas (`#ee8219`) o amarillos arbitrarios, así como diseños tipo *Glassmorphism*. **Excepción oficial:** la paleta del rediseño PAPIIT 2026 (abajo), que sí incluye dorado y terracota por diseño institucional. Esos colores **no** deben "corregirse".
+* **Paleta Oficial PAPIIT 2026** (fuente: `design/papiit-2026/Final_el completo.pdf`; variables en `.papiit-theme-wrapper`):
+  * **Azul petróleo (base institucional):** `#013E4C` (`--papiit-petroleo`). **Celeste:** `#84C2CC` (`--papiit-celeste`).
+  * **Título:** dorado `#DDAA04` (línea 1) y naranja `#D3530F` (línea 2). **Código del proyecto:** `#EA5B0C`.
+  * **Color por sección** (cada sección tiene su color; clases `.papiit-sec-*` definen `--papiit-theme`, `--papiit-theme-dark`, `--papiit-theme-light` y `--papiit-theme-glow`):
+    | Sección | Clase | Principal | Oscuro | Claro (sobre fondo oscuro) |
+    | :--- | :--- | :--- | :--- | :--- |
+    | Publicaciones | `.papiit-sec-publicaciones` | `#B08900` | `#725915` | `#F9BA0D` |
+    | Difusión y divulgación | `.papiit-sec-difusion` | `#00546C` | `#00242C` | `#00A6C2` |
+    | Responsables | `.papiit-sec-responsables` | `#91230D` | `#5B150B` | `#E2553A` |
+    | Participantes | `.papiit-sec-participantes` | `#D3530F` | `#9A3915` | `#EF7A4E` |
+  * **Regla del texto institucional:** el texto descriptivo del proyecto va **siempre en azul petróleo `#013E4C`, nunca en gris** (`#706F6F`, `#6c757d`…), ni animado.
+  * El cian de Difusión casi coincide con el fondo petróleo: sobre fondos oscuros usar su tono claro o un halo celeste para dar contraste.
+* **Tipografías PAPIIT 2026 (locales, sin CDN):** `'Antonio PAPIIT'` (Antonio Bold) para títulos, etiquetas y pestañas en mayúsculas; `'Roboto PAPIIT'` (400 y 500) para el texto descriptivo.
 
 ---
 
@@ -95,6 +120,43 @@ Diseñadas para acervos documentales con manuscritos históricos y transcripcion
 * **Iconos en Círculo:** `.hub-icon-circle-archivo` y `.hub-icon-circle-museo` con centrado flexbox estricto y sin espacios en blanco (usando `&zwj;`).
 * **Botones de Redirección:** `.btn-hub-archivo` y `.btn-hub-museo` con estados `:hover` forzados a `color: #ffffff !important;` y leve elevación (`translateY(-2px)`).
 
+### H. Hero Interactivo del Home PAPIIT (rediseño 2026, `papiit.html`)
+Replica el storyboard de 5 estados del PDF maestro. **100% CSS, sin JavaScript.**
+* **Contenedor:** `.papiit-hero` (isla redondeada).
+* **Cabezal:** `.papiit-hero-head`, con fondo petróleo y el patrón isométrico en data URI. Dentro van la cinta gris `.papiit-hero-ribbon`, los logos `.papiit-logos` > `.papiit-logo.papiit-logo-{unam|iibi|cisan|dgapa}` (spans con `background-image`) y el título `h1.papiit-hero-title` con `.papiit-title-line-1` y `.papiit-title-line-2`.
+* **Cuerpo:** `.papiit-hero-body`, con el patrón celeste. Contiene:
+  * El sello `.papiit-project-tag` (eyebrow, `PAPIIT` e `IG300724`, con corte diagonal mediante `clip-path`).
+  * La franja `.papiit-color-stripe` y la leyenda enlazada `.papiit-project-legend` > `a.papiit-legend-item.papiit-sec-*`.
+  * La caja institucional `.papiit-desc-box`, formada por `.papiit-desc-header`, `.papiit-desc-lead`, `.papiit-desc-text` y `.papiit-desc-collab` con las pastillas `.papiit-desc-chip`.
+* **Navegación de 4 tarjetas:** `.papiit-nav-card.papiit-sec-*` (`col-6 col-lg-3`, 2×2 en móvil). Cada tarjeta tiene:
+  * `a.papiit-nav-icon`, con dos capas: `.papiit-icon-rest` (reposo, escala 0.65) y `.papiit-icon-active` (activo).
+  * `.papiit-nav-tab`, la pestaña con apuntador diagonal en `::before` y `clip-path`, que contiene `a.papiit-nav-label.stretched-link`.
+* **Estados:** `:hover` y `:focus-within` sobre la tarjeta hacen que el icono crezca, la tarjeta suba 6 px y la pestaña tome `--papiit-theme`. Se respeta `prefers-reduced-motion`.
+* **Área clicable del icono:** el cuadro del icono es más ancho que su columna (130 %), por lo que lleva `pointer-events: none` y solo su `::after` central recibe el clic. Así no se activa la tarjeta vecina.
+* **Hub inferior:** `.papiit-hub-card.papiit-sec-*` con `.papiit-hub-icon` y el botón `.btn-papiit-theme`.
+
+### I. Hero de Subpáginas PAPIIT (`coleccionesPAPIIT/*.html`)
+Misma identidad que el Home, con el **icono de la sección como protagonista** y un indicador de página actual.
+* **Contenedor:** `.papiit-subhero` (sin clase de sección en el contenedor; ver sección J).
+* **Franja de logos compacta:** `.papiit-subhero-logos` (reutiliza `.papiit-logos`) junto a `.papiit-subhero-project`, que se oculta en móvil.
+* **Bloque principal:** `.papiit-subhero-main.papiit-sec-*` (petróleo, patrón, halo del color de la sección y barra lateral de color). Contiene:
+  * `.papiit-subhero-eyebrow`.
+  * `h1.papiit-subhero-title`, cuya segunda línea va en un `<span>` con el tono claro de la sección.
+  * `.papiit-subhero-marker`, formado por `.papiit-subhero-stripe` y la insignia `.papiit-here-badge` («Estás aquí»).
+  * `.papiit-subhero-desc`, con la variante `-long` para textos largos.
+  * `.papiit-subhero-figure` > `.papiit-subhero-icon.papiit-ico-*`, con flotación suave. El anillo punteado se retiró por petición del usuario: **no reintroducirlo**.
+* **Mini navegación:** `.papiit-subnav` > `.papiit-subnav-item.papiit-sec-*`.
+  * La sección actual es un `<span>` con `.is-current` y **no es enlace**.
+  * Las demás son `<a>` en gris (`grayscale`) que recuperan su color con `:hover`.
+* Los textos de cada Hero son los oficiales que ya existían; no inventar nuevos.
+
+### J. Iconos de Sección (SVG en `papiit-hero/`)
+* **Archivos:** `icono_{publicaciones|difusion|responsables|participantes}_activo.svg` e `icono_publicaciones_reposo.svg`, que es el único de reposo que entregó el diseño. Las otras secciones usan el SVG activo a escala reducida como reposo.
+* **Marco común:** los SVG tienen el `viewBox` normalizado a un marco cuadrado de 520 u centrado en el triángulo, así que todos se alinean igual con `background-size: contain`.
+* **Clases independientes `.papiit-ico-{seccion}`** (usar en componentes nuevos): ponen el `background-image` directamente sobre el elemento. **Evitar** selectores del tipo `.papiit-sec-X .icono` cuando haya secciones anidadas (por ejemplo, la mini navegación dentro de un Hero de sección), porque el ancestro más externo puede imponer el icono equivocado.
+* **Logos:** `logo_{unam|iibi|cisan|dgapa}.svg`, separados de `logos_institucionales.svg`.
+* Los SVG originales de Illustrator de 2 a 6 MB (cinta, cabezal y fondos) **no se usan**: se reconstruyeron con CSS, texto real y un patrón de ~1 KB en data URI.
+
 ---
 
 ## 5. Solución de Problemas Críticos en Omeka S (Quirks)
@@ -141,19 +203,123 @@ Al inyectar código en Omeka S, los estilos globales del tema de Omeka suelen "r
     2. **Paso de Bytes en Memoria (`Uint8Array`):** Extraer el `arrayBuffer()` de la respuesta e inyectarlo en memoria directamente a `pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) })`. De esta forma, el visor no realiza ninguna petición de red adicional.
     3. **Worker Local en Memoria (`Blob Worker`):** Instanciar el worker creando un `Blob` local en tiempo de ejecución (`URL.createObjectURL(blob)` envolviendo `importScripts`), lo que garantiza que el worker herede un origen local y no falle por políticas de seguridad cruzada.
     4. **Limpieza de Recursos:** Utilizar `AbortController` para abortar descargas en curso si el usuario cierra el modal antes de que finalice la transferencia, y destruir la instancia `pdfDoc.destroy()` para evitar fugas de memoria en documentos históricos voluminosos (10MB - 50MB).
+  * **Ruta de PDF.js:** desde noviembre de 2026 PDF.js está instalado en el servidor en `/application/asset/vendor/pdfjs/`. El visor de `ArchivoBienesComunales.html` lo carga desde ahí y conserva `../../../assets/vendor/pdfjs/` como respaldo local.
+* **Ancho limitado por el tema Lively (diseño "deformado" o con grandes márgenes):**
+  * **Problema:** Lively envuelve todo el contenido de la página en `#content.container`, con `max-width: 1440px`, `padding: 0 30px` y `padding-top: 4rem`. Sumado a los márgenes propios de las islas (`mx-3 mx-lg-5`), en pantallas anchas el diseño queda angosto y con franjas vacías.
+  * **Solución obligatoria (ya aplicada en `src/PAPIIT/style.css`, bloque «AJUSTE PARA OMEKA S»):** técnica *full-bleed*, limitada con `:has()` a las páginas que contienen el wrapper:
+    ```css
+    html:has(.papiit-theme-wrapper), body:has(.papiit-theme-wrapper) { overflow-x: clip; }
+    .papiit-theme-wrapper { width: 100vw !important; max-width: 100vw !important;
+      margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important; }
+    #content:has(.papiit-theme-wrapper) { padding-top: 1.5rem; padding-bottom: 0; }
+    ```
+    Usar `overflow-x: clip` y **no** `hidden`: `hidden` crea un contenedor de desplazamiento y rompe los elementos `sticky` del tema. El contenido interior sigue centrado por los `.container` de Bootstrap. Si se necesita lo mismo en Tamazola, replicarlo con `.tamazola-theme-wrapper`.
+  * **Verificación:** no basta con abrir los HTML locales, porque ahí no existe el contenedor de Lively. Para validar, se puede descargar el HTML de una página real, sustituir el bloque por el nuevo y enlazar el `style.css` local, con un `?v=N` para evitar la caché.
+* **El banner de página de Lively** (`.main-banner`, con logos y título del sitio) aparece encima del contenido. El Hero PAPIIT repite esa información; si se decide ocultarlo, hacerlo solo con `body:has(.papiit-theme-wrapper) .main-banner { display: none; }`.
+* **Preferir CSS sobre JavaScript para interacciones visuales:** los estados de hover, foco, toque y animaciones se resuelven con `:hover`, `:focus-within`, `transition` y `@keyframes`. Reservar Vanilla JS solo para lo que CSS no puede hacer (modales, visor PDF).
+* **Clases de Lively que chocan con Bootstrap:** Lively define su propio `.container` (`max-width: 1440px; padding: 0 15px/30px`). Como el CSS Editor se carga después, el `.container` de Bootstrap gana dentro de nuestros bloques, pero hay que contar con ese doble relleno al calcular anchos.
+* **URLs relativas dentro del CSS Editor:** el CSS se sirve desde `/s/<sitio>/css-editor`, así que una `url()` relativa se resuelve contra esa ruta. Por eso los recursos de producción se referencian con **rutas absolutas** `/application/asset/vendor/...`, y la relativa solo sirve como respaldo local (ver sección 2).
 
 ---
 
-## 6. Archivos Clave del Proyecto
-1. **[src/PAPIIT/papiit.html](file:///d:/OMEKAS/src/PAPIIT/papiit.html)**: Portal de navegación o Home del sitio PAPIIT. Rediseñado como un hub que enlaza a las subpáginas `/s/papiit/page/publicaciones` y `/s/papiit/page/ProductosDeDifusionYDivulgacion` mediante tarjetas interactivas gigantes, libre de listados redundantes y sin estilos inline.
-2. **[src/PAPIIT/coleccionesPAPIIT/publicaciones.html](file:///d:/OMEKAS/src/PAPIIT/coleccionesPAPIIT/publicaciones.html)**: Subpágina de la colección de Publicaciones con descarga de EPUBs y lectura directa de PDFs.
-3. **[src/PAPIIT/coleccionesPAPIIT/productosDeDifusionYDivulgacion.html](file:///d:/OMEKAS/src/PAPIIT/coleccionesPAPIIT/productosDeDifusionYDivulgacion.html)**: Subpágina de la colección de Difusión con tarjetas horizontales completamente integradas con `.stretched-link` y el degradado del héroe color vino.
-4. **[src/PAPIIT/style.css](file:///d:/OMEKAS/src/PAPIIT/style.css)**: Hoja de estilos centralizada para el tema PAPIIT (`.papiit-theme-wrapper`). Contiene variables, gradientes de héroes, colores temáticos de portadas y transiciones hover de tarjetas.
-5. **[src/MuseoTamazola/museoTamazola.html](file:///d:/OMEKAS/src/MuseoTamazola/museoTamazola.html)**: Portal de inicio y Hub del Museo Tamazola (`/s/museo-Tamazola/page/museo-tamazola`). Contiene el héroe descriptivo y las tarjetas de acceso rápido al Archivo de Bienes Comunales y al Museo Comunitario, 100% libre de atributos `style=""`.
-6. **[src/MuseoTamazola/colecciones Tamazola/museoDigitalComunitario.html](file:///d:/OMEKAS/src/MuseoTamazola/colecciones%20Tamazola/museoDigitalComunitario.html)**: Subpágina del Museo Digital Comunitario (`/s/museo-Tamazola/page/museodigitalcomunitario`). Maqueta las 6 colecciones culturales (Memoria oral, música, fiestas patronales, pedimentos, danzas) en tarjetas horizontales semánticas sin estilos inline.
-7. **[src/MuseoTamazola/colecciones Tamazola/ArchivoBienesComunales.html](file:///d:/OMEKAS/src/MuseoTamazola/colecciones%20Tamazola/ArchivoBienesComunales.html)**: Subcolección del Archivo del Comisariado de Bienes Comunales de Tamazola (`/s/museo-Tamazola/page/archivo-bienes-comunales`). Integra el grid en 4 columnas temáticas por épocas históricas, soporte dual de versiones (**Manuscrito Original** y **Transcripción Paleográfica**), y el visor seguro en modal Canvas (PDF.js) que permite alternar entre ambas versiones en tiempo real sin barras nativas de descarga ni estilos inline.
-8. **[src/MuseoTamazola/style.css](file:///d:/OMEKAS/src/MuseoTamazola/style.css)**: Hoja de estilos centralizada para el tema del Museo Tamazola (`.tamazola-theme-wrapper`). Contiene variables ocre/tierra, componentes compartidos (banners, sellos, badges), tarjetas históricas duales y el diseño del visor modal PDF con Canvas.
-9. **[src/MuseoTamazola/colecciones Tamazola/Archivo_LinksPDFs.csv](file:///d:/OMEKAS/src/MuseoTamazola/colecciones%20Tamazola/Archivo_LinksPDFs.csv)**: Archivo maestro de metadatos y enlaces PDF para el Archivo de Bienes Comunales (42 registros con columnas de `link pdf original` y `link pdf translitearacion`).
-10. **[Omeka_colecciones.md](file:///d:/OMEKAS/Omeka_colecciones.md)**: Fuente única de verdad para el contenido textual y los hipervínculos de los recursos.
+## 6. Estructura del Repositorio
+Reorganizada el 19 de noviembre de 2026. **Respetar esta estructura** al crear archivos nuevos.
 
+```text
+IBII-Omeka-Frontend/
+├── README.md                     # Presentación del repositorio y guía rápida
+├── agents.md                     # Contexto técnico para asistentes de IA (reglas, quirks de Omeka, despliegue)
+├── .gitignore
+│
+├── src/                          # Código que se pega en Omeka S (HTML de páginas + CSS de cada sitio)
+│   ├── PAPIIT/                   # Sitio /s/papiit/
+│   │   ├── papiit.html           #   Home (Hero interactivo + hub de secciones)
+│   │   ├── style.css             #   CSS del sitio PAPIIT (se pega en el CSS Editor)
+│   │   └── coleccionesPAPIIT/    #   Subpáginas
+│   │       ├── publicaciones.html
+│   │       ├── productosDeDifusionYDivulgacion.html
+│   │       ├── responsables.html
+│   │       └── participantes.html
+│   └── MuseoTamazola/            # Sitio /s/museo-Tamazola/
+│       ├── museoTamazola.html    #   Home del museo
+│       ├── style.css             #   CSS del sitio Tamazola
+│       └── coleccionesTamazola/  #   Subpáginas y datos
+│           ├── ArchivoBienesComunales.html   # Incluye el visor PDF (PDF.js en canvas)
+│           ├── museoDigitalComunitario.html
+│           └── Archivo_LinksPDFs.csv         # Metadatos y enlaces de los PDF del archivo
+│
+├── assets/                       # Recursos estáticos para desarrollo local
+│   ├── vendor/                   #   ESPEJO de /application/asset/vendor/ del servidor
+│   │   ├── bootstrap-5.3.8-dist/
+│   │   ├── bootstrap-icons-1.13.1/
+│   │   ├── pdfjs/                #   Instalado en el servidor (vendor/pdfjs/)
+│   │   └── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
+│   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
+│
+├── design/                       # Insumos originales de diseño (NO se publican tal cual)
+│   ├── papiit-2026/              #   PDF maestro, SVG de Illustrator, fuentes y plan de animación
+│   └── iconos-extras/            #   Iconos adicionales entregados por diseño (sin usar aún)
+│
+├── docs/                         # Documentación
+│   ├── actualizacion Iconos.md   #   Entregable: rediseño de iconos/Hero 2026 y despliegue al servidor
+│   ├── Omeka_colecciones.md      #   FUENTE DE VERDAD de textos y enlaces oficiales
+│   ├── guia_git_parte1.md        #   Guía/bitácora de Git (histórica; menciona rutas antiguas)
+│   └── tamazola/
+│       └── optimizaciones_visor_pdf.md  # Documentación técnica del visor PDF
+│
+└── tools/
+    └── legacy/                   # Scripts de un solo uso ya aplicados (rutas d:/OMEKAS obsoletas)
+```
+
+**Reglas de organización:**
+* **Sin espacios ni acentos** en nombres de carpetas nuevas: usar `camelCase` para páginas (`coleccionesPAPIIT`) y `kebab-case` para recursos (`papiit-hero`). Los nombres con `ñ` o acentos se guardan de forma distinta en macOS (NFD) y Linux (NFC) y rompen rutas.
+* **`assets/vendor/` refleja exactamente** `/application/asset/vendor/` del servidor. Una librería o recurso nuevo que se vaya a instalar en Omeka va aquí, con el mismo nombre de carpeta que tendrá en el servidor.
+* **Rutas relativas de desarrollo** (en el bloque `BORRAR PARA PRODUCCIÓN` de cada HTML y en la segunda capa de las `url()` del CSS):
+  * Desde `src/<Sitio>/archivo.html`: `../../assets/vendor/...`
+  * Desde `src/<Sitio>/colecciones<Sitio>/archivo.html`: `../../../assets/vendor/...`
+  * Desde `src/<Sitio>/style.css`: `../../assets/vendor/...` (las `url()` del CSS se resuelven respecto al propio CSS)
+* **Documentación nueva** va en `docs/`; los **insumos de diseño** en `design/<proyecto>/`; los scripts auxiliares en `tools/`.
+* **Archivos > 100 MB** (el PDF maestro de diseño, de 102 MB) están en `.gitignore` (`design/**/*.pdf`), porque GitHub los rechaza.
+
+---
+
+## 7. Archivos Clave del Proyecto
+1. **[src/PAPIIT/papiit.html](src/PAPIIT/papiit.html)**: Home del sitio PAPIIT. Contiene el Hero interactivo 2026 (componente H) con navegación a las 4 subpáginas (`publicaciones`, `ProductosDeDifusionYDivulgacion`, `responsables`, `participantes`) y el hub inferior de tarjetas. Sin estilos en línea en los bloques nuevos.
+2. **[src/PAPIIT/coleccionesPAPIIT/publicaciones.html](src/PAPIIT/coleccionesPAPIIT/publicaciones.html)**: Subpágina de la colección de Publicaciones con descarga de EPUBs y lectura directa de PDFs.
+3. **[src/PAPIIT/coleccionesPAPIIT/productosDeDifusionYDivulgacion.html](src/PAPIIT/coleccionesPAPIIT/productosDeDifusionYDivulgacion.html)**: Subpágina de la colección de Difusión con tarjetas `.stretched-link`. Hero de sección en cian (componente I).
+3a. **`src/PAPIIT/coleccionesPAPIIT/responsables.html`** y **`participantes.html`**: subpáginas de Responsables (Hero vino; las fotos se cargan desde `https://mediateca.iibi.cisan.unam.mx/files/asset/...`) y de Participantes (Hero terracota). Las cuatro subpáginas comparten el componente I.
+4. **[src/PAPIIT/style.css](src/PAPIIT/style.css)**: Hoja de estilos centralizada para el tema PAPIIT (`.papiit-theme-wrapper`). Bloques principales:
+   * El ajuste full-bleed para Lively, al inicio del archivo.
+   * Las clases históricas (portadas, tarjetas horizontales, botones `btn-hero-*`).
+   * «HERO INTERACTIVO PAPIIT» (componente H).
+   * «HERO DE SUBPÁGINAS PAPIIT» (componentes I y J).
+   Las clases `.hero-publications` y `.hero-difusion` ya no se usan, pero se conservan.
+4a. **`assets/vendor/papiit-hero/`**: SVG optimizados y fuentes; es el espejo local de `/application/asset/vendor/papiit-hero/`.
+4b. **`design/papiit-2026/`**: insumos originales del diseño (PDF maestro, SVG de Illustrator, fuentes y `plan_animacion_logos_papiit.md`). **No** se publican tal cual.
+4c. **`docs/actualizacion Iconos.md`**: documentación entregable del rediseño 2026 y del despliegue (historial detallado, decisiones y verificación).
+5. **[src/MuseoTamazola/museoTamazola.html](src/MuseoTamazola/museoTamazola.html)**: Portal de inicio y Hub del Museo Tamazola (`/s/museo-Tamazola/page/museo-tamazola`). Contiene el héroe descriptivo y las tarjetas de acceso rápido al Archivo de Bienes Comunales y al Museo Comunitario, 100% libre de atributos `style=""`.
+6. **[src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html](src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html)**: Subpágina del Museo Digital Comunitario (`/s/museo-Tamazola/page/museodigitalcomunitario`). Maqueta las 6 colecciones culturales (Memoria oral, música, fiestas patronales, pedimentos, danzas) en tarjetas horizontales semánticas sin estilos inline.
+7. **[src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html](src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html)**: Subcolección del Archivo del Comisariado de Bienes Comunales de Tamazola (`/s/museo-Tamazola/page/archivo-bienes-comunales`). Integra el grid en 4 columnas temáticas por épocas históricas, soporte dual de versiones (**Manuscrito Original** y **Transcripción Paleográfica**), y el visor seguro en modal Canvas (PDF.js) que permite alternar entre ambas versiones en tiempo real sin barras nativas de descarga ni estilos inline.
+8. **[src/MuseoTamazola/style.css](src/MuseoTamazola/style.css)**: Hoja de estilos centralizada para el tema del Museo Tamazola (`.tamazola-theme-wrapper`). Contiene variables ocre/tierra, componentes compartidos (banners, sellos, badges), tarjetas históricas duales y el diseño del visor modal PDF con Canvas.
+9. **[src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv](src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv)**: Archivo maestro de metadatos y enlaces PDF para el Archivo de Bienes Comunales (42 registros con columnas de `link pdf original` y `link pdf translitearacion`).
+10. **[docs/Omeka_colecciones.md](docs/Omeka_colecciones.md)**: Fuente única de verdad para el contenido textual y los hipervínculos de los recursos.
+
+---
+
+## 8. Despliegue en el Servidor (procedimiento validado)
+* **Servidor:** `132.248.159.9` (Ubuntu, Apache 2.4.58), con el dominio público `mediateca.iibi.cisan.unam.mx`. Omeka S está instalado en **`/var/www/omeka/`**.
+* **Acceso:** SSH con el usuario `omekaadmin` mediante **llave** (autorizada con `ssh-copy-id`). **Nunca** pedir, escribir ni guardar contraseñas en el chat o en archivos del repositorio.
+* **Permisos:** `/var/www/omeka/application/asset/vendor/` pertenece a `www-data`; `omekaadmin` no puede escribir ahí y `sudo` pide contraseña. Por eso el flujo es de dos pasos:
+  1. **La IA** sube los archivos a una carpeta temporal en el directorio personal y verifica la integridad comparando SHA-256 local y remoto:
+     ```bash
+     rsync -av --chmod=D755,F644 assets/vendor/<carpeta>/ omekaadmin@132.248.159.9:<carpeta>/
+     ```
+  2. **El usuario** ejecuta en su propia terminal el paso con `sudo`:
+     ```bash
+     ssh -t omekaadmin@132.248.159.9 'sudo cp -r ~/<carpeta> /var/www/omeka/application/asset/vendor/ && sudo chown -R www-data:www-data /var/www/omeka/application/asset/vendor/<carpeta>'
+     ```
+  3. **La IA** verifica con `curl` que cada archivo responda **HTTP 200** y con el tipo correcto en `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/...`, y después borra la carpeta temporal `~/<carpeta>`.
+* **Regla:** solo **agregar** carpetas nuevas en `vendor/`; no modificar ni borrar archivos existentes de Omeka S sin confirmación explícita del usuario.
+* **Ya instalado (noviembre de 2026):** `vendor/papiit-hero/` (13 archivos) y `vendor/pdfjs/` (171 archivos).
+* **Contenido de páginas:** el HTML y el CSS **no** se suben por SSH. El usuario los pega en el panel de administración de Omeka S (CSS Editor del sitio y bloques HTML de cada página), quitando el bloque marcado `BORRAR PARA PRODUCCIÓN` (`<!DOCTYPE>`, `<head>`, `<body>` y el `<script>` final).
 

@@ -7,8 +7,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Test - Colección Responsables (PAPIIT)</title>
-  <link rel="stylesheet" href="../../../assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../../../assets/bootstrap-icons-1.13.1/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../../PAPIIT/style.css">
 </head>
 
@@ -20,37 +20,88 @@
   <div class="container-fluid px-0 papiit-theme-wrapper"
     style="background-color: var(--bg-soft-primary); min-height: 100vh;">
 
-    <!-- Sección Héroe Rediseñada para Responsables -->
-    <div class="floating-section mx-3 mx-lg-5 mt-4 position-relative overflow-hidden"
-      style="border-radius: 3rem !important; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2), 0 -10px 40px rgba(0, 0, 0, 0.05) !important; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+    <!-- 1. HERO DE SECCIÓN (mismo diseño que el Home PAPIIT; 100% CSS, sin JavaScript) -->
+    <div class="papiit-subhero mx-3 mx-lg-5 mt-4">
 
-      <!-- Background Decor -->
-      <div class="position-absolute top-0 start-0 w-100 h-100"
-        style="background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 40%), radial-gradient(circle at 20% 80%, rgba(0, 0, 0, 0.2) 0%, transparent 40%); pointer-events: none;">
+      <!-- Franja compacta de logos institucionales -->
+      <div class="papiit-subhero-logos">
+        <div class="papiit-logos">
+          <span class="papiit-logo papiit-logo-unam" title="Universidad Nacional Autónoma de México">&zwj;</span>
+          <span class="papiit-logo papiit-logo-iibi" title="Instituto de Investigaciones Bibliotecológicas y de la Información">&zwj;</span>
+          <span class="papiit-logo papiit-logo-cisan" title="Centro de Investigaciones sobre América del Norte">&zwj;</span>
+          <span class="papiit-logo papiit-logo-dgapa" title="Dirección General de Asuntos del Personal Académico">&zwj;</span>
+        </div>
+        <div class="papiit-subhero-project">Comunidades digitales emergentes<span>de creación de conocimiento</span></div>
       </div>
 
-      <div class="container position-relative" style="z-index: 2; padding: 4rem 2rem;">
-        <div class="row align-items-center g-5 text-center text-lg-start">
-          <div class="col-lg-8">
-            <span class="badge rounded-pill mb-3 px-3 py-2 fw-bold text-uppercase shadow-sm"
-              style="background-color: rgba(255, 255, 255, 0.2); color: #ffffff; letter-spacing: 1.5px; border: 1px solid rgba(255, 255, 255, 0.3);">
-              Proyecto PAPIIT IG300724
-            </span>
-            <h1 class="display-4 fw-bold text-white mb-4"
-              style="line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
-              Responsables del Proyecto
-            </h1>
-            <p class="lead text-white-50 mb-0"
-              style="line-height: 1.8; font-size: 1.15rem; max-width: 700px; margin: 0 auto 0 0;">
-              Conozca al equipo multidisciplinario de investigadores de la Universidad Nacional Autónoma de México que
-              lidera este proyecto sobre comunidades virtuales.
-            </p>
-          </div>
-          <div class="col-lg-4 text-center d-none d-lg-block">
-            <div class="d-inline-flex align-items-center justify-content-center rounded-circle shadow-lg"
-              style="width: 160px; height: 160px; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(5px);">
-              <i class="bi bi-people-fill text-white" style="font-size: 4.5rem; opacity: 0.95;">&zwj;</i>
+      <!-- Bloque principal: título + icono protagonista de la sección -->
+      <div class="papiit-subhero-main papiit-sec-responsables">
+        <div class="container">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-12 col-lg-7 order-2 order-lg-1">
+              <div class="papiit-subhero-eyebrow">Proyecto <strong>PAPIIT IG300724</strong></div>
+              <h1 class="papiit-subhero-title">
+                Responsables
+                            <span>del proyecto</span>
+              </h1>
+              <div class="papiit-subhero-marker">
+                <span class="papiit-subhero-stripe">&zwj;</span>
+                <span class="papiit-here-badge"><i class="bi bi-geo-alt-fill">&zwj;</i>Estás aquí</span>
+              </div>
+              <p class="papiit-subhero-desc">
+                Conozca al equipo multidisciplinario de investigadores de la Universidad Nacional Autónoma de México que
+                lidera este proyecto sobre comunidades virtuales.
+              </p>
             </div>
+            <div class="col-12 col-lg-5 order-1 order-lg-2">
+              <div class="papiit-subhero-figure">
+                <span class="papiit-subhero-icon papiit-ico-responsables">&zwj;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini navegación entre secciones -->
+      <div class="papiit-subnav">
+        <div class="container">
+          <div class="row g-2 g-lg-3">
+                <div class="col-6 col-lg-3">
+                    <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/publicaciones" class="papiit-subnav-item papiit-sec-publicaciones">
+                        <span class="papiit-subnav-icon papiit-ico-publicaciones">&zwj;</span>
+                        <span class="papiit-subnav-text">
+                            <span class="papiit-subnav-label">Publicaciones</span>
+                            <span class="papiit-subnav-hint">Ver sección</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion" class="papiit-subnav-item papiit-sec-difusion">
+                        <span class="papiit-subnav-icon papiit-ico-difusion">&zwj;</span>
+                        <span class="papiit-subnav-text">
+                            <span class="papiit-subnav-label">Difusión y divulgación</span>
+                            <span class="papiit-subnav-hint">Ver sección</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <span class="papiit-subnav-item papiit-sec-responsables is-current">
+                        <span class="papiit-subnav-icon papiit-ico-responsables">&zwj;</span>
+                        <span class="papiit-subnav-text">
+                            <span class="papiit-subnav-label">Responsables</span>
+                            <span class="papiit-subnav-hint">Estás aquí</span>
+                        </span>
+                    </span>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes" class="papiit-subnav-item papiit-sec-participantes">
+                        <span class="papiit-subnav-icon papiit-ico-participantes">&zwj;</span>
+                        <span class="papiit-subnav-text">
+                            <span class="papiit-subnav-label">Participantes</span>
+                            <span class="papiit-subnav-hint">Ver sección</span>
+                        </span>
+                    </a>
+                </div>
           </div>
         </div>
       </div>
@@ -83,7 +134,7 @@
               <div class="mx-auto mb-4 position-relative">
                 <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
                   style="width: 150px; height: 150px; border: 4px solid #f8f9fa; margin: 0 auto; overflow: hidden;">
-                  <img src="http://132.248.159.9/files/asset/46dcd13799ff7c72d22c226400917397b21b5007.png"
+                  <img src="https://mediateca.iibi.cisan.unam.mx/files/asset/46dcd13799ff7c72d22c226400917397b21b5007.png"
                     alt="Dr. Alejandro Mercado" class="w-100 h-100 rounded-circle object-fit-cover" style="object-fit: cover;">
                 </div>
                 <span
@@ -110,7 +161,7 @@
               <div class="mx-auto mb-4 position-relative">
                 <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
                   style="width: 150px; height: 150px; border: 4px solid #f8f9fa; margin: 0 auto; overflow: hidden;">
-                  <img src="http://132.248.159.9/files/asset/bdc5c0ba4688312b8fc3802151cea35c299bd432.jpg"
+                  <img src="https://mediateca.iibi.cisan.unam.mx/files/asset/bdc5c0ba4688312b8fc3802151cea35c299bd432.jpg"
                     alt="Dra. Graciela Martínez-Zalce" class="w-100 h-100 rounded-circle object-fit-cover" style="object-fit: cover;">
                 </div>
                 <span
@@ -137,7 +188,7 @@
               <div class="mx-auto mb-4 position-relative">
                 <div class="rounded-circle d-flex align-items-center justify-content-center bg-light shadow-sm"
                   style="width: 150px; height: 150px; border: 4px solid #f8f9fa; margin: 0 auto; overflow: hidden;">
-                  <img src="http://132.248.159.9/files/asset/788ccd37c4f2037116d22f715a3714e716b750ed.png"
+                  <img src="https://mediateca.iibi.cisan.unam.mx/files/asset/788ccd37c4f2037116d22f715a3714e716b750ed.png"
                     alt="Dra. Georgina Araceli Torres Vargas" class="w-100 h-100 rounded-circle object-fit-cover" style="object-fit: cover;">
                 </div>
                 <span
@@ -164,7 +215,7 @@
 
   <!-- ========================================================== -->
   <!-- DE INICIO A FIN DE ESTE BLOQUE: BORRAR PARA PRODUCCIÓN EN OMEKA S -->
-  <script src="../../../assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../../assets/vendor/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
