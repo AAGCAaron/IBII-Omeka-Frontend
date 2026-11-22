@@ -1,6 +1,6 @@
 # Actualización de Iconos — Hero interactivo PAPIIT
 
-**Periodo de trabajo:** 17 y 18 de noviembre de 2026
+**Periodo de trabajo:** del 17 al 19 de noviembre de 2026
 **Proyecto:** PAPIIT IG300724 «Comunidades digitales emergentes de creación de conocimiento» (UNAM / IIBI / CISAN)
 **Sitio:** `https://mediateca.iibi.cisan.unam.mx/s/papiit/` (Omeka S v4.2.0)
 **Fuente del diseño:** `design/papiit-2026/Final_el completo.pdf` + `plan_animacion_logos_papiit.md`
@@ -12,8 +12,11 @@
 | Home PAPIIT (`papiit.html`) | Hero vectorial interactivo según el PDF (secciones 1 a 3), rediseño del sello y de la caja de texto (sección 7), iconos convertidos en botones (sección 8). | Código listo |
 | Subpáginas (`coleccionesPAPIIT/*.html`) | Nuevo Hero con el color de cada sección, el icono como protagonista y la mini navegación «Estás aquí» (sección 9). | Código listo |
 | Enlaces | Todas las URL de `src/PAPIIT/` pasaron de la IP `132.248.159.9` al dominio `mediateca.iibi.cisan.unam.mx` (sección 8). | Código listo |
-| Servidor | Se instalaron `papiit-hero/` (iconos, logos y fuentes) y `pdfjs/` (visor PDF) en `vendor/` (sección 10). | **Instalado y verificado** |
-| Panel de Omeka S | Pegar el CSS y el HTML de las 5 páginas (sección 10.4). | Pendiente |
+| Difusión y Divulgación | Iconos y colores de la diseñadora en las 6 islas; Ponencias en rojo con el icono de YouTube (sección 12). | Publicado |
+| Publicaciones | Mismo estilo de iconos y colores en las 3 islas, con tarjetas horizontales (sección 14). | Código listo; falta instalar `papiit-publicaciones/` en el servidor |
+| Ancho en Omeka (tema Lively) | Ajuste «full-bleed» para que el diseño ocupe todo el ancho (sección 11). | Código listo |
+| Servidor | Se instalaron `papiit-hero/` (iconos, logos y fuentes), `pdfjs/` (visor PDF) y `papiit-difusion/` (iconos de Difusión) en `vendor/` (secciones 10 y 13). | **Instalado y verificado** |
+| Panel de Omeka S | CSS y HTML pegados en producción por el responsable. Comprobado en la página de Difusión (sección 13). | **Publicado** |
 
 ---
 
@@ -54,6 +57,7 @@ Además, las 4 tarjetas del bloque **"Secciones del Proyecto"** (hub inferior) c
 | `src/PAPIIT/coleccionesPAPIIT/responsables.html` | Nuevo Hero de sección en vino (sección 9); las fotos pasaron de la IP al dominio (sección 8). |
 | `src/PAPIIT/coleccionesPAPIIT/participantes.html` | Nuevo Hero de sección en terracota (sección 9). |
 | `assets/vendor/papiit-hero/` *(nuevo)* | SVG optimizados y tipografías. **Ya instalados en el servidor** (sección 10). |
+| `assets/vendor/papiit-difusion/` *(nuevo)* | 15 iconos de Difusión y Divulgación. **Ya instalados en el servidor** (sección 13). |
 | `docs/actualizacion Iconos.md` *(nuevo)* | Este documento. |
 
 ---
@@ -347,5 +351,120 @@ body:has(.papiit-theme-wrapper) { overflow-x: clip; }
 
 **Para cambiar un icono** cuando la diseñadora entregue la versión final, basta con reemplazar el SVG en `assets/vendor/papiit-difusion/` (y en el servidor) **con el mismo nombre de archivo**.
 
-**Pendiente en el servidor:** instalar la carpeta nueva `vendor/papiit-difusion/` con el mismo procedimiento de la sección 10.
+**Instalación en el servidor:** completada el 19 de noviembre de 2026 (ver sección 13).
 
+---
+
+## 13. Despliegue de los iconos de Difusión y publicación en producción (19 de noviembre de 2026)
+
+### 13.1 Incidencia detectada
+
+Después de pegar el CSS y el HTML en el panel de Omeka S, la página **Difusión y Divulgación** (`https://mediateca.iibi.cisan.unam.mx/s/papiit/page/ProductosDeDifusionYDivulgacion`) mostraba las cajas y las portadas **sin iconos**.
+
+**Diagnóstico:**
+
+| Revisión | Resultado |
+| :--- | :--- |
+| HTML publicado | Correcto: 14 portadas `.papiit-cover` y 6 cajas `.papiit-section-badge` |
+| CSS publicado (`/s/papiit/css-editor`) | Correcto: 15 reglas `.papiit-dicon-*` y la regla `.papiit-cover-bi` |
+| `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-difusion/*.svg` | **HTTP 404**: la carpeta seguía en `~/papiit-difusion` y aún no se había copiado a `vendor/` |
+
+**Causa:** faltaba el paso con `sudo` que copia la carpeta a `vendor/`. El código estaba bien; solo faltaba ese archivo en el servidor.
+
+### 13.2 Procedimiento aplicado
+
+Es el mismo de la sección 10.2:
+
+1. **Comprobación previa.** Se verificó que lo ya instalado seguía idéntico a la copia local (resumen SHA-256 de cada carpeta):
+   - `vendor/papiit-hero/`: igual.
+   - `vendor/pdfjs/`: igual.
+2. **Subida a una carpeta temporal:**
+   ```bash
+   rsync -a --chmod=D755,F644 assets/vendor/papiit-difusion/ omekaadmin@132.248.159.9:papiit-difusion/
+   ```
+   Las 15 sumas SHA-256 coincidieron.
+3. **Instalación en `vendor/`.** El responsable la ejecutó con su contraseña de `sudo`:
+   ```bash
+   ssh -t omekaadmin@132.248.159.9 'sudo cp -r ~/papiit-difusion /var/www/omeka/application/asset/vendor/ && sudo chown -R www-data:www-data /var/www/omeka/application/asset/vendor/papiit-difusion'
+   ```
+4. **Verificación en producción:**
+   - Los 15 archivos responden **HTTP 200** con tipo `image/svg+xml`.
+   - El dueño de la carpeta es `www-data:www-data`.
+   - El SHA-256 de cada archivo en `vendor/` es igual al local.
+5. **Limpieza.** Se borró la copia temporal `~/papiit-difusion`.
+
+### 13.3 Contenido instalado: `vendor/papiit-difusion/` (15 iconos)
+
+| Archivo | Uso | Respuesta |
+| :--- | :--- | :---: |
+| `seccion_sitios_web.svg` | Caja de «Blogs, Wikis y Sitios Web» | 200 |
+| `seccion_ponencias.svg` | Caja de «Ponencias» | 200 |
+| `seccion_presentaciones.svg` | Caja de «Presentaciones de Libro» | 200 |
+| `seccion_podcast.svg` | Caja de «Podcast» | 200 |
+| `seccion_glosarios.svg` | Caja de «Glosarios» | 200 |
+| `seccion_bibliografias.svg` | Caja de «Bibliografías» | 200 |
+| `tarjeta_sitio_web.svg` | Tarjeta «Web Grupo de investigación IIBI» | 200 |
+| `tarjeta_medium.svg` | Tarjeta «Medium» | 200 |
+| `tarjeta_presentacion.svg` | Tarjeta «FILUNI» | 200 |
+| `tarjeta_spotify.svg` | Tarjeta de podcast en Spotify | 200 |
+| `tarjeta_youtube.svg` | Tarjeta de videopodcast en YouTube | 200 |
+| `tarjeta_glosario.svg` | Tarjeta «Glosario» | 200 |
+| `tarjeta_zotero.svg` | Tarjeta «Grupo de Zotero» | 200 |
+| `tarjeta_en_prensa.svg` | Tarjeta «Compilación comentada» (en prensa) | 200 |
+| `tarjeta_video.svg` | Instalado pero **sin uso**: Ponencias usa el icono `bi-youtube` | 200 |
+
+### 13.4 Estado final del servidor
+
+| Carpeta en `/var/www/omeka/application/asset/vendor/` | Archivos | Estado |
+| :--- | ---: | :--- |
+| `papiit-hero/` | 13 | Instalada y verificada (18 de noviembre de 2026) |
+| `pdfjs/` | 171 | Instalada y verificada (18 de noviembre de 2026) |
+| `papiit-difusion/` | 15 | Instalada y verificada (19 de noviembre de 2026) |
+
+No quedan copias temporales en la carpeta personal de `omekaadmin`. No se modificó ni se borró ningún archivo existente de Omeka S.
+
+> **Si después de publicar no se ven los iconos:** recargar sin caché (**Ctrl + Shift + R**). Si sigue igual, comprobar que la URL `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/<archivo>.svg` responda 200. Un 404 indica que falta el paso de `sudo cp` de la sección 13.2.
+
+---
+
+## 14. Iconos y colores de Publicaciones (mismo estilo que Difusión)
+
+Se aplicó a `src/PAPIIT/coleccionesPAPIIT/publicaciones.html` el mismo lenguaje visual de la página de Difusión y Divulgación. Las decisiones se tomaron con el usuario.
+
+**Colores (paleta de la diseñadora), uno por isla:**
+
+| Isla | Color |
+| :--- | :--- |
+| Libros | Dorado `#B08900` (el color de Publicaciones en el Home) |
+| Capítulos de Libro | Vino `#91230D` |
+| Artículos Académicos | Verde azulado `#00837B` |
+
+**Iconos:**
+
+| Uso | Icono | Origen |
+| :--- | :--- | :--- |
+| Caja de «Libros» | Libro abierto (blanco) | Diseño (`iconos extras`), recoloreado |
+| Caja de «Capítulos de Libro» | Cuaderno con separador (blanco) | Diseño, recoloreado |
+| Caja de «Artículos Académicos» | `bi-file-earmark-text` (blanco) | Bootstrap Icons: el diseño no tiene un icono de artículo |
+| Portada «Libro» | Libro abierto (dorado) | Diseño, recoloreado |
+| Portada «En dictamen» | Reloj de arena (dorado) | Diseño, recoloreado |
+| Portada «Compilación» | `bi-tools` (dorado) | Bootstrap Icons |
+| Portada «Capítulo» | Cuaderno con separador (vino) | Diseño, recoloreado |
+| Portada «Artículo» | `bi-file-earmark-text` (verde azulado) | Bootstrap Icons |
+
+Los 5 SVG nuevos (1–2 KB cada uno) están en `assets/vendor/papiit-publicaciones/`.
+
+**Qué cambió en la página:**
+1. **Cajas de isla.** Las 3 cajas de 250×120 px, con estilos en línea, ahora son `.papiit-section-badge` con el color de la isla y su icono en blanco.
+2. **Títulos.** Cada `h2` lleva el filete lateral del color de su isla.
+3. **Portadas de las 9 tarjetas horizontales:**
+   - Fondo gris `#EDEDED`, icono a color y etiqueta en Antonio Bold.
+   - El **lomo del libro** del color de la isla y una esquina triangular.
+   - Borde lateral del color en escritorio, inferior en móvil.
+   - El icono crece un poco al pasar el cursor por la tarjeta.
+4. **Obras aún no publicadas** («En dictamen» y «En compilación»): misma portada con el icono tenue y un **sello diagonal «En proceso»** en el color de la isla. Antes se mostraban en gris apagado.
+5. **Sin cambios:** los textos, los enlaces y los botones (RU UNAM, Leer PDF, EPUB, Ver DOI).
+
+**Verificación:** capturas en Firefox a 1280 px y a 390 px.
+
+**Pendiente en el servidor:** instalar `vendor/papiit-publicaciones/` (5 archivos) con el procedimiento de la sección 10.2.

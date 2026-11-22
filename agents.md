@@ -9,7 +9,7 @@
 * **Objetivo:** Maquetar la interfaz pública (Frontend) que se inyectará en el CMS **Omeka S v4.2.0**.
 * **Sitio público:** `https://mediateca.iibi.cisan.unam.mx` (sitio PAPIIT: `/s/papiit/`, sitio Tamazola: `/s/museo-Tamazola/`). **Usar siempre este dominio en enlaces absolutos**; la IP `132.248.159.9` está obsoleta para enlaces y no debe volver a aparecer en `src/PAPIIT/`.
 * **Tema de Omeka S en uso:** **Lively** (`/themes/lively/`). El CSS personalizado de cada sitio se carga mediante el módulo **CSS Editor** (`/s/<sitio>/css-editor`), después del CSS del tema.
-* **Contenido de Autoridad:** Todos los recursos, textos y enlaces oficiales provienen del archivo `docs/Omeka_colecciones.md`. **Regla estricta:** No inventar contenido de relleno, métricas ni secciones que no existan en el documento base.
+* **Contenido de Autoridad:** Todos los recursos, textos y enlaces oficiales provienen del archivo `docs/papiit/Omeka_colecciones.md`. **Regla estricta:** No inventar contenido de relleno, métricas ni secciones que no existan en el documento base.
 
 ---
 
@@ -180,6 +180,50 @@ Fuente: `design/iconos-extras/` (diseñadora, 2026). **Los colores son definitiv
 * Los botones de acción siguen la convención semántica de la sección D (YouTube en rojo, Spotify en verde, etc.); no se recolorearon.
 * **Ponencias (decisión del usuario):** sus tarjetas usan el estilo nuevo (`.papiit-cover`), pero con el icono de Bootstrap **`bi-youtube`** (`i.bi.bi-youtube.papiit-cover-bi`) en lugar de un SVG, y todo el tono de la isla (caja, filete del título, icono, borde y esquina) en **rojo YouTube `#D32F2F`**. `.papiit-cover-bi` permite usar cualquier icono `bi-*` dentro de una portada nueva y lo colorea con `--tone`. El SVG `tarjeta_video.svg` queda disponible, pero no se usa.
 
+
+### L. Iconos y Tonos de Publicaciones (`publicaciones.html`)
+Mismo sistema que el componente K (`.papiit-tone-*`, `.papiit-section-badge`, `.papiit-section-title`, `.papiit-cover`), aplicado a las **tarjetas horizontales**.
+* **Tonos:**
+  | Isla | Clase | Color |
+  | :--- | :--- | :--- |
+  | Libros | `.papiit-tone-libros` | dorado `#B08900` (texto `#866900`) |
+  | Capítulos de Libro | `.papiit-tone-capitulos` | vino `#91230D` |
+  | Artículos Académicos | `.papiit-tone-articulos` | verde azulado `#00837B` (texto `#006A63`) |
+* **Iconos en `assets/vendor/papiit-publicaciones/`**, derivados de `design/iconos-extras/` y recoloreados:
+  * `seccion_libros.svg` (libro abierto, blanco).
+  * `seccion_capitulos.svg` (cuaderno, blanco).
+  * `tarjeta_libro.svg` (dorado).
+  * `tarjeta_libro_dictamen.svg` (reloj de arena, dorado).
+  * `tarjeta_capitulo.svg` (vino).
+  * Clases: `.papiit-dicon-seccion-libros`, `-seccion-capitulos`, `-tarjeta-libro`, `-tarjeta-libro-dictamen`, `-tarjeta-capitulo`.
+* **Iconos de Bootstrap** donde el diseño no tiene equivalente:
+  * Caja de Artículos: `i.bi.bi-file-earmark-text.papiit-section-badge-bi` (blanco).
+  * Portadas: `i.bi.papiit-cover-bi` (Artículo con `bi-file-earmark-text`; «En compilación» con `bi-tools`).
+* **Portada horizontal:** `div.cover-column.papiit-cover.papiit-cover-h.papiit-tone-*`. Contiene:
+  * `.cover-spine`, el lomo del libro en el color de la isla, con `&zwj;` dentro.
+  * `.cover-content` > icono + `.papiit-cover-label`.
+  * Borde derecho del tono en escritorio e inferior en móvil.
+  * Reemplaza a `.cover-book`, `.cover-chapter` y `.cover-article` en esta página.
+* **Obras no publicadas:** se agrega `.is-pending` a la portada (icono y etiqueta tenues, sin esquina triangular) y el sello diagonal `<span class="papiit-cover-ribbon">En proceso</span>`. Sustituye al antiguo `.cover-pending` (escala de grises).
+
+### M. Directorio de Participantes (`participantes.html`)
+Agrupado por **cargo o situación, de mayor a menor nivel**. Cada grupo es una isla con `.papiit-section-title`, un contador `.papiit-count-chip` y una caja `.papiit-section-badge` con un icono `bi-*` en blanco:
+1. **Responsables del proyecto** (`.papiit-tone-responsables`, terracota `#D3530F`): `.papiit-lead-card`, con foto `img.papiit-lead-photo.rounded-circle.object-fit-cover` desde `/files/asset/` y la insignia `.papiit-lead-badge`. La responsable del grupo lleva además `.is-head` (sombra más intensa e insignia petróleo).
+2. **Investigadores** (`.papiit-tone-investigadores`, `#00546C`).
+3. **Profesores** (`.papiit-tone-profesores`, `#B08900`).
+4. **Técnicos académicos** (`.papiit-tone-tecnicos`, `#00837B`).
+5. **Estudiantes** (`.papiit-tone-estudiantes`, `#91230D`), con subgrupos `.papiit-group-subtitle`: primero «Posgrado» y luego «Licenciatura».
+* **Tarjeta de integrante:** `.papiit-person-card` > `.papiit-person-avatar` (iniciales) + `h3.papiit-person-name` + `.papiit-person-role` + `.papiit-person-inst` y, si aplica, la nota `.papiit-person-note` («Graduada», «Actualmente posdoctorante en el IIBI»).
+* **Orden** dentro de cada grupo: alfabético por primer apellido.
+* **Fotos:** solo de los 3 responsables, por decisión del usuario; los demás llevan iniciales. Las fotos están optimizadas en `vendor/papiit-fotos/` (JPG cuadrado de 480 px o menos, de 23 a 54 KB) y las usan tanto Participantes como Responsables. **Nunca** enlazar fotos originales de cámara: un PNG de 10 MB hacía que la página cargara muy lento.
+* **Títulos (Dr., Dra., Mtra.):** se conservan solo los que ya estaban en la página. No se inventan títulos para las personas nuevas.
+
+### N. Perfiles de Responsables (`responsables.html`)
+* **Tarjetas:** las mismas `.papiit-lead-card` de Participantes (foto de `vendor/papiit-fotos/`, insignia e institución), más una semblanza `.papiit-lead-bio` separada por una línea.
+* **Tono:** `.papiit-tone-equipo` (vino `#91230D`, el color de Responsables).
+* **Encabezado:** introducción centrada `.papiit-directory-intro` con el filete `.papiit-intro-stripe`.
+* **Sin caja de icono:** esta página **no lleva** `.papiit-section-badge` junto al título, por decisión del usuario («no queda bien con la página»). No volver a agregarla.
+* Las insignias (Coordinador / Investigadora) y los textos son los que ya existían.
 ---
 
 ## 5. Solución de Problemas Críticos en Omeka S (Quirks)
@@ -277,7 +321,9 @@ IBII-Omeka-Frontend/
 │   │   ├── bootstrap-icons-1.13.1/
 │   │   ├── pdfjs/                #   Instalado en el servidor (vendor/pdfjs/)
 │   │   ├── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
-│   │   └── papiit-difusion/      #   Iconos de subsecciones de Difusión (PENDIENTE de instalar en el servidor)
+│   │   ├── papiit-difusion/      #   Iconos de subsecciones de Difusión (instalado en vendor/papiit-difusion/)
+│   │   ├── papiit-publicaciones/ #   Iconos de las islas de Publicaciones (instalado)
+│   │   └── papiit-fotos/         #   Fotos optimizadas de los responsables (instalado)
 │   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
 │
 ├── design/                       # Insumos originales de diseño (NO se publican tal cual)
@@ -285,9 +331,11 @@ IBII-Omeka-Frontend/
 │   └── iconos-extras/            #   Iconos y paleta de Difusión entregados por diseño (origen de papiit-difusion/)
 │
 ├── docs/                         # Documentación
-│   ├── actualizacion Iconos.md   #   Entregable: rediseño de iconos/Hero 2026 y despliegue al servidor
-│   ├── Omeka_colecciones.md      #   FUENTE DE VERDAD de textos y enlaces oficiales
-│   ├── guia_git_parte1.md        #   Guía/bitácora de Git (histórica; menciona rutas antiguas)
+│   ├── papiit/
+│   │   ├── actualizacion Iconos.md                       # Entregable: iconos, Hero 2026 y despliegue al servidor
+│   │   ├── actualizacion_responsables_participantes.md  # Entregable: directorio de Participantes, Responsables y fotos
+│   │   ├── correo_rediseno_papiit.md                     # Correo de avance del rediseño
+│   │   └── Omeka_colecciones.md                          # FUENTE DE VERDAD de textos y enlaces oficiales
 │   └── tamazola/
 │       └── optimizaciones_visor_pdf.md  # Documentación técnica del visor PDF
 │
@@ -320,13 +368,14 @@ IBII-Omeka-Frontend/
    Las clases `.hero-publications` y `.hero-difusion` ya no se usan, pero se conservan.
 4a. **`assets/vendor/papiit-hero/`**: SVG optimizados y fuentes; es el espejo local de `/application/asset/vendor/papiit-hero/`.
 4b. **`design/papiit-2026/`**: insumos originales del diseño (PDF maestro, SVG de Illustrator, fuentes y `plan_animacion_logos_papiit.md`). **No** se publican tal cual.
-4c. **`docs/actualizacion Iconos.md`**: documentación entregable del rediseño 2026 y del despliegue (historial detallado, decisiones y verificación).
+4c. **`docs/papiit/actualizacion Iconos.md`**: documentación entregable del rediseño 2026 y del despliegue (secciones 1 a 14). **Cerrado: ya no se actualiza.**
+4d. **`docs/papiit/actualizacion_responsables_participantes.md`**: documentación entregable **vigente**. Cubre el directorio de Participantes, la página de Responsables, la optimización de fotos y las instalaciones posteriores en el servidor (componentes M y N). **Todo cambio nuevo del sitio PAPIIT se documenta aquí.**
 5. **[src/MuseoTamazola/museoTamazola.html](src/MuseoTamazola/museoTamazola.html)**: Portal de inicio y Hub del Museo Tamazola (`/s/museo-Tamazola/page/museo-tamazola`). Contiene el héroe descriptivo y las tarjetas de acceso rápido al Archivo de Bienes Comunales y al Museo Comunitario, 100% libre de atributos `style=""`.
 6. **[src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html](src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html)**: Subpágina del Museo Digital Comunitario (`/s/museo-Tamazola/page/museodigitalcomunitario`). Maqueta las 6 colecciones culturales (Memoria oral, música, fiestas patronales, pedimentos, danzas) en tarjetas horizontales semánticas sin estilos inline.
 7. **[src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html](src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html)**: Subcolección del Archivo del Comisariado de Bienes Comunales de Tamazola (`/s/museo-Tamazola/page/archivo-bienes-comunales`). Integra el grid en 4 columnas temáticas por épocas históricas, soporte dual de versiones (**Manuscrito Original** y **Transcripción Paleográfica**), y el visor seguro en modal Canvas (PDF.js) que permite alternar entre ambas versiones en tiempo real sin barras nativas de descarga ni estilos inline.
 8. **[src/MuseoTamazola/style.css](src/MuseoTamazola/style.css)**: Hoja de estilos centralizada para el tema del Museo Tamazola (`.tamazola-theme-wrapper`). Contiene variables ocre/tierra, componentes compartidos (banners, sellos, badges), tarjetas históricas duales y el diseño del visor modal PDF con Canvas.
 9. **[src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv](src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv)**: Archivo maestro de metadatos y enlaces PDF para el Archivo de Bienes Comunales (42 registros con columnas de `link pdf original` y `link pdf translitearacion`).
-10. **[docs/Omeka_colecciones.md](docs/Omeka_colecciones.md)**: Fuente única de verdad para el contenido textual y los hipervínculos de los recursos.
+10. **[docs/papiit/Omeka_colecciones.md](docs/papiit/Omeka_colecciones.md)**: Fuente única de verdad para el contenido textual y los hipervínculos de los recursos.
 
 ---
 
@@ -344,6 +393,6 @@ IBII-Omeka-Frontend/
      ```
   3. **La IA** verifica con `curl` que cada archivo responda **HTTP 200** y con el tipo correcto en `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/...`, y después borra la carpeta temporal `~/<carpeta>`.
 * **Regla:** solo **agregar** carpetas nuevas en `vendor/`; no modificar ni borrar archivos existentes de Omeka S sin confirmación explícita del usuario.
-* **Ya instalado (noviembre de 2026):** `vendor/papiit-hero/` (13 archivos) y `vendor/pdfjs/` (171 archivos).
+* **Ya instalado (noviembre de 2026):** `vendor/papiit-hero/` (13 archivos), `vendor/pdfjs/` (171 archivos) y `vendor/papiit-difusion/` (15 archivos), `vendor/papiit-publicaciones/` (5 archivos) y `vendor/papiit-fotos/` (3 archivos).
 * **Contenido de páginas:** el HTML y el CSS **no** se suben por SSH. El usuario los pega en el panel de administración de Omeka S (CSS Editor del sitio y bloques HTML de cada página), quitando el bloque marcado `BORRAR PARA PRODUCCIÓN` (`<!DOCTYPE>`, `<head>`, `<body>` y el `<script>` final).
 
