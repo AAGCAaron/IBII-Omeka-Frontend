@@ -122,16 +122,20 @@ Diseñadas para acervos documentales con manuscritos históricos y transcripcion
 
 ### H. Hero Interactivo del Home PAPIIT (rediseño 2026, `papiit.html`)
 Replica el storyboard de 5 estados del PDF maestro. **100% CSS, sin JavaScript.**
-* **Contenedor:** `.papiit-hero` (isla redondeada).
+* **Contenedor:** `.papiit-hero` (isla redondeada, con `mt-4 mb-5`).
+* **Altura compacta (22 de noviembre de 2026):** la isla completa debe caber en una pantalla de 1080p (unos 790 px de alto en 1920 px y 820 px en 1366 px; antes medía unos 1 200 px). Para lograrlo se redujeron los rellenos del cabezal (1.1 rem) y del cuerpo (1.75 rem), los logos, el título (máx. 2.4 rem), la caja de texto y las pestañas. **No volver a agrandarlos** sin comprobar la altura. En escritorio, las pastillas IIBI · CISAN · UNAM van a la derecha del texto de colaboración.
 * **Cabezal:** `.papiit-hero-head`, con fondo petróleo y el patrón isométrico en data URI. Dentro van la cinta gris `.papiit-hero-ribbon`, los logos `.papiit-logos` > `.papiit-logo.papiit-logo-{unam|iibi|cisan|dgapa}` (spans con `background-image`) y el título `h1.papiit-hero-title` con `.papiit-title-line-1` y `.papiit-title-line-2`.
 * **Cuerpo:** `.papiit-hero-body`, con el patrón celeste. Contiene:
   * El sello `.papiit-project-tag` (eyebrow, `PAPIIT` e `IG300724`, con corte diagonal mediante `clip-path`).
   * La franja `.papiit-color-stripe` y la leyenda enlazada `.papiit-project-legend` > `a.papiit-legend-item.papiit-sec-*`.
   * La caja institucional `.papiit-desc-box`, formada por `.papiit-desc-header`, `.papiit-desc-lead`, `.papiit-desc-text` y `.papiit-desc-collab` con las pastillas `.papiit-desc-chip`.
 * **Navegación de 4 tarjetas:** `.papiit-nav-card.papiit-sec-*` (`col-6 col-lg-3`, 2×2 en móvil). Cada tarjeta tiene:
-  * `a.papiit-nav-icon`, con dos capas: `.papiit-icon-rest` (reposo, escala 0.65) y `.papiit-icon-active` (activo).
+  * `a.papiit-nav-icon`, con dos capas: `.papiit-icon-rest` (reposo, SVG `_reposo` de cada sección a escala 1.08) y `.papiit-icon-active` (activo, SVG `_activo`, que parte de escala 0.65).
+  * **Tamaño del icono:** `--papiit-nav-icon-size: min(130cqw, 250px)` (la tarjeta tiene `container-type: inline-size`). El solape con la pestaña es `calc(var(--papiit-nav-icon-size) * -0.26)`, proporcional al propio icono. En escritorio, `.papiit-nav-row` lleva `margin-top: -1.75rem` para aprovechar el aire que el cuadro reserva a la animación. Ese valor está comprobado con el hover forzado: si se sube más, el icono activo choca con la caja de texto.
   * `.papiit-nav-tab`, la pestaña con apuntador diagonal en `::before` y `clip-path`, que contiene `a.papiit-nav-label.stretched-link`.
 * **Estados:** `:hover` y `:focus-within` sobre la tarjeta hacen que el icono crezca, la tarjeta suba 6 px y la pestaña tome `--papiit-theme`. Se respeta `prefers-reduced-motion`.
+* **Animación igual en las 4 secciones:** el reposo (líneas blancas) se funde con el activo (líneas oscuras) mientras crece. En Responsables y Participantes el triángulo del SVG activo viene ~5 % más pequeño y desplazado, lo que producía un «salto» (triángulo doble) al inicio del hover. Se compensa solo con CSS en `.papiit-icon-active`: `background-size: 105.7%` / `background-position: 49.6% 49.9%` (Responsables) y `105%` / `48.5% 51.3%` (Participantes). Difusión ya coincide con Publicaciones. **Si se reemplaza un SVG activo, volver a medir su triángulo** y ajustar o quitar esa compensación.
+* **Verificar animaciones:** para revisar el hover sin ratón, se puede forzar el estado activo con una copia del HTML en el scratchpad, o simular la transición cuadro a cuadro (0–450 ms) aplicando las curvas `ease` y `cubic-bezier(0.25, 1, 0.5, 1)` con estilos fijos.
 * **Área clicable del icono:** el cuadro del icono es más ancho que su columna (130 %), por lo que lleva `pointer-events: none` y solo su `::after` central recibe el clic. Así no se activa la tarjeta vecina.
 * **Hub inferior:** `.papiit-hub-card.papiit-sec-*` con `.papiit-hub-icon` y el botón `.btn-papiit-theme`.
 
@@ -151,7 +155,9 @@ Misma identidad que el Home, con el **icono de la sección como protagonista** y
 * Los textos de cada Hero son los oficiales que ya existían; no inventar nuevos.
 
 ### J. Iconos de Sección (SVG en `papiit-hero/`)
-* **Archivos:** `icono_{publicaciones|difusion|responsables|participantes}_activo.svg` e `icono_publicaciones_reposo.svg`, que es el único de reposo que entregó el diseño. Las otras secciones usan el SVG activo a escala reducida como reposo.
+* **Archivos:** `icono_{publicaciones|difusion|responsables|participantes}_activo.svg` e `icono_{publicaciones|difusion|responsables|participantes}_reposo.svg`.
+  * **Reposo:** triángulo con el dibujo **en líneas blancas y contenido dentro del triángulo** (página 1 del PDF). Los cuatro comparten `viewBox` de 605.25 u, así que se alinean igual.
+  * Los SVG activos de Difusión, Responsables y Participantes traían escondido un **primer grupo `<g>` fuera del `viewBox`**: es la versión de reposo del diseño. Los `_reposo.svg` de esas tres secciones se extrajeron de ese grupo (sin redibujar), con el mismo encuadre que el de Publicaciones. No sirve pintar de blanco el dibujo del activo: sus flechas y engranes salen del triángulo y desaparecen sobre el fondo claro.
 * **Marco común:** los SVG tienen el `viewBox` normalizado a un marco cuadrado de 520 u centrado en el triángulo, así que todos se alinean igual con `background-size: contain`.
 * **Clases independientes `.papiit-ico-{seccion}`** (usar en componentes nuevos): ponen el `background-image` directamente sobre el elemento. **Evitar** selectores del tipo `.papiit-sec-X .icono` cuando haya secciones anidadas (por ejemplo, la mini navegación dentro de un Hero de sección), porque el ancestro más externo puede imponer el icono equivocado.
 * **Logos:** `logo_{unam|iibi|cisan|dgapa}.svg`, separados de `logos_institucionales.svg`.
@@ -224,6 +230,34 @@ Agrupado por **cargo o situación, de mayor a menor nivel**. Cada grupo es una i
 * **Encabezado:** introducción centrada `.papiit-directory-intro` con el filete `.papiit-intro-stripe`.
 * **Sin caja de icono:** esta página **no lleva** `.papiit-section-badge` junto al título, por decisión del usuario («no queda bien con la página»). No volver a agregarla.
 * Las insignias (Coordinador / Investigadora) y los textos son los que ya existían.
+
+### O. Rediseño Tamazola 2026 «Tierra y grana» (`src/MuseoTamazola/`, 22-nov-2026)
+Sistema propio con prefijo **`tz-`**, hermano del de PAPIIT (misma arquitectura: Hero, sub-hero con «Estás aquí», mini navegación, tonos por sección, iconos como protagonistas) pero con **identidad distinta**. Decisiones del usuario: paleta Tierra y grana, iconos SVG propios animados y movimiento solo con CSS. **Sin GIF** en el Home: el usuario pidió los iconos «como en PAPIIT» en lugar de la ilustración animada (que además pesaba 30 MB).
+* **Paleta** (variables en `.tamazola-theme-wrapper`): barro `#3B2416` (base), grana cochinilla `#9B1B30`, maíz `#D9A21B` (texto sobre claro `#8A6410`), agave `#4F6F52`, papel `#F5EDE0`, tinta `#2B1B10`. **No usar** el azul `#0a3663` ni el verde y el café antiguos en los bloques nuevos.
+* **Tonos** `.tz-tone-{grana|maiz|agave}` (definen `--tone`, `--tone-dark`, `--tone-ink` y `--tone-light`):
+  * Archivo y Fundacionales: grana. Consolidación Territorial: maíz. Época Contemporánea: agave.
+  * Museo: agave. Memoria Oral: grana. Música: maíz. Tradiciones: agave.
+* **Tipografías locales:** `'Cinzel TZ'` (600 y 700, títulos) y `'Source Sans TZ'` (400 y 600, texto), en WOFF2, con licencia OFL.
+* **Patrón:** greca escalonada en data URI (`--tz-greca-dark`, `--tz-greca-light` y `--tz-greca-tag`). La franja `.tz-greca-rule` tiene los 3 colores; los cortes son escalonados con `clip-path`.
+* **Recursos:** `vendor/tamazola-ui/` (23 archivos, 152 KB): fuentes, licencias, `emblema_tamazola.svg` y 8 iconos en dos versiones, `icono_<nombre>.svg` (animado) e `icono_<nombre>_estatico.svg`. Nombres: `archivo`, `museo`, `fundacionales`, `territorio`, `contemporanea`, `memoria-oral`, `musica` y `tradiciones`.
+  * Se generan con **`tools/generar_iconos_tamazola.py`**: marco escalonado del color del tono más un motivo en línea blanca. La animación va **dentro del SVG** (`<style>` con `@keyframes` y `prefers-reduced-motion`), así que funciona como `background-image` sin JavaScript.
+  * Para cambiar un icono, editar el script y regenerar; no editar los SVG a mano.
+* **Clases de icono:** `span.tz-icon.tz-ico-<nombre>` (con `&zwj;`). En las portadas de tarjetas se añade `.is-static`, y el contenedor lleva `.tz-anim-host`: al pasar el cursor, el CSS cambia a la versión animada. Así 42 tarjetas no se animan a la vez.
+* **Componentes:**
+  * **Home:** `.tz-hero`, que contiene:
+    * `.tz-hero-head` (barro con greca y cenefa tricolor; emblema giratorio `.tz-emblem` y `h1.tz-hero-title` con un `<span>` en maíz).
+    * `.tz-hero-body` (papel), con el sello `.tz-project-tag` («Ñuu ya’va»), la leyenda `.tz-legend` y la caja `.tz-desc-box`.
+    * La fila `.tz-nav-row` > `.tz-nav-card.tz-tone-*` (icono grande `.tz-nav-icon` sobre la pestaña `.tz-nav-tab` con `a.tz-nav-label.stretched-link`).
+  * **Hub:** `.tz-section` > `.tz-hub-card.tz-tone-*` con el botón `.btn-tz`.
+  * **Subpáginas:** `.tz-subhero` > `.tz-subhero-main.tz-tone-*` (título, `.tz-here-badge`, `.tz-subhero-icon` con flotación) + `.tz-subnav`, cuya página actual es `span.is-current` (no enlace). El enlace «Inicio» apunta a `/s/museo-Tamazola/page/inicio`; la URL antigua `page/museo-tamazola` da 404.
+  * **Secciones:** `.tz-section.tz-tone-*` > `.tz-section-head` (`.tz-section-badge`, `h2.tz-section-title` con filete y `.tz-count-chip`).
+  * **Archivo:** se conservan las tarjetas `card-doc-*` y los botones del soporte dual, re-pintados con CSS. La portada es `.card-doc-cover.tz-doc-cover.tz-tone-*`.
+  * **Museo:** `.horizontal-card.tz-anim-host` con la portada `.tz-cover-h.tz-tone-*`, `h3.tz-card-title`, `.tz-card-meta` y `.tz-card-text`. «Pendiente» es `span.tz-status-pending`: ya no es un `<a href="#">`.
+  * **Visor PDF:** el modal se re-pinta con la paleta nueva solo con CSS; no se tocó su HTML ni su JavaScript.
+* **Movimiento:** la aparición al hacer scroll usa `.tz-reveal` (`animation-timeline: view()` dentro de `@supports`), y la entrada del Hero `.tz-enter` / `.tz-enter-2..4`. Todo respeta `prefers-reduced-motion`.
+  * **Capturas:** Firefox headless toma la captura al terminar de cargar, cuando `.tz-enter` todavía está en opacidad 0. Para verificar, usar una copia con `.tz-enter,.tz-reveal{animation:none!important}`.
+* **CSS:** bloque «REDISEÑO TAMAZOLA 2026» al final de `src/MuseoTamazola/style.css`, incluido el ajuste *full-bleed* para Lively con `.tamazola-theme-wrapper`. Las clases antiguas (hero-archivo, section-badge-box, hub-card-*, etc.) se conservan, pero las 3 páginas ya no las usan.
+
 ---
 
 ## 5. Solución de Problemas Críticos en Omeka S (Quirks)
@@ -271,6 +305,14 @@ Al inyectar código en Omeka S, los estilos globales del tema de Omeka suelen "r
     3. **Worker Local en Memoria (`Blob Worker`):** Instanciar el worker creando un `Blob` local en tiempo de ejecución (`URL.createObjectURL(blob)` envolviendo `importScripts`), lo que garantiza que el worker herede un origen local y no falle por políticas de seguridad cruzada.
     4. **Limpieza de Recursos:** Utilizar `AbortController` para abortar descargas en curso si el usuario cierra el modal antes de que finalice la transferencia, y destruir la instancia `pdfDoc.destroy()` para evitar fugas de memoria en documentos históricos voluminosos (10MB - 50MB).
   * **Ruta de PDF.js:** desde noviembre de 2026 PDF.js está instalado en el servidor en `/application/asset/vendor/pdfjs/`. El visor de `ArchivoBienesComunales.html` lo carga desde ahí y conserva `../../../assets/vendor/pdfjs/` como respaldo local.
+* **PDF pesados del Archivo de Bienes Comunales (optimización, 22 de noviembre de 2026):** ver `docs/tamazola/optimizacion_pdfs_tamazola.md`.
+  * **Almacenamiento:** los PDF están en DigitalOcean Spaces, bucket `omeka-tamazola-media` (región `sfo3`), con CORS `GET/HEAD` para `*` y `Accept-Ranges: bytes`. En esta máquina hay `s3cmd` configurado con acceso de escritura; **nunca** leer, mostrar ni copiar `~/.s3cfg`.
+  * **`original/`** = escaneos maestros a 300 ppi que usa Omeka S (1.5 GB, 82 PDF, hasta 196 MB). **No se modifican ni se borran.**
+  * **`web/`** = copias optimizadas con el **mismo nombre**: imágenes a **150 ppi** (decisión del usuario), JPEG calidad 75, imágenes repetidas deduplicadas y PDF **linealizado** (la página 1 va al inicio del archivo). Son públicas y llevan `Cache-Control: public, max-age=31536000`. Se generan con `tools/optimizar_pdfs_tamazola.sh` (Ghostscript), que es reanudable y conserva el original si la copia no pesa menos.
+  * **El visor usa siempre `web/`:** los `data-pdf-url/orig/trans` apuntan a `/web/`, y `normalizePdfUrl()` convierte cualquier enlace a `/original/` en `/web/`. El CSV `Archivo_LinksPDFs.csv` **sigue apuntando a `original/`**, porque es el registro de los maestros. Un PDF nuevo debe subirse a `original/` **y** pasar por el script antes de enlazarse.
+  * **Respaldo obligatorio a `original/`:** Spaces responde **403** (no 404) cuando un archivo no existe. Si la copia de `web/` falla, el visor reintenta con el maestro de `original/` (`openWithRanges` → `masterUrl`) y, si eso también falla, usa la descarga progresiva. Así la página nunca queda rota mientras falte alguna copia web. Incidente real: se pegó en producción el HTML con enlaces a `web/` cuando solo había 19 de 82 copias, y el visor mostraba «El servidor respondió con código 403».
+  * **Medición** (mismo documento de 6 páginas, Firefox controlado por Marionette): 4.6 s desde `web/` frente a 30.8 s desde `original/`.
+  * **Configuración de PDF.js:** `disableStream: true` y `disableAutoFetch: true` con `rangeChunkSize: 262144`. Con `disableStream: false`, PDF.js abre además una descarga completa en paralelo que le quita ancho de banda a la página 1. El visor precarga la página siguiente (`prefetchPage`) y limita el lienzo a densidad 2× (`Math.min(devicePixelRatio, 2)`).
 * **Ancho limitado por el tema Lively (diseño "deformado" o con grandes márgenes):**
   * **Problema:** Lively envuelve todo el contenido de la página en `#content.container`, con `max-width: 1440px`, `padding: 0 30px` y `padding-top: 4rem`. Sumado a los márgenes propios de las islas (`mx-3 mx-lg-5`), en pantallas anchas el diseño queda angosto y con franjas vacías.
   * **Solución obligatoria (ya aplicada en `src/PAPIIT/style.css`, bloque «AJUSTE PARA OMEKA S»):** técnica *full-bleed*, limitada con `:has()` a las páginas que contienen el wrapper:
@@ -323,7 +365,8 @@ IBII-Omeka-Frontend/
 │   │   ├── papiit-hero/          #   Iconos, logos y fuentes PAPIIT 2026 (instalado en vendor/papiit-hero/)
 │   │   ├── papiit-difusion/      #   Iconos de subsecciones de Difusión (instalado en vendor/papiit-difusion/)
 │   │   ├── papiit-publicaciones/ #   Iconos de las islas de Publicaciones (instalado)
-│   │   └── papiit-fotos/         #   Fotos optimizadas de los responsables (instalado)
+│   │   ├── papiit-fotos/         #   Fotos optimizadas de los responsables (instalado)
+│   │   └── tamazola-ui/          #   Iconos animados, emblema y fuentes del rediseño Tamazola 2026
 │   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
 │
 ├── design/                       # Insumos originales de diseño (NO se publican tal cual)
@@ -336,10 +379,14 @@ IBII-Omeka-Frontend/
 │   │   ├── actualizacion_responsables_participantes.md  # Entregable: directorio de Participantes, Responsables y fotos
 │   │   ├── correo_rediseno_papiit.md                     # Correo de avance del rediseño
 │   │   └── Omeka_colecciones.md                          # FUENTE DE VERDAD de textos y enlaces oficiales
+│   │   └── actualizacion_hero_iconos.md                  # Entregable: Hero compacto e iconos de reposo (22-nov-2026)
 │   └── tamazola/
-│       └── optimizaciones_visor_pdf.md  # Documentación técnica del visor PDF
+│       ├── optimizaciones_visor_pdf.md   # Documentación técnica del visor PDF (cerrado)
+│       └── optimizacion_pdfs_tamazola.md # Entregable: PDF optimizados en Spaces web/ y ajustes del visor
 │
 └── tools/
+    ├── optimizar_pdfs_tamazola.sh  # Recomprime los PDF de Spaces original/ y los sube a web/ (Ghostscript + s3cmd)
+    ├── generar_iconos_tamazola.py  # Genera los iconos SVG animados de vendor/tamazola-ui/
     └── legacy/                   # Scripts de un solo uso ya aplicados (rutas d:/OMEKAS obsoletas)
 ```
 
@@ -366,15 +413,16 @@ IBII-Omeka-Frontend/
    * «HERO INTERACTIVO PAPIIT» (componente H).
    * «HERO DE SUBPÁGINAS PAPIIT» (componentes I y J).
    Las clases `.hero-publications` y `.hero-difusion` ya no se usan, pero se conservan.
-4a. **`assets/vendor/papiit-hero/`**: SVG optimizados y fuentes; es el espejo local de `/application/asset/vendor/papiit-hero/`.
+4a. **`assets/vendor/papiit-hero/`**: SVG optimizados (4 iconos activos, 4 de reposo y logos) y fuentes; es el espejo local de `/application/asset/vendor/papiit-hero/`.
 4b. **`design/papiit-2026/`**: insumos originales del diseño (PDF maestro, SVG de Illustrator, fuentes y `plan_animacion_logos_papiit.md`). **No** se publican tal cual.
 4c. **`docs/papiit/actualizacion Iconos.md`**: documentación entregable del rediseño 2026 y del despliegue (secciones 1 a 14). **Cerrado: ya no se actualiza.**
-4d. **`docs/papiit/actualizacion_responsables_participantes.md`**: documentación entregable **vigente**. Cubre el directorio de Participantes, la página de Responsables, la optimización de fotos y las instalaciones posteriores en el servidor (componentes M y N). **Todo cambio nuevo del sitio PAPIIT se documenta aquí.**
+4d. **`docs/papiit/actualizacion_responsables_participantes.md`**: documentación entregable del directorio de Participantes, la página de Responsables, la optimización de fotos y las instalaciones posteriores en el servidor (componentes M y N). **Cerrado.** Las sesiones nuevas crean su propio `.md` (ver la sección 9).
 5. **[src/MuseoTamazola/museoTamazola.html](src/MuseoTamazola/museoTamazola.html)**: Portal de inicio y Hub del Museo Tamazola (`/s/museo-Tamazola/page/museo-tamazola`). Contiene el héroe descriptivo y las tarjetas de acceso rápido al Archivo de Bienes Comunales y al Museo Comunitario, 100% libre de atributos `style=""`.
 6. **[src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html](src/MuseoTamazola/coleccionesTamazola/museoDigitalComunitario.html)**: Subpágina del Museo Digital Comunitario (`/s/museo-Tamazola/page/museodigitalcomunitario`). Maqueta las 6 colecciones culturales (Memoria oral, música, fiestas patronales, pedimentos, danzas) en tarjetas horizontales semánticas sin estilos inline.
 7. **[src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html](src/MuseoTamazola/coleccionesTamazola/ArchivoBienesComunales.html)**: Subcolección del Archivo del Comisariado de Bienes Comunales de Tamazola (`/s/museo-Tamazola/page/archivo-bienes-comunales`). Integra el grid en 4 columnas temáticas por épocas históricas, soporte dual de versiones (**Manuscrito Original** y **Transcripción Paleográfica**), y el visor seguro en modal Canvas (PDF.js) que permite alternar entre ambas versiones en tiempo real sin barras nativas de descarga ni estilos inline.
 8. **[src/MuseoTamazola/style.css](src/MuseoTamazola/style.css)**: Hoja de estilos centralizada para el tema del Museo Tamazola (`.tamazola-theme-wrapper`). Contiene variables ocre/tierra, componentes compartidos (banners, sellos, badges), tarjetas históricas duales y el diseño del visor modal PDF con Canvas.
-9. **[src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv](src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv)**: Archivo maestro de metadatos y enlaces PDF para el Archivo de Bienes Comunales (42 registros con columnas de `link pdf original` y `link pdf translitearacion`).
+9. **[src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv](src/MuseoTamazola/coleccionesTamazola/Archivo_LinksPDFs.csv)**: Archivo maestro de metadatos y enlaces PDF para el Archivo de Bienes Comunales (42 registros con columnas de `link pdf original` y `link pdf translitearacion`). Sus enlaces apuntan a los maestros de `original/`; el visor usa las copias de `web/` con el mismo nombre.
+9a. **[tools/optimizar_pdfs_tamazola.sh](tools/optimizar_pdfs_tamazola.sh)**: genera las copias web de los PDF del archivo (ver la sección 5).
 10. **[docs/papiit/Omeka_colecciones.md](docs/papiit/Omeka_colecciones.md)**: Fuente única de verdad para el contenido textual y los hipervínculos de los recursos.
 
 ---
@@ -394,5 +442,37 @@ IBII-Omeka-Frontend/
   3. **La IA** verifica con `curl` que cada archivo responda **HTTP 200** y con el tipo correcto en `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/...`, y después borra la carpeta temporal `~/<carpeta>`.
 * **Regla:** solo **agregar** carpetas nuevas en `vendor/`; no modificar ni borrar archivos existentes de Omeka S sin confirmación explícita del usuario.
 * **Ya instalado (noviembre de 2026):** `vendor/papiit-hero/` (13 archivos), `vendor/pdfjs/` (171 archivos) y `vendor/papiit-difusion/` (15 archivos), `vendor/papiit-publicaciones/` (5 archivos) y `vendor/papiit-fotos/` (3 archivos).
+* **Por instalar (subido a `~/tamazola-ui/`, SHA-256 verificado):** `vendor/tamazola-ui/` (23 archivos).
+* **Archivos nuevos en una carpeta ya instalada** (por ejemplo, los 3 `icono_*_reposo.svg` de `papiit-hero/`): se suben a una carpeta temporal (`~/papiit-hero-reposo/`) y el usuario los copia con `sudo cp ~/<temporal>/*.svg /var/www/omeka/application/asset/vendor/<carpeta>/` más `chown www-data:www-data` solo de esos archivos. No se sobrescriben los existentes.
+* **DigitalOcean Spaces** (PDF de Tamazola): la IA sí puede escribir con `s3cmd`, pero **solo en `web/`**. Nunca en `original/`, salvo instrucción explícita del usuario.
 * **Contenido de páginas:** el HTML y el CSS **no** se suben por SSH. El usuario los pega en el panel de administración de Omeka S (CSS Editor del sitio y bloques HTML de cada página), quitando el bloque marcado `BORRAR PARA PRODUCCIÓN` (`<!DOCTYPE>`, `<head>`, `<body>` y el `<script>` final).
 
+
+---
+
+## 9. Preferencias del Usuario y Estado Actual (22 de noviembre de 2026, actualizado)
+
+**Preferencias de trabajo:**
+* Responder siempre en **español**.
+* **No redactar ni ofrecer correos** salvo que el usuario lo pida explícitamente.
+* Ante decisiones de diseño con varias opciones (colores, jerarquías, qué mostrar), **preguntar antes** con 2–3 alternativas y una recomendación.
+* Verificar visualmente cada cambio (captura en Firefox headless servida con `python3 -m http.server`) antes de darlo por terminado.
+* **Documentación por sesión (entregable):** cada sesión de trabajo nueva termina con **su propio `.md` nuevo** que recoge todos los cambios de esa sesión, en `docs/papiit/` (o `docs/tamazola/`), con un nombre del tipo `actualizacion_<tema>.md`. **No se agregan secciones a los `.md` de sesiones anteriores**, porque cada uno es documentación que el usuario entrega por separado. Al terminar la sesión también hay que **actualizar este `agents.md`**.
+  * Documentos de sesiones anteriores, todos cerrados: `docs/papiit/actualizacion Iconos.md` y `docs/papiit/actualizacion_responsables_participantes.md`.
+  * Sesión del 22 de noviembre de 2026: `docs/papiit/actualizacion_hero_iconos.md` (Hero compacto, iconos de reposo y animación) y `docs/tamazola/optimizacion_pdfs_tamazola.md` (este último, pedido expresamente como `.md` individual).
+* **El banner de Lively (`.main-banner`) se queda visible** en las páginas PAPIIT: el usuario decidió no ocultarlo. No volver a proponerlo.
+* **Si el servidor local está bloqueado** por permisos, las capturas se pueden hacer con `file://` y un perfil temporal de Firefox (`--no-remote --profile <scratchpad>/ffprof`). Las fuentes locales cargaron bien así.
+* **Diseño:** a partir de ahora el diseño lo definen el usuario y la IA. La paleta y los iconos ya establecidos (secciones 3 y 4) son la base que hay que respetar; cualquier cambio o excepción lo decide el usuario (por ejemplo, Ponencias en rojo YouTube).
+* **No mencionar a personas del equipo de diseño** en los `.md` de documentación: los documentos nuevos solo describen el trabajo del usuario y la IA.
+
+**Estado:**
+* Las 5 páginas PAPIIT (Home, Publicaciones, Difusión, Responsables y Participantes) están rediseñadas.
+* Hero del Home compacto y animación de los 4 iconos unificada (`style.css` y `papiit.html` listos para pegar en Omeka).
+* **Pendiente:**
+  * Confirmar el cargo del Dr. Salvador Enrique Vázquez Moctezuma (FFyL). En `participantes.html` figura como «Académico» dentro de Profesores.
+  * Instalar en el servidor los 3 `icono_{difusion|responsables|participantes}_reposo.svg` (ya están en `~/papiit-hero-reposo/`, con SHA-256 verificado). Después, comprobar con `curl` que respondan HTTP 200 y borrar la carpeta temporal.
+  * Pegar en Omeka el `style.css` de PAPIIT y el HTML del Home actualizados.
+  * ~~Optimizar los 82 PDF~~: **hecho**. Los 82 están en `web/` (1 525 → 255 MB) y verificados con 206; la documentación está en `docs/tamazola/optimizacion_pdfs_tamazola.md`.
+  * Instalar `vendor/tamazola-ui/` (`sudo cp -r ~/tamazola-ui /var/www/omeka/application/asset/vendor/` y `chown`). Después, comprobar con `curl` y borrar `~/tamazola-ui`.
+  * Pegar en Omeka el `style.css` de Tamazola (CSS Editor de `/s/museo-Tamazola/`) y las 3 páginas rediseñadas.
+  * Escribir el `.md` de la sesión del rediseño de Tamazola.

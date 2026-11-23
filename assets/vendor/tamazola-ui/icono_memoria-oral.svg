@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><style>
+.ln{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:#fff}
+.sf{fill:#fff;opacity:.22}
+.an{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.v{animation:habla 3.6s ease-in-out infinite}.v2{animation-delay:.4s}.v3{animation-delay:.8s}
+@keyframes habla{0%,100%{transform:scale(.85);opacity:.55}40%{transform:scale(1.08);opacity:1}}
+</style><polygon points="40,14 160,14 160,27 173,27 173,40 186,40 186,160 173,160 173,173 160,173 160,186 40,186 40,173 27,173 27,160 14,160 14,40 27,40 27,27 40,27" fill="#9B1B30"/><polygon points="46,24 154,24 154,35 165,35 165,46 176,46 176,154 165,154 165,165 154,165 154,176 46,176 46,165 35,165 35,154 24,154 24,46 35,46 35,35 46,35" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<path class="ln" d="M58 140c0-30 14-54 40-58"/>
+<path class="ln" d="M58 140h18"/>
+<g class="an v v1"><path class="ln" d="M98 82c18-4 30 6 28 18-2 10-14 12-18 4-3-6 4-10 8-6"/></g>
+<g class="an v v2"><path class="ln" d="M112 66c14-12 34-8 38 6 3 10-6 16-12 10-4-5 1-10 6-7"/></g>
+<g class="an v v3"><path class="ln" d="M118 118c16 0 26 10 22 20-3 8-13 8-15 1-1-5 5-8 8-4"/></g>
+</svg>

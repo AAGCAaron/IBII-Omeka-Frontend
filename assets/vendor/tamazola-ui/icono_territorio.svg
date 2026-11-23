@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><style>
+.ln{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:#fff}
+.sf{fill:#fff;opacity:.22}
+.an{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.lindero{stroke-dasharray:4 11;animation:lindero 1.6s linear infinite}
+@keyframes lindero{to{stroke-dashoffset:-30}}
+.moj{animation:moj 3s ease-in-out infinite}.m2{animation-delay:1.5s}
+@keyframes moj{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+.sol{animation:sol 4s ease-in-out infinite}
+@keyframes sol{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+</style><polygon points="40,14 160,14 160,27 173,27 173,40 186,40 186,160 173,160 173,173 160,173 160,186 40,186 40,173 27,173 27,160 14,160 14,40 27,40 27,27 40,27" fill="#C68A12"/><polygon points="46,24 154,24 154,35 165,35 165,46 176,46 176,154 165,154 165,165 154,165 154,176 46,176 46,165 35,165 35,154 24,154 24,46 35,46 35,35 46,35" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<path class="ln" d="M48 132l30-40 20 24 16-20 38 36"/>
+<path class="ln lindero" d="M50 150c24-14 52 6 100-10" stroke-width="5"/>
+<path class="fl an moj m1" d="M66 140l7-12 7 12z"/>
+<path class="fl an moj m2" d="M126 138l7-12 7 12z"/>
+<circle class="fl an sol" cx="136" cy="66" r="9"/>
+</svg>

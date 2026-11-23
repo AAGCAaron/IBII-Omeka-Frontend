@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><style>
+.ln{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:#fff}
+.sf{fill:#fff;opacity:.22}
+.an{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style><polygon points="40,14 160,14 160,27 173,27 173,40 186,40 186,160 173,160 173,173 160,173 160,186 40,186 40,173 27,173 27,160 14,160 14,40 27,40 27,27 40,27" fill="#9B1B30"/><polygon points="46,24 154,24 154,35 165,35 165,46 176,46 176,154 165,154 165,165 154,165 154,176 46,176 46,165 35,165 35,154 24,154 24,46 35,46 35,35 46,35" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+<path class="ln" d="M100 66c-14-10-32-12-46-8v78c14-4 32-2 46 8 14-10 32-12 46-8V58c-14-4-32-2-46 8z"/>
+<path class="ln" d="M100 66v78"/>
+<path class="ln escribe e1" d="M64 80h24"/><path class="ln escribe e2" d="M64 96h24"/><path class="ln escribe e3" d="M64 112h18"/>
+<path class="ln escribe e1" d="M112 80h24"/><path class="ln escribe e2" d="M112 96h24"/><path class="ln escribe e3" d="M112 112h18"/>
+</svg>

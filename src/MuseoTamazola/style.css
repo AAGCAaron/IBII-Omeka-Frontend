@@ -1009,3 +1009,1184 @@ html {
 nav.sub-menu {
   display: none !important;
 }
+
+/* ==========================================================================
+   REDISEÑO TAMAZOLA 2026 · «Tierra y grana»
+   --------------------------------------------------------------------------
+   Sistema propio (prefijo tz-), hermano del de PAPIIT pero con identidad
+   distinta: barro oscuro + grana cochinilla + maíz + agave sobre papel,
+   greca escalonada como patrón y Cinzel (romana inscripcional) en títulos.
+   - 100 % CSS: sin JavaScript (salvo el visor PDF ya existente).
+   - Recursos propios en /application/asset/vendor/tamazola-ui/ con ruta
+     local de respaldo (../../assets/vendor/tamazola-ui/), como en PAPIIT.
+   - Iconos: SVG con su animación dentro; la versión _estatico se usa en las
+     portadas de tarjetas y cambia a la animada al pasar el cursor.
+   ========================================================================== */
+
+/* --- Ajuste para Omeka S (Lively): ancho completo, igual que PAPIIT --- */
+html:has(.tamazola-theme-wrapper),
+body:has(.tamazola-theme-wrapper) {
+  overflow-x: clip;
+}
+
+.tamazola-theme-wrapper {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
+
+#content:has(.tamazola-theme-wrapper) {
+  padding-top: 1.5rem;
+  padding-bottom: 0;
+}
+
+/* --- Tipografías locales --- */
+@font-face {
+  font-family: 'Cinzel TZ';
+  src: url('/application/asset/vendor/tamazola-ui/cinzel-latin-600-normal.woff2') format('woff2'),
+    url('../../assets/vendor/tamazola-ui/cinzel-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel TZ';
+  src: url('/application/asset/vendor/tamazola-ui/cinzel-latin-700-normal.woff2') format('woff2'),
+    url('../../assets/vendor/tamazola-ui/cinzel-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans TZ';
+  src: url('/application/asset/vendor/tamazola-ui/source-sans-3-latin-400-normal.woff2') format('woff2'),
+    url('../../assets/vendor/tamazola-ui/source-sans-3-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans TZ';
+  src: url('/application/asset/vendor/tamazola-ui/source-sans-3-latin-600-normal.woff2') format('woff2'),
+    url('../../assets/vendor/tamazola-ui/source-sans-3-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Paleta «Tierra y grana» --- */
+.tamazola-theme-wrapper {
+  --tz-barro: #3B2416;
+  --tz-barro-deep: #2A190F;
+  --tz-grana: #9B1B30;
+  --tz-grana-dark: #6E1222;
+  --tz-grana-light: #E0566C;
+  --tz-maiz: #D9A21B;
+  --tz-maiz-dark: #A87B0E;
+  --tz-maiz-ink: #8A6410;
+  --tz-agave: #4F6F52;
+  --tz-agave-dark: #36503A;
+  --tz-agave-light: #8DB592;
+  --tz-papel: #F5EDE0;
+  --tz-papel-2: #EADFCB;
+  --tz-tinta: #2B1B10;
+  --tz-tinta-suave: #5B4636;
+  --tz-font-title: 'Cinzel TZ', 'Trajan Pro', Georgia, 'Times New Roman', serif;
+  --tz-font-text: 'Source Sans TZ', 'Source Sans Pro', 'Segoe UI', Roboto, Arial, sans-serif;
+  /* Patrones de greca (data URI: HTML Purifier no los toca porque viven en el CSS) */
+  --tz-greca-dark: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgdmlld0JveD0nMCAwIDY0IDY0Jz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyM0QzMwMUUnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3NxdWFyZScgb3BhY2l0eT0nMSc+PHBhdGggZD0nTTQgNjBWNGg0OHY0MEgyMFYyMGgxNnY4aC04Jy8+PHBhdGggZD0nTTYwIDR2NTZIMTInLz48L2c+PC9zdmc+");
+  --tz-greca-light: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgdmlld0JveD0nMCAwIDY0IDY0Jz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyNEOUM3QTgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3NxdWFyZScgb3BhY2l0eT0nMC41NSc+PHBhdGggZD0nTTQgNjBWNGg0OHY0MEgyMFYyMGgxNnY4aC04Jy8+PHBhdGggZD0nTTYwIDR2NTZIMTInLz48L2c+PC9zdmc+");
+  --tz-greca-tag: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgdmlld0JveD0nMCAwIDY0IDY0Jz48ZyBmaWxsPSdub25lJyBzdHJva2U9JyM0QjJGMUQnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3NxdWFyZScgb3BhY2l0eT0nMSc+PHBhdGggZD0nTTQgNjBWNGg0OHY0MEgyMFYyMGgxNnY4aC04Jy8+PHBhdGggZD0nTTYwIDR2NTZIMTInLz48L2c+PC9zdmc+");
+  background-color: var(--tz-papel) !important;
+  font-family: var(--tz-font-text);
+  color: var(--tz-tinta);
+  padding-bottom: 1px;
+}
+
+/* Tonos por sección: --tone (relleno), --tone-dark, --tone-ink (texto sobre claro),
+   --tone-light (texto/realce sobre fondo barro) */
+.tamazola-theme-wrapper .tz-tone-grana {
+  --tone: var(--tz-grana);
+  --tone-dark: var(--tz-grana-dark);
+  --tone-ink: var(--tz-grana);
+  --tone-light: var(--tz-grana-light);
+}
+
+.tamazola-theme-wrapper .tz-tone-maiz {
+  --tone: var(--tz-maiz);
+  --tone-dark: var(--tz-maiz-dark);
+  --tone-ink: var(--tz-maiz-ink);
+  --tone-light: var(--tz-maiz);
+}
+
+.tamazola-theme-wrapper .tz-tone-agave {
+  --tone: var(--tz-agave);
+  --tone-dark: var(--tz-agave-dark);
+  --tone-ink: var(--tz-agave-dark);
+  --tone-light: var(--tz-agave-light);
+}
+
+/* --- Iconos (SVG animados en vendor/tamazola-ui) --- */
+.tamazola-theme-wrapper .tz-icon {
+  display: block;
+  font-size: 0;
+  line-height: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.tamazola-theme-wrapper .tz-ico-archivo { background-image: url("/application/asset/vendor/tamazola-ui/icono_archivo.svg"), url("../../assets/vendor/tamazola-ui/icono_archivo.svg"); }
+.tamazola-theme-wrapper .tz-ico-museo { background-image: url("/application/asset/vendor/tamazola-ui/icono_museo.svg"), url("../../assets/vendor/tamazola-ui/icono_museo.svg"); }
+.tamazola-theme-wrapper .tz-ico-fundacionales { background-image: url("/application/asset/vendor/tamazola-ui/icono_fundacionales.svg"), url("../../assets/vendor/tamazola-ui/icono_fundacionales.svg"); }
+.tamazola-theme-wrapper .tz-ico-territorio { background-image: url("/application/asset/vendor/tamazola-ui/icono_territorio.svg"), url("../../assets/vendor/tamazola-ui/icono_territorio.svg"); }
+.tamazola-theme-wrapper .tz-ico-contemporanea { background-image: url("/application/asset/vendor/tamazola-ui/icono_contemporanea.svg"), url("../../assets/vendor/tamazola-ui/icono_contemporanea.svg"); }
+.tamazola-theme-wrapper .tz-ico-memoria-oral { background-image: url("/application/asset/vendor/tamazola-ui/icono_memoria-oral.svg"), url("../../assets/vendor/tamazola-ui/icono_memoria-oral.svg"); }
+.tamazola-theme-wrapper .tz-ico-musica { background-image: url("/application/asset/vendor/tamazola-ui/icono_musica.svg"), url("../../assets/vendor/tamazola-ui/icono_musica.svg"); }
+.tamazola-theme-wrapper .tz-ico-tradiciones { background-image: url("/application/asset/vendor/tamazola-ui/icono_tradiciones.svg"), url("../../assets/vendor/tamazola-ui/icono_tradiciones.svg"); }
+.tamazola-theme-wrapper .tz-emblem { background-image: url("/application/asset/vendor/tamazola-ui/emblema_tamazola.svg"), url("../../assets/vendor/tamazola-ui/emblema_tamazola.svg"); }
+
+/* Versiones estáticas (portadas): se animan sólo al pasar el cursor por la tarjeta */
+.tamazola-theme-wrapper .tz-ico-fundacionales.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_fundacionales_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_fundacionales_estatico.svg"); }
+.tamazola-theme-wrapper .tz-ico-territorio.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_territorio_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_territorio_estatico.svg"); }
+.tamazola-theme-wrapper .tz-ico-contemporanea.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_contemporanea_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_contemporanea_estatico.svg"); }
+.tamazola-theme-wrapper .tz-ico-memoria-oral.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_memoria-oral_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_memoria-oral_estatico.svg"); }
+.tamazola-theme-wrapper .tz-ico-musica.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_musica_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_musica_estatico.svg"); }
+.tamazola-theme-wrapper .tz-ico-tradiciones.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_tradiciones_estatico.svg"), url("../../assets/vendor/tamazola-ui/icono_tradiciones_estatico.svg"); }
+
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-fundacionales.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-fundacionales.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_fundacionales.svg"), url("../../assets/vendor/tamazola-ui/icono_fundacionales.svg"); }
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-territorio.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-territorio.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_territorio.svg"), url("../../assets/vendor/tamazola-ui/icono_territorio.svg"); }
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-contemporanea.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-contemporanea.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_contemporanea.svg"), url("../../assets/vendor/tamazola-ui/icono_contemporanea.svg"); }
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-memoria-oral.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-memoria-oral.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_memoria-oral.svg"), url("../../assets/vendor/tamazola-ui/icono_memoria-oral.svg"); }
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-musica.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-musica.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_musica.svg"), url("../../assets/vendor/tamazola-ui/icono_musica.svg"); }
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-ico-tradiciones.is-static,
+.tamazola-theme-wrapper .tz-anim-host:focus-within .tz-ico-tradiciones.is-static { background-image: url("/application/asset/vendor/tamazola-ui/icono_tradiciones.svg"), url("../../assets/vendor/tamazola-ui/icono_tradiciones.svg"); }
+
+/* --- Elementos comunes --- */
+.tamazola-theme-wrapper .tz-eyebrow {
+  display: inline-block;
+  font-family: var(--tz-font-text);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--tz-maiz);
+}
+
+/* Franja escalonada de 3 colores (grana · maíz · agave) */
+.tamazola-theme-wrapper .tz-greca-rule {
+  height: 10px;
+  max-width: 300px;
+  font-size: 0;
+  line-height: 0;
+  background:
+    linear-gradient(90deg, var(--tz-grana) 0 33.3%, var(--tz-maiz) 33.3% 66.6%, var(--tz-agave) 66.6% 100%) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 20px) top / 100% 5px no-repeat;
+  color: var(--tz-maiz);
+  opacity: 0.95;
+}
+
+.tamazola-theme-wrapper .btn-tz {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.35rem;
+  border: 2px solid var(--tone, var(--tz-grana)) !important;
+  background-color: var(--tone, var(--tz-grana)) !important;
+  color: #ffffff !important;
+  font-family: var(--tz-font-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tamazola-theme-wrapper .btn-tz:hover,
+.tamazola-theme-wrapper .btn-tz:focus {
+  background-color: var(--tone-dark, var(--tz-grana-dark)) !important;
+  border-color: var(--tone-dark, var(--tz-grana-dark)) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 27, 16, 0.25);
+}
+
+.tamazola-theme-wrapper .btn-tz .bi {
+  transition: transform 0.25s ease;
+}
+
+.tamazola-theme-wrapper .btn-tz:hover .bi {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   1. HERO DEL HOME (museoTamazola.html)
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 30px 60px rgba(43, 27, 16, 0.2);
+}
+
+/* Cabezal barro con greca */
+.tamazola-theme-wrapper .tz-hero-head {
+  position: relative;
+  padding: 2rem 0 2.25rem;
+  background-color: var(--tz-barro);
+  background-image:
+    radial-gradient(ellipse at 85% 50%, rgba(155, 27, 48, 0.45) 0%, rgba(155, 27, 48, 0) 55%),
+    linear-gradient(180deg, rgba(42, 25, 15, 0.55) 0%, rgba(42, 25, 15, 0) 70%),
+    var(--tz-greca-dark);
+  background-size: auto, auto, 64px 64px;
+}
+
+/* Cenefa escalonada en el borde inferior del cabezal */
+.tamazola-theme-wrapper .tz-hero-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--tz-maiz) 0 16px, var(--tz-grana) 16px 32px, var(--tz-agave) 32px 48px);
+}
+
+.tamazola-theme-wrapper .tz-hero-emblem {
+  width: clamp(120px, 13vw, 170px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.tamazola-theme-wrapper .tz-hero-title {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.1vw, 2.85rem) !important;
+  line-height: 1.12;
+  letter-spacing: 1px;
+  color: var(--tz-papel) !important;
+  margin: 0.6rem 0 1rem;
+  text-shadow: 0 2px 14px rgba(42, 25, 15, 0.6);
+}
+
+.tamazola-theme-wrapper .tz-hero-title span {
+  display: block;
+  color: var(--tz-maiz);
+}
+
+/* Cuerpo papel */
+.tamazola-theme-wrapper .tz-hero-body {
+  position: relative;
+  padding: 2rem 0 2.25rem;
+  background-color: var(--tz-papel);
+  background-image:
+    linear-gradient(165deg, rgba(245, 237, 224, 1) 0%, rgba(245, 237, 224, 0.9) 40%, rgba(245, 237, 224, 0.6) 100%),
+    var(--tz-greca-light);
+  background-size: auto, 64px 64px;
+}
+
+/* Sello del proyecto (equivale al sello PAPIIT, con corte escalonado) */
+.tamazola-theme-wrapper .tz-project-tag {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-left: -3rem;
+  padding: 0.9rem 3rem 1rem 3rem;
+  background-color: var(--tz-barro);
+  background-image: linear-gradient(120deg, rgba(42, 25, 15, 0) 40%, rgba(42, 25, 15, 0.6) 100%), var(--tz-greca-tag);
+  background-size: auto, 64px 64px;
+  clip-path: polygon(0 0, 100% 0, 100% 25%, calc(100% - 12px) 25%, calc(100% - 12px) 50%, calc(100% - 24px) 50%, calc(100% - 24px) 75%, calc(100% - 36px) 75%, calc(100% - 36px) 100%, 0 100%);
+  box-shadow: 0 14px 30px rgba(43, 27, 16, 0.25);
+}
+
+.tamazola-theme-wrapper .tz-project-tag-eyebrow {
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--tz-maiz);
+}
+
+.tamazola-theme-wrapper .tz-project-tag-main {
+  font-family: var(--tz-font-title);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1;
+  color: var(--tz-papel);
+}
+
+.tamazola-theme-wrapper .tz-project-tag-main span {
+  color: var(--tz-grana-light);
+}
+
+.tamazola-theme-wrapper .tz-hero-body .tz-greca-rule {
+  margin-top: 1.25rem;
+  color: var(--tz-barro);
+}
+
+/* Leyenda enlazada */
+.tamazola-theme-wrapper .tz-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.tamazola-theme-wrapper .tz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--tz-tinta) !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.tamazola-theme-wrapper .tz-legend-item::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background-color: var(--tone);
+  clip-path: polygon(0 0, 50% 0, 50% 50%, 100% 50%, 100% 100%, 0 100%);
+}
+
+.tamazola-theme-wrapper .tz-legend-item:hover,
+.tamazola-theme-wrapper .tz-legend-item:focus {
+  color: var(--tone-ink) !important;
+  transform: translateX(3px);
+}
+
+/* Caja de texto institucional */
+.tamazola-theme-wrapper .tz-desc-box {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.85rem 1.4rem;
+  background: linear-gradient(140deg, #ffffff 0%, #ffffff 60%, #FBF6EE 100%);
+  border: 1px solid rgba(217, 199, 168, 0.8);
+  border-radius: 0.75rem;
+  box-shadow: 0 22px 45px rgba(43, 27, 16, 0.12), 0 2px 6px rgba(43, 27, 16, 0.06);
+}
+
+.tamazola-theme-wrapper .tz-desc-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--tz-grana) 0 33.3%, var(--tz-maiz) 33.3% 66.6%, var(--tz-agave) 66.6% 100%);
+}
+
+/* Esquina escalonada decorativa */
+.tamazola-theme-wrapper .tz-desc-box::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 0;
+  width: 84px;
+  height: 84px;
+  background: rgba(217, 162, 27, 0.18);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 100%, 75% 75%, 50% 75%, 50% 50%, 25% 50%, 25% 25%, 0 25%);
+  pointer-events: none;
+}
+
+.tamazola-theme-wrapper .tz-desc-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tamazola-theme-wrapper .tz-desc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.tamazola-theme-wrapper .tz-desc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.4rem;
+  background-color: var(--tz-barro);
+  color: var(--tz-maiz);
+  font-size: 1rem;
+}
+
+.tamazola-theme-wrapper .tz-desc-eyebrow {
+  font-family: var(--tz-font-title);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--tz-barro);
+}
+
+.tamazola-theme-wrapper .tz-desc-box p {
+  margin: 0;
+  color: var(--tz-tinta) !important;
+}
+
+.tamazola-theme-wrapper .tz-desc-box .tz-desc-lead {
+  font-weight: 600;
+  font-size: clamp(1.02rem, 1.15vw, 1.12rem);
+  line-height: 1.55;
+  padding-left: 1rem;
+  border-left: 3px solid var(--tz-grana);
+  margin-bottom: 0.8rem;
+}
+
+.tamazola-theme-wrapper .tz-desc-box .tz-desc-text {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--tz-tinta-suave) !important;
+}
+
+/* --- Navegación con iconos grandes (equivale a .papiit-nav-card) --- */
+.tamazola-theme-wrapper .tz-nav-row {
+  margin-top: 1.75rem;
+}
+
+.tamazola-theme-wrapper .tz-nav-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tamazola-theme-wrapper .tz-nav-icon {
+  position: relative;
+  z-index: 2;
+  width: clamp(120px, 14vw, 168px);
+  aspect-ratio: 1 / 1;
+  margin-bottom: -2.2rem;
+  filter: drop-shadow(0 12px 18px rgba(43, 27, 16, 0.28));
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), filter 0.45s ease;
+}
+
+.tamazola-theme-wrapper .tz-nav-icon .tz-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.tamazola-theme-wrapper .tz-nav-tab {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  min-height: 5.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2.6rem 1rem 0.95rem;
+  background-color: var(--tz-barro);
+  background-image: linear-gradient(180deg, rgba(42, 25, 15, 0) 0%, rgba(42, 25, 15, 0.5) 100%), var(--tz-greca-tag);
+  background-size: auto, 64px 64px;
+  border-bottom: 5px solid var(--tone);
+  clip-path: polygon(0 10px, 10px 10px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 10px, 100% 10px, 100% 100%, 0 100%);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tamazola-theme-wrapper .tz-nav-label {
+  font-family: var(--tz-font-title);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: var(--tz-papel) !important;
+  text-decoration: none !important;
+}
+
+.tamazola-theme-wrapper .tz-nav-label:hover,
+.tamazola-theme-wrapper .tz-nav-label:focus {
+  color: #ffffff !important;
+}
+
+.tamazola-theme-wrapper .tz-nav-label:focus-visible {
+  outline: 3px solid var(--tz-maiz);
+  outline-offset: 4px;
+}
+
+.tamazola-theme-wrapper .tz-nav-hint {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tone-light);
+}
+
+.tamazola-theme-wrapper .tz-nav-card:hover,
+.tamazola-theme-wrapper .tz-nav-card:focus-within {
+  transform: translateY(-6px);
+}
+
+.tamazola-theme-wrapper .tz-nav-card:hover .tz-nav-icon,
+.tamazola-theme-wrapper .tz-nav-card:focus-within .tz-nav-icon {
+  transform: scale(1.12) rotate(-3deg);
+  filter: drop-shadow(0 18px 24px rgba(43, 27, 16, 0.35));
+}
+
+.tamazola-theme-wrapper .tz-nav-card:hover .tz-nav-tab,
+.tamazola-theme-wrapper .tz-nav-card:focus-within .tz-nav-tab {
+  background-color: var(--tone);
+  background-image: linear-gradient(180deg, rgba(42, 25, 15, 0) 0%, rgba(42, 25, 15, 0.35) 100%);
+  box-shadow: 0 12px 26px rgba(43, 27, 16, 0.25);
+}
+
+.tamazola-theme-wrapper .tz-nav-card:hover .tz-nav-hint,
+.tamazola-theme-wrapper .tz-nav-card:focus-within .tz-nav-hint {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   2. HUB INFERIOR (tarjetas de acceso con descripción)
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-section {
+  position: relative;
+  padding: 2.75rem 0 3rem;
+  margin-bottom: 2.5rem;
+  border-radius: 1.5rem;
+  background-color: #ffffff;
+  box-shadow: 0 18px 40px rgba(43, 27, 16, 0.08);
+  border: 1px solid rgba(217, 199, 168, 0.55);
+}
+
+.tamazola-theme-wrapper .tz-section-intro {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
+}
+
+.tamazola-theme-wrapper .tz-section-intro .tz-greca-rule {
+  margin: 0.9rem auto 0;
+  color: var(--tz-barro);
+}
+
+.tamazola-theme-wrapper .tz-h2 {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem) !important;
+  letter-spacing: 0.5px;
+  color: var(--tz-barro) !important;
+  margin-bottom: 0.6rem;
+}
+
+.tamazola-theme-wrapper .tz-lead {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--tz-tinta-suave) !important;
+  margin: 0;
+}
+
+.tamazola-theme-wrapper .tz-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 1.75rem;
+  background: linear-gradient(160deg, #ffffff 0%, #FBF6EE 100%);
+  border: 1px solid rgba(217, 199, 168, 0.8);
+  border-top: 5px solid var(--tone);
+  border-radius: 0.9rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tamazola-theme-wrapper .tz-hub-card:hover,
+.tamazola-theme-wrapper .tz-hub-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(43, 27, 16, 0.14);
+}
+
+.tamazola-theme-wrapper .tz-hub-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tamazola-theme-wrapper .tz-hub-icon {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tamazola-theme-wrapper .tz-hub-card:hover .tz-hub-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.tamazola-theme-wrapper .tz-hub-title {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: 1.3rem !important;
+  color: var(--tz-barro) !important;
+  margin: 0;
+}
+
+.tamazola-theme-wrapper .tz-hub-text {
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--tz-tinta-suave) !important;
+  margin-bottom: 1.4rem;
+}
+
+/* ==========================================================================
+   3. SUB-HERO DE LAS SUBPÁGINAS (Archivo y Museo)
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-subhero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  box-shadow: 0 30px 60px rgba(43, 27, 16, 0.2);
+  margin-bottom: 2.5rem;
+}
+
+.tamazola-theme-wrapper .tz-subhero-main {
+  position: relative;
+  padding: 2.75rem 0 2.5rem;
+  background-color: var(--tz-barro);
+  background-image:
+    radial-gradient(ellipse at 82% 45%, var(--tz-glow, rgba(155, 27, 48, 0.5)) 0%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(180deg, rgba(42, 25, 15, 0.55) 0%, rgba(42, 25, 15, 0) 70%),
+    var(--tz-greca-dark);
+  background-size: auto, auto, 64px 64px;
+  border-left: 8px solid var(--tone);
+}
+
+.tamazola-theme-wrapper .tz-subhero-main.tz-tone-maiz { --tz-glow: rgba(217, 162, 27, 0.42); }
+.tamazola-theme-wrapper .tz-subhero-main.tz-tone-agave { --tz-glow: rgba(79, 111, 82, 0.6); }
+
+.tamazola-theme-wrapper .tz-subhero-title {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.4rem) !important;
+  line-height: 1.05;
+  letter-spacing: 2px;
+  color: var(--tz-papel) !important;
+  margin: 0.5rem 0 1rem;
+}
+
+.tamazola-theme-wrapper .tz-subhero-marker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.tamazola-theme-wrapper .tz-subhero-marker .tz-greca-rule {
+  width: 180px;
+  color: var(--tz-maiz);
+}
+
+.tamazola-theme-wrapper .tz-here-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 50rem;
+  background-color: var(--tone);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.tamazola-theme-wrapper .tz-here-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  animation: tz-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tz-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+.tamazola-theme-wrapper .tz-subhero-desc {
+  max-width: 640px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: rgba(245, 237, 224, 0.86) !important;
+  margin: 0;
+}
+
+.tamazola-theme-wrapper .tz-subhero-figure {
+  display: flex;
+  justify-content: center;
+}
+
+.tamazola-theme-wrapper .tz-subhero-icon {
+  width: clamp(150px, 16vw, 210px);
+  aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
+  animation: tz-float 6s ease-in-out infinite;
+}
+
+@keyframes tz-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+/* Mini navegación entre las 3 páginas del sitio */
+.tamazola-theme-wrapper .tz-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: var(--tz-papel-2);
+  border-top: 1px solid rgba(59, 36, 22, 0.15);
+}
+
+.tamazola-theme-wrapper .tz-subnav-item {
+  flex: 1 1 0;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tz-tinta-suave) !important;
+  text-decoration: none !important;
+  border-bottom: 4px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.tamazola-theme-wrapper .tz-subnav-item .tz-icon {
+  width: 30px;
+  height: 30px;
+  filter: grayscale(1) opacity(0.65);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.tamazola-theme-wrapper a.tz-subnav-item:hover,
+.tamazola-theme-wrapper a.tz-subnav-item:focus {
+  background-color: #ffffff;
+  color: var(--tone-ink) !important;
+  border-bottom-color: var(--tone);
+}
+
+.tamazola-theme-wrapper a.tz-subnav-item:hover .tz-icon,
+.tamazola-theme-wrapper a.tz-subnav-item:focus .tz-icon {
+  filter: none;
+  transform: scale(1.1);
+}
+
+.tamazola-theme-wrapper .tz-subnav-item.is-current {
+  background-color: #ffffff;
+  color: var(--tz-barro) !important;
+  border-bottom-color: var(--tone);
+  cursor: default;
+}
+
+.tamazola-theme-wrapper .tz-subnav-item.is-current .tz-icon {
+  filter: none;
+}
+
+.tamazola-theme-wrapper .tz-subnav-home {
+  --tone: var(--tz-barro);
+  --tone-ink: var(--tz-barro);
+}
+
+.tamazola-theme-wrapper .tz-subnav-home .bi {
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   4. ENCABEZADO DE SECCIÓN (caja de icono + título con filete)
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-section-head {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.tamazola-theme-wrapper .tz-section-badge {
+  flex: 0 0 auto;
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 10px 18px rgba(43, 27, 16, 0.22));
+}
+
+.tamazola-theme-wrapper .tz-section-title {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem) !important;
+  color: var(--tz-barro) !important;
+  margin: 0 0 0.35rem;
+  padding-left: 0.85rem;
+  border-left: 5px solid var(--tone);
+}
+
+.tamazola-theme-wrapper .tz-section-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--tz-tinta-suave) !important;
+  margin: 0 0 0.5rem;
+  padding-left: calc(0.85rem + 5px);
+}
+
+.tamazola-theme-wrapper .tz-count-chip {
+  display: inline-block;
+  margin-left: calc(0.85rem + 5px);
+  padding: 0.2rem 0.7rem;
+  border-radius: 50rem;
+  background-color: var(--tone);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   5. TARJETAS DEL ARCHIVO (rejilla vertical, soporte dual)
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-section .card {
+  background-color: #ffffff;
+  border: 1px solid rgba(217, 199, 168, 0.75) !important;
+  border-radius: 0.9rem !important;
+  box-shadow: 0 6px 16px rgba(43, 27, 16, 0.06) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tamazola-theme-wrapper .tz-section .card:hover,
+.tamazola-theme-wrapper .tz-section .card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px rgba(43, 27, 16, 0.15) !important;
+}
+
+.tamazola-theme-wrapper .tz-doc-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 170px;
+  padding: 1.4rem 1rem 1.1rem;
+  background-color: var(--tz-papel);
+  background-image: linear-gradient(180deg, rgba(245, 237, 224, 0.35) 0%, rgba(234, 223, 203, 0.95) 100%), var(--tz-greca-light);
+  background-size: auto, 64px 64px;
+  border-bottom: 4px solid var(--tone);
+  color: var(--tz-barro);
+}
+
+.tamazola-theme-wrapper .tz-doc-cover .tz-icon {
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 8px 12px rgba(43, 27, 16, 0.22));
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-doc-cover .tz-icon {
+  transform: scale(1.1) translateY(-3px);
+}
+
+.tamazola-theme-wrapper .tz-doc-cover .card-doc-year {
+  font-family: var(--tz-font-title);
+  font-weight: 700;
+  font-size: 0.95rem !important;
+  letter-spacing: 2px;
+  padding: 0.15rem 0.75rem;
+  border-radius: 0.3rem;
+  background-color: var(--tz-barro);
+  color: var(--tz-maiz) !important;
+  margin: 0 !important;
+}
+
+.tamazola-theme-wrapper .tz-section .card-doc-title {
+  font-family: var(--tz-font-text);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--tz-barro) !important;
+}
+
+.tamazola-theme-wrapper .tz-section .card-doc-meta {
+  color: var(--tone-ink, var(--tz-tinta-suave)) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.tamazola-theme-wrapper .tz-section .card-doc-desc {
+  color: var(--tz-tinta-suave) !important;
+}
+
+.tamazola-theme-wrapper .tz-section .doc-version-bar {
+  border-top: 1px dashed rgba(59, 36, 22, 0.25);
+  padding-top: 0.9rem;
+  margin-top: 0.75rem;
+  background: none;
+}
+
+.tamazola-theme-wrapper .tz-section .doc-version-label {
+  color: var(--tz-tinta-suave);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.tamazola-theme-wrapper .tz-section .badge-doc-both {
+  background-color: rgba(79, 111, 82, 0.14) !important;
+  color: var(--tz-agave-dark) !important;
+  border: 1px solid rgba(79, 111, 82, 0.35);
+}
+
+.tamazola-theme-wrapper .tz-section .badge-doc-single {
+  background-color: rgba(217, 162, 27, 0.16) !important;
+  color: var(--tz-maiz-ink) !important;
+  border: 1px solid rgba(217, 162, 27, 0.45);
+}
+
+.tamazola-theme-wrapper .tz-section .btn-doc-orig {
+  background-color: var(--tz-grana) !important;
+  border: 2px solid var(--tz-grana) !important;
+  color: #ffffff !important;
+  border-radius: 0.35rem;
+  font-weight: 600;
+}
+
+.tamazola-theme-wrapper .tz-section .btn-doc-orig:hover,
+.tamazola-theme-wrapper .tz-section .btn-doc-orig:focus {
+  background-color: var(--tz-grana-dark) !important;
+  border-color: var(--tz-grana-dark) !important;
+  color: #ffffff !important;
+}
+
+.tamazola-theme-wrapper .tz-section .btn-doc-trans {
+  background-color: transparent !important;
+  border: 2px solid var(--tz-agave) !important;
+  color: var(--tz-agave-dark) !important;
+  border-radius: 0.35rem;
+  font-weight: 600;
+}
+
+.tamazola-theme-wrapper .tz-section .btn-doc-trans:hover,
+.tamazola-theme-wrapper .tz-section .btn-doc-trans:focus {
+  background-color: var(--tz-agave) !important;
+  color: #ffffff !important;
+}
+
+.tamazola-theme-wrapper .tz-section .btn-doc-disabled {
+  border-radius: 0.35rem;
+  border: 2px dashed rgba(59, 36, 22, 0.25) !important;
+  background-color: transparent !important;
+  color: rgba(59, 36, 22, 0.45) !important;
+}
+
+/* ==========================================================================
+   6. TARJETAS HORIZONTALES DEL MUSEO
+   ========================================================================== */
+.tamazola-theme-wrapper .tz-section .horizontal-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(217, 199, 168, 0.75);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(43, 27, 16, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tamazola-theme-wrapper .tz-section .horizontal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(43, 27, 16, 0.14);
+}
+
+.tamazola-theme-wrapper .tz-cover-h {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 170px;
+  padding: 1.5rem 1rem;
+  background-color: var(--tz-papel);
+  background-image: linear-gradient(90deg, rgba(234, 223, 203, 0.95) 0%, rgba(245, 237, 224, 0.4) 100%), var(--tz-greca-light);
+  background-size: auto, 64px 64px;
+  border-right: 4px solid var(--tone);
+}
+
+.tamazola-theme-wrapper .tz-cover-h .tz-icon {
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 8px 12px rgba(43, 27, 16, 0.22));
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tamazola-theme-wrapper .tz-anim-host:hover .tz-cover-h .tz-icon {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.tamazola-theme-wrapper .tz-cover-label {
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tone-ink);
+}
+
+.tamazola-theme-wrapper .tz-card-title {
+  font-family: var(--tz-font-title) !important;
+  font-weight: 700;
+  font-size: 1.15rem !important;
+  color: var(--tz-barro) !important;
+  margin-bottom: 0.3rem;
+}
+
+.tamazola-theme-wrapper .tz-card-meta {
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  color: var(--tone-ink) !important;
+  margin-bottom: 0.75rem;
+}
+
+.tamazola-theme-wrapper .tz-card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--tz-tinta-suave) !important;
+}
+
+.tamazola-theme-wrapper .tz-status-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 1rem;
+  border-radius: 0.35rem;
+  border: 2px dashed rgba(59, 36, 22, 0.25);
+  color: rgba(59, 36, 22, 0.6);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   7. VISOR PDF (modal) con la paleta nueva
+   ========================================================================== */
+.tamazola-theme-wrapper .pdf-modal-content {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(217, 162, 27, 0.35);
+}
+
+.tamazola-theme-wrapper .pdf-modal-header,
+.tamazola-theme-wrapper .pdf-modal-footer {
+  background-color: var(--tz-barro) !important;
+  background-image: linear-gradient(90deg, rgba(42, 25, 15, 0.9), rgba(42, 25, 15, 0.6)), var(--tz-greca-dark);
+  background-size: auto, 64px 64px;
+  border-color: rgba(217, 162, 27, 0.3) !important;
+}
+
+.tamazola-theme-wrapper .pdf-modal-header {
+  border-bottom: 4px solid var(--tz-grana) !important;
+}
+
+.tamazola-theme-wrapper .pdf-modal-title {
+  font-family: var(--tz-font-title);
+  letter-spacing: 0.5px;
+}
+
+.tamazola-theme-wrapper .pdf-modal-toolbar {
+  background-color: var(--tz-barro-deep) !important;
+}
+
+.tamazola-theme-wrapper .pdf-modal-viewport {
+  background-color: #1E130B !important;
+}
+
+.tamazola-theme-wrapper #pdfProgressBar {
+  background-color: var(--tz-maiz) !important;
+}
+
+/* ==========================================================================
+   8. MOVIMIENTO: aparición al hacer scroll (solo CSS)
+   --------------------------------------------------------------------------
+   animation-timeline: view() (Chrome/Edge, Safari 18+, Firefox reciente).
+   Sin soporte o con «reducir movimiento», el contenido aparece sin animar.
+   ========================================================================== */
+@keyframes tz-reveal {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tamazola-theme-wrapper .tz-reveal {
+      animation: tz-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+/* Entrada del Hero al cargar la página (escalonada) */
+@keyframes tz-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tamazola-theme-wrapper .tz-enter { animation: tz-enter 0.8s cubic-bezier(0.25, 1, 0.5, 1) both; }
+  .tamazola-theme-wrapper .tz-enter-2 { animation-delay: 0.15s; }
+  .tamazola-theme-wrapper .tz-enter-3 { animation-delay: 0.3s; }
+  .tamazola-theme-wrapper .tz-enter-4 { animation-delay: 0.45s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tamazola-theme-wrapper .tz-subhero-icon,
+  .tamazola-theme-wrapper .tz-here-badge::before { animation: none !important; }
+  .tamazola-theme-wrapper .tz-nav-card,
+  .tamazola-theme-wrapper .tz-nav-icon,
+  .tamazola-theme-wrapper .tz-hub-card,
+  .tamazola-theme-wrapper .tz-section .card,
+  .tamazola-theme-wrapper .tz-section .horizontal-card { transition: none !important; }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .tamazola-theme-wrapper .tz-hero,
+  .tamazola-theme-wrapper .tz-subhero { border-radius: 1.25rem; }
+  .tamazola-theme-wrapper .tz-hero-head { text-align: center; }
+  .tamazola-theme-wrapper .tz-hero-head .tz-greca-rule { margin: 0 auto; }
+  .tamazola-theme-wrapper .tz-project-tag { margin-left: -1.5rem; padding-left: 1.5rem; }
+  .tamazola-theme-wrapper .tz-subhero-main { padding: 2rem 0; }
+}
+
+@media (max-width: 575.98px) {
+  .tamazola-theme-wrapper .tz-section-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .tamazola-theme-wrapper .tz-section-badge { width: 84px; height: 84px; }
+  .tamazola-theme-wrapper .tz-desc-box { padding: 1.4rem 1.1rem 1.15rem; }
+  .tamazola-theme-wrapper .tz-cover-h { border-right: 0; border-bottom: 4px solid var(--tone); min-height: 140px; }
+  .tamazola-theme-wrapper .tz-subnav-item { min-width: 100%; }
+}
