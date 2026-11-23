@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="40.58 19.09 387.02 387.02"><style type="text/css"> .st0{fill:#D3530F;} .st1{fill:#91230D;} .st2{fill:#B08900;} .st3{fill:#EDDB00;} .st4{fill:#00546C;} .st5{fill:#00837B;} .st6{fill:#FFFFFF;} .st7{fill:none;} 
+.pa{transform-box:fill-box;transform-origin:center}
+.pa-float{animation:pa-float 4.5s ease-in-out infinite}
+@keyframes pa-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-3deg)}}
+.pa-bob{animation:pa-bob 3.6s ease-in-out infinite}
+@keyframes pa-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+.pa-pulse{animation:pa-pulse 2.8s ease-in-out infinite}
+@keyframes pa-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.pa-breathe{animation:pa-breathe 3.2s ease-in-out infinite}
+@keyframes pa-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pa-blink{animation:pa-blink 2.4s ease-in-out infinite}
+.pa-d1{animation-delay:.4s}.pa-d2{animation-delay:.8s}
+@keyframes pa-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+.pa-spin{animation:pa-spin 22s linear infinite}
+.pa-spin-slow{animation:pa-spin 40s linear infinite}
+.pa-spin-rev{animation:pa-spin 30s linear infinite reverse}
+@keyframes pa-spin{to{transform:rotate(360deg)}}
+.pa-flip{animation:pa-flip 3.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes pa-flip{0%,55%{transform:rotate(0)}75%,100%{transform:rotate(180deg)}}
+.pa-globe{animation:pa-globe 4s ease-in-out infinite}
+@keyframes pa-globe{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+.pa-beat{animation:pa-beat 2.2s ease-in-out infinite}
+@keyframes pa-beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.12)}30%{transform:scale(.97)}}
+.pa-swing{animation:pa-swing 3.4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes pa-swing{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+.pa-tilt{animation:pa-tilt 4s ease-in-out infinite}
+@keyframes pa-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translateY(-2%)}}
+.pa-bounce{animation:pa-bounce 2.6s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes pa-bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8%)}45%{transform:translateY(0) scaleY(.94)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style><g class="pa pa-swing"><g><g id="EjuOqt_00000039121179878073916920000004317931381282790846_"><g><path class="st6" d="M252.51,294.5c0,9.4-0.13,18.25,0.15,27.08c0.04,1.28,1.89,2.8,3.25,3.69 c15.13,9.89,30.33,19.68,45.51,29.51c1.48,0.96,30.68,18.28,32.64,19.6c-3.7,5.73-38.96,1.07-38.96,1.07 c-14.06-9.06-27.83-17.94-42.33-27.29l-21.17,0.13c-14.64,9.45-28.41,18.33-42.58,27.47c0,0-33.27,1.89-37.19-4.14 c11.27-7.29,48.22-27.74,59.31-34.91c5.83-3.77,11.71-7.47,17.43-11.4c1.26-0.87,2.68-2.59,2.72-3.96 c0.25-8.71,0.13-17.42,0.13-26.85c-2.23,0-4.11,0-5.99,0c-32.49,0-64.98-0.42-97.46,0.17c-18.21,0.33-27.84-12.76-27.7-27.63 c0.41-46.88,0.11-93.76,0.24-140.64c0.01-3.58-0.83-5.3-4.39-6.64c-13.34-5.06-21.51-18.96-19.49-32.27 c2.34-15.41,13.26-25.98,28.24-27.3c1.61-0.14,3.22-0.27,4.84-0.27c88.09-0.01,176.17,0,264.26-0.03 c10.96,0,20.33,3.35,27.11,12.32c12.58,16.67,6.04,40.22-13.48,47.7c-3.48,1.33-4.16,2.97-4.16,6.24 c0.08,47.53,0.08,95.06,0.04,142.58c-0.01,12.57-6.89,22.11-18.16,24.95c-3.08,0.77-6.4,0.79-9.61,0.79 c-32.33,0.05-64.65,0.03-96.98,0.03C256.82,294.5,254.92,294.5,252.51,294.5z M121.48,122.72c0,2,0,3.59,0,5.17 c0,46.21,0,92.42,0,138.63c0,7.07,0.19,7.24,7.45,7.24c75.28,0.02,150.55,0.03,225.83,0.04c7.52,0,7.71-0.17,7.71-7.49 c0.01-46.05,0-92.1,0-138.14c0-1.73,0-3.46,0-5.46C282.06,122.72,202.17,122.72,121.48,122.72z M241.84,100.92 c0,0.01,0,0.03,0,0.04c44.26,0,88.53,0.01,132.79-0.02c1.74,0,3.59-0.03,5.2-0.59c4.85-1.69,7.38-6.57,6.33-11.65 c-0.98-4.75-5.25-7.67-11.38-7.67c-88.53,0.01-177.06,0.02-265.59,0.05c-7.14,0-11.6,3.99-11.53,10.14 c0.07,5.95,4.44,9.71,11.38,9.71C153.31,100.92,197.58,100.92,241.84,100.92z"/></g></g><path class="st6" d="M344.4,192.12h-40.77c-1.42,0-2.56-1.15-2.56-2.56v-40.77c0-1.42,1.15-2.56,2.56-2.56h40.77 c1.42,0,2.56,1.15,2.56,2.56v40.77C346.96,190.97,345.82,192.12,344.4,192.12z"/></g></g></svg>

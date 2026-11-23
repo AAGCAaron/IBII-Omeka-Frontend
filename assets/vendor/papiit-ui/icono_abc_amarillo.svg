@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -4 250 250"><style>svg{--k:1}
+.ln{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lf{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:#fff}
+.sf{fill:#fff;fill-opacity:.22}
+.an{transform-box:fill-box;transform-origin:center}
+.brillo{animation:brillo calc(7s * var(--k)) ease-in-out infinite}
+@keyframes brillo{0%,62%{transform:translateX(-260px)}82%,100%{transform:translateX(260px)}}
+.chispa{animation:chispa calc(2.6s * var(--k)) ease-in-out infinite}
+@keyframes chispa{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.le{animation:le calc(4s * var(--k)) ease-in-out infinite}.l2{animation-delay:calc(0.3s * var(--k))}.l3{animation-delay:calc(0.6s * var(--k))}
+@keyframes le{0%,100%{opacity:.25;transform:translateY(5px)}20%,80%{opacity:1;transform:translateY(0)}}
+.sub{stroke-dasharray:76;animation:sub calc(4s * var(--k)) ease-in-out infinite}
+@keyframes sub{0%,25%{stroke-dashoffset:76}50%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:76}}
+.ck{stroke-dasharray:46;animation:ck calc(4s * var(--k)) ease-in-out infinite}
+@keyframes ck{0%,50%{stroke-dashoffset:46}65%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:46}}
+</style><defs><clipPath id="tri"><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z"/></clipPath><linearGradient id="vol" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><pattern id="hx" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="scale(.42)"><path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/></pattern><linearGradient id="luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z" fill="#C9B800"/><g clip-path="url(#tri)"><rect x="-14" y="-4" width="250" height="250" fill="url(#hx)"/><rect x="-14" y="-4" width="250" height="250" fill="url(#vol)"/><g class="brillo"><rect x="40" y="-60" width="46" height="380" fill="url(#luz)" transform="rotate(25 63 130)"/></g></g><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3" transform="translate(143 125) scale(.82) translate(-143 -125)"/><g transform="translate(143 125) scale(1.2)">
+<g class="an le l1"><path class="ln" d="M-42 10l12-32 12 32M-37-2h14"/></g>
+<g class="an le l2"><path class="ln" d="M-10-22v32h9a9 9 0 0 0 0-18h-9"/></g>
+<g class="an le l3"><path class="ln" d="M30-6a10 10 0 1 0 0 14"/></g>
+<path class="lf sub" d="M-42 22h76"/>
+<path class="ln an ck" d="M10 34l9 9 20-22"/>
+</g></svg>

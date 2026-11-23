@@ -28,7 +28,7 @@
       <!-- Cabezal institucional: logos + título -->
       <div class="papiit-hero-head">
         <div class="papiit-hero-ribbon">&zwj;</div>
-        <div class="container papiit-hero-head-inner">
+        <div class="container papiit-hero-head-inner papiit-enter">
           <div class="row align-items-center g-0 g-lg-4">
             <div class="col-12 col-lg-5">
               <div class="papiit-logos">
@@ -55,7 +55,7 @@
       <div class="papiit-hero-body">
         <div class="container">
           <div class="row align-items-start g-4">
-            <div class="col-12 col-lg-4 pt-lg-3">
+            <div class="col-12 col-lg-4 pt-lg-3 papiit-enter papiit-enter-2">
               <!-- Sello del proyecto -->
               <div class="papiit-project-tag">
                 <span class="papiit-project-tag-eyebrow">Proyecto multidisciplinario</span>
@@ -73,7 +73,7 @@
                 <a href="https://mediateca.iibi.cisan.unam.mx/s/papiit/page/participantes" class="papiit-legend-item papiit-sec-participantes">Participantes</a>
               </div>
             </div>
-            <div class="col-12 col-lg-8">
+            <div class="col-12 col-lg-8 papiit-enter papiit-enter-3">
               <!-- Texto institucional: SIEMPRE azul petróleo #013E4C (nunca gris) -->
               <div class="papiit-desc-box">
                 <div class="papiit-desc-header">
@@ -113,7 +113,7 @@
           </div>
 
           <!-- Navegación: 4 columnas en escritorio / 2x2 en tableta y móvil -->
-          <div class="row g-4 justify-content-center papiit-nav-row">
+          <div class="row g-4 justify-content-center papiit-nav-row papiit-enter papiit-enter-4">
 
             <div class="col-6 col-lg-3">
               <div class="papiit-nav-card papiit-sec-publicaciones">
@@ -173,18 +173,13 @@
     </div>
 
     <!-- SECCIÓN DE ACCESO RÁPIDO / HUB DE NAVEGACIÓN -->
-    <div class="floating-section mx-3 mx-lg-5 mb-5" style="scroll-margin-top: 100px;">
-      <!-- Figuras CSS decorativas -->
-      <div class="bg-shape-ocean-1">&nbsp;</div>
+    <div class="floating-section pp-island papiit-reveal mx-3 mx-lg-5 mb-5" style="scroll-margin-top: 100px;">
 
       <div class="container">
-        <div class="row mb-5 text-center">
-          <div class="col-lg-8 mx-auto">
-            <h2 class="display-6 fw-bold text-primary mb-3">Secciones del Proyecto</h2>
-            <p class="text-muted fs-6" style="line-height: 1.6;">
-              Explore los diferentes productos y resultados de investigación organizados por categorías académicas y
-              formatos de difusión.
-            </p>
+        <div class="pp-head pp-head-center">
+          <div class="pp-head-text">
+            <h2 class="pp-title">Secciones del Proyecto</h2>
+            <p class="pp-subtitle">Explore los diferentes productos y resultados de investigación organizados por categorías académicas y formatos de difusión.</p>
           </div>
         </div>
 
@@ -288,7 +283,72 @@
       </div>
     </div>
 
-  </div>
+    <!-- Rendimiento: los iconos se pintan estáticos. Este script les pone .is-live
+         unos segundos la primera vez que aparecen en pantalla, y de nuevo al pasar
+         el cursor o tocarlos; con .is-live el CSS usa su versión animada.
+         (Muchos SVG animados a la vez traban el desplazamiento.) Sin este script
+         los iconos simplemente se ven quietos. -->
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var DURACION = 4000;
+        var iconos = document.querySelectorAll('.papiit-theme-wrapper .pp-icon, .papiit-theme-wrapper .papiit-icon-rest, .papiit-theme-wrapper .papiit-hub-icon, .papiit-theme-wrapper .papiit-subhero-icon');
+        function animar(el) {
+          clearTimeout(el._papiitT);
+          el.classList.add('is-live');
+          el._papiitT = setTimeout(function () { el.classList.remove('is-live'); }, DURACION);
+        }
+        // Al pasar el cursor o tocar la tarjeta/cabecera que contiene el icono
+        iconos.forEach(function (el) {
+          var zona = el.closest('.card, .horizontal-card, .pp-head, .papiit-nav-card, .papiit-hub-card, .papiit-subhero-main') || el;
+          zona.addEventListener('pointerenter', function () { animar(el); });
+          zona.addEventListener('touchstart', function () { animar(el); }, { passive: true });
+        });
+        if (!('IntersectionObserver' in window)) return;
+        // Islas: aparecen una sola vez con una transición suave
+        var contenedor = document.querySelector('.papiit-theme-wrapper');
+        var islas = document.querySelectorAll('.papiit-theme-wrapper .papiit-reveal');
+        if (contenedor && islas.length) {
+          contenedor.classList.add('papiit-js');
+          var pendientes = islas.length;
+          function mostrar(el) {
+            if (el.classList.contains('is-visible')) return;
+            el.classList.add('is-visible');
+            obsIslas.unobserve(el);
+            if (--pendientes === 0) window.removeEventListener('scroll', alDesplazar);
+          }
+          var obsIslas = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) { if (e.isIntersecting) mostrar(e.target); });
+          }, { rootMargin: '0px 0px -60px 0px' });
+          islas.forEach(function (el) { obsIslas.observe(el); });
+          // Respaldo: si al desplazarse rápido una isla cruza la pantalla de golpe,
+          // el observador no la detecta; se revela toda isla que ya esté en pantalla
+          // o por encima de ella (como mucho una revisión por fotograma).
+          var revisando = false;
+          function alDesplazar() {
+            if (revisando) return;
+            revisando = true;
+            requestAnimationFrame(function () {
+              revisando = false;
+              islas.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) mostrar(el);
+              });
+            });
+          }
+          window.addEventListener('scroll', alDesplazar, { passive: true });
+        }
+        // La primera vez que cada icono aparece en pantalla
+        var observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            observador.unobserve(e.target);
+            animar(e.target);
+          });
+        }, { threshold: 0.6 });
+        iconos.forEach(function (el) { observador.observe(el); });
+      })();
+    </script>
+</div>
 
   <!-- ========================================================== -->
   <!-- DE INICIO A FIN DE ESTE BLOQUE: BORRAR PARA PRODUCCIÓN EN OMEKA S -->

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="40.58 19.09 387.02 387.02"><style type="text/css"> .st0{fill:#D3530F;} .st1{fill:#91230D;} .st2{fill:#B08900;} .st3{fill:#EDDB00;} .st4{fill:#00546C;} .st5{fill:#00837B;} .st6{fill:#FFFFFF;} .st7{fill:none;} 
+.pa{transform-box:fill-box;transform-origin:center}
+.pa-float{animation:pa-float 4.5s ease-in-out infinite}
+@keyframes pa-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-3deg)}}
+.pa-bob{animation:pa-bob 3.6s ease-in-out infinite}
+@keyframes pa-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+.pa-pulse{animation:pa-pulse 2.8s ease-in-out infinite}
+@keyframes pa-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.pa-breathe{animation:pa-breathe 3.2s ease-in-out infinite}
+@keyframes pa-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pa-blink{animation:pa-blink 2.4s ease-in-out infinite}
+.pa-d1{animation-delay:.4s}.pa-d2{animation-delay:.8s}
+@keyframes pa-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+.pa-spin{animation:pa-spin 22s linear infinite}
+.pa-spin-slow{animation:pa-spin 40s linear infinite}
+.pa-spin-rev{animation:pa-spin 30s linear infinite reverse}
+@keyframes pa-spin{to{transform:rotate(360deg)}}
+.pa-flip{animation:pa-flip 3.6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes pa-flip{0%,55%{transform:rotate(0)}75%,100%{transform:rotate(180deg)}}
+.pa-globe{animation:pa-globe 4s ease-in-out infinite}
+@keyframes pa-globe{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+.pa-beat{animation:pa-beat 2.2s ease-in-out infinite}
+@keyframes pa-beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.12)}30%{transform:scale(.97)}}
+.pa-swing{animation:pa-swing 3.4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes pa-swing{0%,100%{transform:rotate(0)}25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+.pa-tilt{animation:pa-tilt 4s ease-in-out infinite}
+@keyframes pa-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translateY(-2%)}}
+.pa-bounce{animation:pa-bounce 2.6s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes pa-bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8%)}45%{transform:translateY(0) scaleY(.94)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style><g class="pa pa-tilt"><g><path class="st6" d="M325.74,52.29h-10.2H210.68h-43.9c-30.49,0-55.29,24.81-55.29,55.29c0,4.66,3.78,8.44,8.44,8.44 s8.44-3.78,8.44-8.44c0-21.18,17.23-38.41,38.41-38.41h35.45v158.19c0,3.24,1.86,6.2,4.77,7.61c1.17,0.56,2.42,0.84,3.67,0.84 c1.87,0,3.73-0.63,5.26-1.84l47.17-37.58l47.18,37.58c2.55,2.02,6,2.41,8.93,1c2.92-1.41,4.77-4.37,4.77-7.61V69.17h1.76 c21.17,0,38.41,17.23,38.41,38.41v203.54c0,21.18-17.23,38.41-38.41,38.41H166.78c-21.17,0-38.41-17.23-38.41-38.41 c0-4.66-3.78-8.44-8.44-8.44s-8.44,3.78-8.44,8.44c0,30.49,24.8,55.29,55.29,55.29h158.96c30.49,0,55.29-24.81,55.29-55.29V107.58 C381.03,77.09,356.23,52.29,325.74,52.29z"/><g><path class="st6" d="M144.91,150.49h-12.22v-10.8c0-4.66-3.78-8.44-8.44-8.44h-5.77c-4.67,0-8.44,3.78-8.44,8.44v10.8H97.81 c-4.67,0-8.44,3.78-8.44,8.44v4.44c0,4.66,3.78,8.44,8.44,8.44h47.1c4.67,0,8.44-3.78,8.44-8.44v-4.44 C153.35,154.27,149.57,150.49,144.91,150.49z"/><path class="st6" d="M144.91,208.3h-12.22v-10.8c0-4.66-3.78-8.44-8.44-8.44h-5.77c-4.67,0-8.44,3.78-8.44,8.44v10.8H97.81 c-4.67,0-8.44,3.78-8.44,8.44v4.44c0,4.66,3.78,8.44,8.44,8.44h47.1c4.67,0,8.44-3.78,8.44-8.44v-4.44 C153.35,212.08,149.57,208.3,144.91,208.3z"/><path class="st6" d="M144.91,266.11h-12.22v-10.8c0-4.66-3.78-8.44-8.44-8.44h-5.77c-4.67,0-8.44,3.78-8.44,8.44v10.8H97.81 c-4.67,0-8.44,3.78-8.44,8.44V279c0,4.66,3.78,8.44,8.44,8.44h47.1c4.67,0,8.44-3.78,8.44-8.44v-4.44 C153.35,269.89,149.57,266.11,144.91,266.11z"/></g></g></g></svg>

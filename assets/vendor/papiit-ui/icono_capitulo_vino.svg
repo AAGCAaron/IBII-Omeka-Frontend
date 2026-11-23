@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -4 250 250"><style>svg{--k:1}
+.ln{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lf{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:#fff}
+.sf{fill:#fff;fill-opacity:.22}
+.an{transform-box:fill-box;transform-origin:center}
+.brillo{animation:brillo calc(7s * var(--k)) ease-in-out infinite}
+@keyframes brillo{0%,62%{transform:translateX(-260px)}82%,100%{transform:translateX(260px)}}
+.chispa{animation:chispa calc(2.6s * var(--k)) ease-in-out infinite}
+@keyframes chispa{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.an1{animation:an1 calc(2.4s * var(--k)) ease-in-out infinite}.a2{animation-delay:calc(0.2s * var(--k))}.a3{animation-delay:calc(0.4s * var(--k))}.a4{animation-delay:calc(0.6s * var(--k))}
+@keyframes an1{0%,100%{transform:scale(1)}40%{transform:scale(1.5)}}
+.ren{animation:ren calc(3.2s * var(--k)) ease-in-out infinite}.r2{animation-delay:calc(0.4s * var(--k))}.r3{animation-delay:calc(0.8s * var(--k))}.r4{animation-delay:calc(1.2s * var(--k))}
+@keyframes ren{0%,100%{opacity:.45}30%{opacity:1}}
+.sep{animation:sep calc(3.2s * var(--k)) ease-in-out infinite}
+@keyframes sep{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+</style><defs><clipPath id="tri"><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z"/></clipPath><linearGradient id="vol" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><pattern id="hx" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="scale(.42)"><path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/></pattern><linearGradient id="luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z" fill="#91230D"/><g clip-path="url(#tri)"><rect x="-14" y="-4" width="250" height="250" fill="url(#hx)"/><rect x="-14" y="-4" width="250" height="250" fill="url(#vol)"/><g class="brillo"><rect x="40" y="-60" width="46" height="380" fill="url(#luz)" transform="rotate(25 63 130)"/></g></g><path d="M221.28,228.36L196.82,10.78c-0.57-5.11-6.46-7.68-10.6-4.63L10.02,136.12c-4.14,3.05-3.42,9.44,1.29,11.49l200.66,87.61C216.68,237.28,221.85,233.47,221.28,228.36z" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3" transform="translate(143 125) scale(.82) translate(-143 -125)"/><g transform="translate(143 125) scale(1.2)">
+<rect class="sf" x="-30" y="-40" width="62" height="80" rx="6"/>
+<rect class="ln" x="-30" y="-40" width="62" height="80" rx="6"/>
+<circle class="fl an an1" cx="-30" cy="-24" r="4.5"/><circle class="fl an an1 a2" cx="-30" cy="-6" r="4.5"/>
+<circle class="fl an an1 a3" cx="-30" cy="12" r="4.5"/><circle class="fl an an1 a4" cx="-30" cy="30" r="4.5"/>
+<path class="lf ren r1" d="M-16-16h30"/><path class="lf ren r2" d="M-16-2h34"/><path class="lf ren r3" d="M-16 12h26"/><path class="lf ren r4" d="M-16 26h30"/>
+<path class="fl an sep" d="M14-46h14v30l-7-6-7 6z"/>
+</g></svg>

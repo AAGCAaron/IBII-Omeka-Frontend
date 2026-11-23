@@ -39,12 +39,12 @@
         <div class="container">
           <div class="row align-items-center g-4 g-lg-5">
             <div class="col-12 col-lg-7 order-2 order-lg-1">
-              <div class="papiit-subhero-eyebrow">Proyecto <strong>PAPIIT IG300724</strong></div>
-              <h1 class="papiit-subhero-title">
+              <div class="papiit-subhero-eyebrow papiit-enter">Proyecto <strong>PAPIIT IG300724</strong></div>
+              <h1 class="papiit-subhero-title papiit-enter papiit-enter-2">
                 Responsables
                             <span>del proyecto</span>
               </h1>
-              <div class="papiit-subhero-marker">
+              <div class="papiit-subhero-marker papiit-enter papiit-enter-3">
                 <span class="papiit-subhero-stripe">&zwj;</span>
                 <span class="papiit-here-badge"><i class="bi bi-geo-alt-fill">&zwj;</i>Estás aquí</span>
               </div>
@@ -54,7 +54,7 @@
               </p>
             </div>
             <div class="col-12 col-lg-5 order-1 order-lg-2">
-              <div class="papiit-subhero-figure">
+              <div class="papiit-subhero-figure papiit-enter papiit-enter-3">
                 <span class="papiit-subhero-icon papiit-ico-responsables">&zwj;</span>
               </div>
             </div>
@@ -63,7 +63,7 @@
       </div>
 
       <!-- Mini navegación entre secciones -->
-      <div class="papiit-subnav">
+      <div class="papiit-subnav papiit-enter papiit-enter-4">
         <div class="container">
           <div class="row g-2 g-lg-3">
                 <div class="col-6 col-lg-3">
@@ -108,18 +108,19 @@
     </div>
 
     <!-- PERFILES DE LOS RESPONSABLES (mismo estilo de tarjeta que Participantes; sin caja de icono) -->
-    <div class="floating-section mx-3 mx-lg-5 papiit-tone-equipo">
+    <div class="floating-section pp-island papiit-reveal mx-3 mx-lg-5 papiit-tone-equipo">
         <div class="container">
-            <div class="papiit-directory-intro">
-                <h2 class="display-6 fw-bold mb-3">Investigadores</h2>
-                <span class="papiit-intro-stripe">&zwj;</span>
-                <p>Equipo titular adscrito al Instituto de Investigaciones Bibliotecológicas y de la Información (IIBI) y al Centro de Investigaciones sobre América del Norte (CISAN).</p>
+            <div class="pp-head pp-head-center papiit-tone-equipo">
+                <div class="pp-head-text">
+                    <h2 class="pp-title">Investigadores</h2>
+                    <p class="pp-subtitle">Equipo titular adscrito al Instituto de Investigaciones Bibliotecológicas y de la Información (IIBI) y al Centro de Investigaciones sobre América del Norte (CISAN).</p>
+                </div>
             </div>
             <div class="row g-4 justify-content-center">
                 <div class="col-md-6 col-lg-4">
                     <div class="papiit-lead-card">
                         <div class="papiit-lead-cover">
-                            <img src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_alejandro_mercado.jpg" alt="Dr. Alejandro Mercado" class="papiit-lead-photo rounded-circle object-fit-cover">
+                            <img decoding="async" src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_alejandro_mercado.jpg" alt="Dr. Alejandro Mercado" class="papiit-lead-photo rounded-circle object-fit-cover">
                         </div>
                         <div class="papiit-lead-body">
                             <h3 class="papiit-lead-name">Dr. Alejandro Mercado</h3>
@@ -132,7 +133,7 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="papiit-lead-card">
                         <div class="papiit-lead-cover">
-                            <img src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_graciela_martinez_zalce.jpg" alt="Dra. Graciela Martínez-Zalce" class="papiit-lead-photo rounded-circle object-fit-cover">
+                            <img decoding="async" src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_graciela_martinez_zalce.jpg" alt="Dra. Graciela Martínez-Zalce" class="papiit-lead-photo rounded-circle object-fit-cover">
                         </div>
                         <div class="papiit-lead-body">
                             <h3 class="papiit-lead-name">Dra. Graciela Martínez-Zalce</h3>
@@ -145,7 +146,7 @@
                 <div class="col-md-6 col-lg-4">
                     <div class="papiit-lead-card">
                         <div class="papiit-lead-cover">
-                            <img src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_georgina_torres.jpg" alt="Dra. Georgina Araceli Torres Vargas" class="papiit-lead-photo rounded-circle object-fit-cover">
+                            <img decoding="async" src="https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/papiit-fotos/responsable_georgina_torres.jpg" alt="Dra. Georgina Araceli Torres Vargas" class="papiit-lead-photo rounded-circle object-fit-cover">
                         </div>
                         <div class="papiit-lead-body">
                             <h3 class="papiit-lead-name">Dra. Georgina Araceli Torres Vargas</h3>
@@ -159,7 +160,72 @@
         </div>
     </div>
 
-  </div>
+    <!-- Rendimiento: los iconos se pintan estáticos. Este script les pone .is-live
+         unos segundos la primera vez que aparecen en pantalla, y de nuevo al pasar
+         el cursor o tocarlos; con .is-live el CSS usa su versión animada.
+         (Muchos SVG animados a la vez traban el desplazamiento.) Sin este script
+         los iconos simplemente se ven quietos. -->
+    <script>
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var DURACION = 4000;
+        var iconos = document.querySelectorAll('.papiit-theme-wrapper .pp-icon, .papiit-theme-wrapper .papiit-icon-rest, .papiit-theme-wrapper .papiit-hub-icon, .papiit-theme-wrapper .papiit-subhero-icon');
+        function animar(el) {
+          clearTimeout(el._papiitT);
+          el.classList.add('is-live');
+          el._papiitT = setTimeout(function () { el.classList.remove('is-live'); }, DURACION);
+        }
+        // Al pasar el cursor o tocar la tarjeta/cabecera que contiene el icono
+        iconos.forEach(function (el) {
+          var zona = el.closest('.card, .horizontal-card, .pp-head, .papiit-nav-card, .papiit-hub-card, .papiit-subhero-main') || el;
+          zona.addEventListener('pointerenter', function () { animar(el); });
+          zona.addEventListener('touchstart', function () { animar(el); }, { passive: true });
+        });
+        if (!('IntersectionObserver' in window)) return;
+        // Islas: aparecen una sola vez con una transición suave
+        var contenedor = document.querySelector('.papiit-theme-wrapper');
+        var islas = document.querySelectorAll('.papiit-theme-wrapper .papiit-reveal');
+        if (contenedor && islas.length) {
+          contenedor.classList.add('papiit-js');
+          var pendientes = islas.length;
+          function mostrar(el) {
+            if (el.classList.contains('is-visible')) return;
+            el.classList.add('is-visible');
+            obsIslas.unobserve(el);
+            if (--pendientes === 0) window.removeEventListener('scroll', alDesplazar);
+          }
+          var obsIslas = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) { if (e.isIntersecting) mostrar(e.target); });
+          }, { rootMargin: '0px 0px -60px 0px' });
+          islas.forEach(function (el) { obsIslas.observe(el); });
+          // Respaldo: si al desplazarse rápido una isla cruza la pantalla de golpe,
+          // el observador no la detecta; se revela toda isla que ya esté en pantalla
+          // o por encima de ella (como mucho una revisión por fotograma).
+          var revisando = false;
+          function alDesplazar() {
+            if (revisando) return;
+            revisando = true;
+            requestAnimationFrame(function () {
+              revisando = false;
+              islas.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) mostrar(el);
+              });
+            });
+          }
+          window.addEventListener('scroll', alDesplazar, { passive: true });
+        }
+        // La primera vez que cada icono aparece en pantalla
+        var observador = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            observador.unobserve(e.target);
+            animar(e.target);
+          });
+        }, { threshold: 0.6 });
+        iconos.forEach(function (el) { observador.observe(el); });
+      })();
+    </script>
+</div>
 
   <!-- ========================================================== -->
   <!-- DE INICIO A FIN DE ESTE BLOQUE: BORRAR PARA PRODUCCIÓN EN OMEKA S -->

@@ -231,6 +231,81 @@ Agrupado por **cargo o situación, de mayor a menor nivel**. Cada grupo es una i
 * **Sin caja de icono:** esta página **no lleva** `.papiit-section-badge` junto al título, por decisión del usuario («no queda bien con la página»). No volver a agregarla.
 * Las insignias (Coordinador / Investigadora) y los textos son los que ya existían.
 
+### P. Iconos animados y movimiento en PAPIIT (replicado de Tamazola, 22-nov-2026)
+Decisiones del usuario: **animar los iconos de diseño existentes** (no redibujarlos) y llevar a PAPIIT 4 tecnologías de Tamazola:
+1. iconos animados en el Hero y los sub-héroes;
+2. portadas que se animan al pasar el cursor;
+3. aparición al hacer scroll y entrada del Hero;
+4. fuentes WOFF2.
+
+* **Carpeta nueva `vendor/papiit-anim/`** (32 archivos, 328 KB). Los SVG originales de `papiit-hero/`, `papiit-difusion/` y `papiit-publicaciones/` **no se tocan**: siguen siendo la versión estática.
+  * `hero_icono_<sección>_{activo|reposo}.svg` (8).
+  * `dif_<nombre>.svg` (15) y `pub_<nombre>.svg` (5).
+  * `antonio-bold.woff2`, `roboto-regular.woff2` y `roboto-medium.woff2`: subconjunto latino de los TTF originales, generado con `pyftsubset`. Pasan de 385 KB a 60 KB.
+  * `LICENSE-Roboto.txt`.
+* **Generador:** `tools/generar_iconos_animados_papiit.py`. Inserta `<style>` con `@keyframes` dentro de cada SVG y envuelve los grupos de Illustrator.
+  * **Iconos del Hero:**
+    * Publicaciones: el libro flota.
+    * Difusión: la esfera late, el globo respira y los 3 nodos parpadean.
+    * Responsables: la persona se mece y el engrane (grupos 3–7) gira; el grupo 9 es el contorno de la cabeza y va con la persona.
+    * Participantes: las personas y el anillo orbitan en sentidos opuestos y el centro late.
+  * **Órbitas y giros:** se envuelven las piezas en `<g class="pa …">` con un **círculo invisible de r=300 centrado** en el punto de giro, para que `transform-box: fill-box` gire alrededor de ese centro. El centro se mide renderizando con **fondo transparente** (`-background none`); con fondo blanco falla si la pieza de referencia es blanca.
+  * **Iconos simples:** se envuelve todo el dibujo con un movimiento propio: `pa-flip` (reloj de arena), `pa-globe`, `pa-beat` (botones de play), `pa-swing` (caballete), `pa-tilt` (libros), `pa-bounce` (Zotero) o `pa-bob` (micrófono).
+  * **Verificación:** renderizados sin animación, los SVG animados son idénticos píxel a píxel a los originales (`magick compare`).
+* **CSS:** bloque «ICONOS ANIMADOS Y MOVIMIENTO PAPIIT» al final de `src/PAPIIT/style.css`, generado a partir de las reglas existentes.
+  * **Mismos selectores con URL de `papiit-anim/`:** Hero (capas de reposo y activo), hub, `.papiit-ico-*` (sub-héroes y mini navegación) y `.papiit-dicon-seccion-*` (cajas de isla).
+  * **Portadas `.papiit-dicon-tarjeta-*`:** solo con `:is(.card, .horizontal-card):hover` o `:focus-within`.
+  * **Fuentes:** los `@font-face` cargan primero los WOFF2 y conservan los TTF como respaldo.
+  * **Movimiento:** `.papiit-enter` / `.papiit-enter-2..4` (Hero y sub-héroes) y `.papiit-reveal` (todas las `.floating-section`), con `animation-timeline: view()` dentro de `@supports` y respetando `prefers-reduced-motion`.
+* **Pruebas en headless:** el puntero simulado por Marionette **no genera `:hover`**. Para probar las portadas, enfocar el enlace de la tarjeta (`:focus-within`). Para las capturas, desactivar `.papiit-enter,.papiit-reveal` con un `<style>` en una copia.
+
+### Q. Rediseño de islas PAPIIT 2026 (prefijo `pp-`, 22-nov-2026)
+Pedido del usuario: llevar a PAPIIT el nivel del rediseño de Tamazola, pero con **identidad PAPIIT**. **Se conservan intactos los Hero** (Home y los 4 sub-héroes) **y sus iconos de diseño** (componentes H, I y J, animados con el componente P). Todo lo demás se rediseñó. Decisiones del usuario: iconos nuevos con **marco triángulo** y motivo de **hexágonos + corte diagonal**.
+* **Iconos `vendor/papiit-ui/`** (42 archivos, 176 KB; 21 iconos, cada uno en versión normal y `_suave`), generados con **`tools/generar_iconos_papiit.py`**. Segunda versión, al nivel de Tamazola y pedida por el usuario («que se vea que tienen vida»).
+  * **Marco «triángulo enriquecido»:** el **mismo trazado del triángulo** de `icono_publicaciones_reposo.svg`, en el color de la sección, con varias capas recortadas al triángulo (`clipPath`):
+    * degradado de volumen;
+    * hexágonos blancos tenues (`<pattern>`);
+    * destello que lo recorre cada 7 s;
+    * filete interior blanco (el triángulo al 82 %).
+  * **Motivo:** en el círculo inscrito (centro 143,125; escala 1.2), con rellenos blancos semitransparentes (`.sf`) y **varias piezas animadas por dentro**, por ejemplo:
+    * libro: renglones que se escriben y página que pasa;
+    * reloj: la arena cae y luego gira;
+    * globo: satélite en órbita;
+    * caja: la tapa se abre y asoman fichas;
+    * ecualizador, engranes que engranan y birrete con borla.
+  * **Velocidad:** todas las duraciones son `calc(Ns * var(--k))`. La versión normal usa `--k: 1` y la `_suave`, `--k: 1.8`.
+  * **Uso (decisión del usuario: siempre en movimiento, suave):** las cabeceras de isla usan la versión normal. Las portadas (`.is-static`) usan la `_suave` y, con `:hover` o `:focus-within` en la tarjeta, cambian a la normal (más rápida). La antigua versión `_estatico` ya no existe.
+  * **Nombre:** `icono_<motivo>_<tono>.svg`. Motivos: `libro`, `capitulo`, `articulo`, `reloj`, `herramientas` (en compilación: documento con engrane), `globo`, `blog`, `play`, `pelicula`, `caballete`, `microfono`, `ondas`, `abc`, `lista`, `caja`, `lupa`, `pizarron`, `engrane`, `birrete` y `persona`.
+  * **Clase:** `span.pp-icon.pp-ico-<motivo>_<tono>`.
+* **Cajas de sección** (`.pp-head-icon`):
+  * **Publicaciones:** libros → libro dorado, capítulos → cuaderno vino, artículos → documento verde azulado.
+  * **Difusión:** sitios → globo, ponencias → play **rojo YouTube** (se respeta la decisión del componente K), presentaciones → caballete, podcast → micrófono, glosarios → abc, bibliografías → lista.
+  * **Participantes:** responsables → persona con estrella, investigadores → lupa, profesores → pizarrón, técnicos → engrane, estudiantes → birrete.
+  * **Responsables:** **sin caja** (componente N).
+* **Portadas:**
+  * Publicaciones: libro, en dictamen → reloj, capítulo, artículo, en compilación → herramientas.
+  * Difusión: sitio → globo, Medium → pluma, presentación → caballete, Spotify → ondas, YouTube y ponencias → play, glosario → abc, Zotero → caja, en prensa → reloj.
+  * Los iconos `bi-*` de portada y los SVG de `papiit-difusion/` y `papiit-publicaciones/` **ya no se usan en las páginas**, pero siguen instalados como respaldo.
+* **Estructura HTML de isla:** `.floating-section.pp-island.papiit-reveal`.
+  * El encabezado es `.pp-head.papiit-tone-*` > `.pp-head-icon` + `.pp-head-text` (`h2.pp-title`, `p.pp-subtitle` y, si aplica, `.papiit-count-chip`). Sustituye a la fila `row` con `papiit-section-title` y a la caja `papiit-section-badge`.
+  * Se quitaron las figuras `bg-shape-ocean-*`.
+* **CSS:** bloque «REDISEÑO DE ISLAS PAPIIT 2026» al final de `src/PAPIIT/style.css`.
+  * **Fondo de página:** celeste `#F1F7F8`, que sobrescribe el `style` blanco del wrapper del Home.
+  * **Isla:** blanca, con borde celeste, **franja de 4 colores** arriba (`::before`) y esquina de hexágonos con corte diagonal (`::after`).
+  * **Títulos:** Antonio en mayúsculas con filete del tono.
+  * **Portadas:** patrón de hexágonos celestes (`--pp-hex-celeste`, el mismo del Hero), borde del tono y triángulo diagonal en la esquina.
+  * **Tarjetas:** borde celeste, se elevan al pasar el cursor; los títulos van en Roboto 500 petróleo.
+  * **Botones:** conservan sus colores semánticos (sección 4.D) con esquinas de 0.35 rem.
+  * **Directorio:** `.papiit-lead-card` y `.papiit-person-card` con filete superior del tono; los avatares tienen la esquina cortada en diagonal.
+  * **Hub del Home:** `.papiit-hub-card` con filete superior en `--papiit-theme`.
+* **Fondo y cabecera de isla (segunda iteración, pedida por el usuario):**
+  * **Fondo de página:** celeste de marca `#E4F0F2` con el patrón de hexágonos tenue (velo del 78–90 %).
+  * **Cabecera de isla:** cada isla abre con una **banda petróleo con hexágonos** (`.pp-head::before`, que se extiende ±100vw y la isla recorta con `overflow: hidden`). Lleva un halo del color de la sección detrás del icono (`color-mix`), título blanco y, debajo, una **cenefa repetida de 4 colores** (`.pp-head::after`, bloques de 60 px).
+    * La cenefa usa un gradiente *repetido*: un gradiente normal se estiraría a todo el ancho de la banda y solo se verían 2 colores.
+  * **Iconos de cabecera:** llevan halo celeste para que el tono de Difusión contraste sobre el petróleo.
+  * **Cabeceras especiales:** `.pp-head-center` (sin icono, con franja bajo el título) en el hub del Home y en Responsables. En Participantes, «Directorio de Colaboradores» salió de la primera isla y quedó como titular de página `.pp-page-intro`.
+* **Script de transformación:** encabezados, portadas e islas se migraron con un script que balancea los `div`, igual que en el Archivo de Tamazola. Los textos y enlaces no cambiaron.
+
 ### O. Rediseño Tamazola 2026 «Tierra y grana» (`src/MuseoTamazola/`, 22-nov-2026)
 Sistema propio con prefijo **`tz-`**, hermano del de PAPIIT (misma arquitectura: Hero, sub-hero con «Estás aquí», mini navegación, tonos por sección, iconos como protagonistas) pero con **identidad distinta**. Decisiones del usuario: paleta Tierra y grana, iconos SVG propios animados y movimiento solo con CSS. **Sin GIF** en el Home: el usuario pidió los iconos «como en PAPIIT» en lugar de la ilustración animada (que además pesaba 30 MB).
 * **Paleta** (variables en `.tamazola-theme-wrapper`): barro `#3B2416` (base), grana cochinilla `#9B1B30`, maíz `#D9A21B` (texto sobre claro `#8A6410`), agave `#4F6F52`, papel `#F5EDE0`, tinta `#2B1B10`. **No usar** el azul `#0a3663` ni el verde y el café antiguos en los bloques nuevos.
@@ -257,6 +332,46 @@ Sistema propio con prefijo **`tz-`**, hermano del de PAPIIT (misma arquitectura:
 * **Movimiento:** la aparición al hacer scroll usa `.tz-reveal` (`animation-timeline: view()` dentro de `@supports`), y la entrada del Hero `.tz-enter` / `.tz-enter-2..4`. Todo respeta `prefers-reduced-motion`.
   * **Capturas:** Firefox headless toma la captura al terminar de cargar, cuando `.tz-enter` todavía está en opacidad 0. Para verificar, usar una copia con `.tz-enter,.tz-reveal{animation:none!important}`.
 * **CSS:** bloque «REDISEÑO TAMAZOLA 2026» al final de `src/MuseoTamazola/style.css`, incluido el ajuste *full-bleed* para Lively con `.tamazola-theme-wrapper`. Las clases antiguas (hero-archivo, section-badge-box, hub-card-*, etc.) se conservan, pero las 3 páginas ya no las usan.
+
+
+### S. Rendimiento de las páginas PAPIIT (23-nov-2026) — REGLAS OBLIGATORIAS
+El usuario reportó que las páginas se trababan al desplazarse, en PC modestas y también en un celular bueno. Causas encontradas y reglas que hay que mantener:
+* **Nunca dejar muchos SVG animados corriendo a la vez.** Un SVG animado usado como imagen de fondo obliga al navegador a regenerarlo en cada fotograma; con unos 25 iconos animados a la vez el desplazamiento se trababa.
+  * **Regla:** todo icono se pinta **estático por defecto**: `icono_*_estatico.svg` en `papiit-ui/` y los originales de `papiit-hero/`.
+  * La versión animada solo se usa con la clase **`.is-live`**, que pone el **script de cada página**:
+    * unos **4 s la primera vez que el icono aparece en pantalla** (`IntersectionObserver`, umbral 0.6);
+    * otros 4 s al pasar el cursor o tocar su tarjeta o cabecera.
+  * La capa activa del Hero solo se anima con `:hover`/`:focus-within`, y la mini navegación con `:hover`.
+  * Decisión del usuario: «al aparecer y al tocar».
+  * **La versión `_suave` ya no existe.**
+* **Sin animaciones continuas sobre elementos con dibujos complejos.** La flotación infinita del icono del sub-hero (`papiitFloat`) se eliminó.
+* **Sin `filter: drop-shadow` en iconos que se animan.** La sombra se recalculaba en cada fotograma. El halo de las cabeceras lo da el brillo de color de la banda petróleo (`.pp-head::before`).
+* **Aparición de islas:** **no usar `animation-timeline: view()`**, que se recalcula con cada movimiento del scroll.
+  * Ahora es una **transición única**: el script pone `.papiit-js` en el contenedor y `.is-visible` en cada `.papiit-reveal`. Sin script no se oculta nada.
+  * Incluye un **respaldo de scroll** (revisión con `requestAnimationFrame`, que se desconecta solo) para las islas que cruzan la pantalla de golpe sin que el observador las detecte.
+* **`content-visibility: auto`** (con `contain-intrinsic-size: auto 900px`) en `.pp-island`: el navegador no dibuja las islas que están fuera de pantalla.
+* **Fotos:** `decoding="async"`. **No poner `loading="lazy"`** a las fotos de Responsables y Participantes: están visibles al abrir la página y diferirlas retrasaría lo primero que se ve.
+* **El script** (unas 60 líneas, sin librerías) va al final de `.papiit-theme-wrapper` en las 5 páginas, dentro del bloque que se pega en Omeka. Respeta `prefers-reduced-motion` y no usa `:is()` en `querySelectorAll`, para ser compatible con navegadores antiguos.
+* **Para probar en headless:** `html` tiene `scroll-behavior: smooth`, así que hay que desplazarse con `behavior: 'instant'`; si no, los saltos se interrumpen y parece que las islas no aparecen.
+
+### R. Organización y limpieza de los CSS (23-nov-2026)
+* **Índice:** los dos `style.css` empiezan con un índice de secciones numeradas.
+  * PAPIIT: 1. Base, 2. Islas y tarjetas, 3. Tema, 4. Hero, 5. Sub-héroes, 6. Tonos, 7. Directorio, 8. Animación, 9. Islas `pp-`, 10. Fondo y cabecera.
+  * Tamazola: A. Base, B. Archivo y visor, C. Tema, D. Rediseño `tz-` con sus partes 1 a 9.
+  * **Al añadir estilos, hacerlo en la sección que corresponde**, no al final del archivo.
+* **Limpieza aplicada:**
+  * **Clases sin uso:** se eliminaron las reglas cuyas clases ya no usa ningún HTML del sitio ni añade el JavaScript del visor. Desaparecieron el diseño anterior (`btn-hero-*`, `cover-*`, `formal-*`, `nav-island-*`, `hero-*`, `hub-card-*`, `card-doc-cover-*`, `papiit-dicon-*`…), 139 reglas en PAPIIT y 95 en Tamazola.
+  * **Declaraciones sobrescritas:** se quitaron 43, las que una regla posterior con el mismo selector anulaba.
+  * **Variables y comentarios:** fuera las variables `--x` sin uso y los comentarios huérfanos.
+  * **Formato uniforme:** un selector y una declaración por línea, sangría de 2 espacios.
+  * **Resultado:** PAPIIT pasó de 3 661 a unas 2 600 líneas y Tamazola de 2 192 a unas 1 660. Las 8 páginas quedaron idénticas píxel a píxel (capturas en escritorio y móvil) y el visor PDF se comprobó abierto.
+  * `.text-primary` de Tamazola era **global**; ahora va acotado a `.tamazola-theme-wrapper`.
+* **Herramientas** (`tools/limpieza_css/`):
+  * `cssclean.py <css> <salida> <html…>`: quita selectores con clases que no usa ningún HTML. Solo evalúa lo que va dentro del wrapper; lo que apunta al tema (`nav.sub-menu`, `#content`, `html:has(...)`) siempre se conserva.
+  * `dedupe.py <css>`: quita declaraciones sobrescritas.
+  * `fmt.py <css> <html…>`: formatea y quita comentarios huérfanos y variables sin uso.
+  * **Si se usan:** verificar después con capturas antes/después y, si se crean clases dinámicas nuevas en JavaScript, añadirlas a `JS_CLASSES`.
+  * El HTML entregado por Omeka puede llevar clases que no están en el repositorio: revisar antes de eliminar algo «sin uso» si la página real tiene bloques añadidos desde el panel.
 
 ---
 
@@ -305,7 +420,7 @@ Al inyectar código en Omeka S, los estilos globales del tema de Omeka suelen "r
     3. **Worker Local en Memoria (`Blob Worker`):** Instanciar el worker creando un `Blob` local en tiempo de ejecución (`URL.createObjectURL(blob)` envolviendo `importScripts`), lo que garantiza que el worker herede un origen local y no falle por políticas de seguridad cruzada.
     4. **Limpieza de Recursos:** Utilizar `AbortController` para abortar descargas en curso si el usuario cierra el modal antes de que finalice la transferencia, y destruir la instancia `pdfDoc.destroy()` para evitar fugas de memoria en documentos históricos voluminosos (10MB - 50MB).
   * **Ruta de PDF.js:** desde noviembre de 2026 PDF.js está instalado en el servidor en `/application/asset/vendor/pdfjs/`. El visor de `ArchivoBienesComunales.html` lo carga desde ahí y conserva `../../../assets/vendor/pdfjs/` como respaldo local.
-* **PDF pesados del Archivo de Bienes Comunales (optimización, 22 de noviembre de 2026):** ver `docs/tamazola/optimizacion_pdfs_tamazola.md`.
+* **PDF pesados del Archivo de Bienes Comunales (optimización, 22 de noviembre de 2026):** ver `docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md`.
   * **Almacenamiento:** los PDF están en DigitalOcean Spaces, bucket `omeka-tamazola-media` (región `sfo3`), con CORS `GET/HEAD` para `*` y `Accept-Ranges: bytes`. En esta máquina hay `s3cmd` configurado con acceso de escritura; **nunca** leer, mostrar ni copiar `~/.s3cfg`.
   * **`original/`** = escaneos maestros a 300 ppi que usa Omeka S (1.5 GB, 82 PDF, hasta 196 MB). **No se modifican ni se borran.**
   * **`web/`** = copias optimizadas con el **mismo nombre**: imágenes a **150 ppi** (decisión del usuario), JPEG calidad 75, imágenes repetidas deduplicadas y PDF **linealizado** (la página 1 va al inicio del archivo). Son públicas y llevan `Cache-Control: public, max-age=31536000`. Se generan con `tools/optimizar_pdfs_tamazola.sh` (Ghostscript), que es reanudable y conserva el original si la copia no pesa menos.
@@ -366,7 +481,9 @@ IBII-Omeka-Frontend/
 │   │   ├── papiit-difusion/      #   Iconos de subsecciones de Difusión (instalado en vendor/papiit-difusion/)
 │   │   ├── papiit-publicaciones/ #   Iconos de las islas de Publicaciones (instalado)
 │   │   ├── papiit-fotos/         #   Fotos optimizadas de los responsables (instalado)
-│   │   └── tamazola-ui/          #   Iconos animados, emblema y fuentes del rediseño Tamazola 2026
+│   │   ├── tamazola-ui/          #   Iconos animados, emblema y fuentes del rediseño Tamazola 2026
+│   │   ├── papiit-anim/          #   Versiones animadas de los iconos PAPIIT + fuentes WOFF2
+│   │   └── papiit-ui/            #   Iconos triángulo propios (secciones y portadas) del rediseño de islas
 │   └── img/                      #   Imágenes de referencia (fotos de responsables, capturas del Hero anterior)
 │
 ├── design/                       # Insumos originales de diseño (NO se publican tal cual)
@@ -382,11 +499,14 @@ IBII-Omeka-Frontend/
 │   │   └── actualizacion_hero_iconos.md                  # Entregable: Hero compacto e iconos de reposo (22-nov-2026)
 │   └── tamazola/
 │       ├── optimizaciones_visor_pdf.md   # Documentación técnica del visor PDF (cerrado)
-│       └── optimizacion_pdfs_tamazola.md # Entregable: PDF optimizados en Spaces web/ y ajustes del visor
+│       └── Rediseño_y_optimizacion_pdfs_tamazola.md # Entregable: PDF optimizados en Spaces web/ y ajustes del visor
 │
 └── tools/
     ├── optimizar_pdfs_tamazola.sh  # Recomprime los PDF de Spaces original/ y los sube a web/ (Ghostscript + s3cmd)
     ├── generar_iconos_tamazola.py  # Genera los iconos SVG animados de vendor/tamazola-ui/
+    ├── generar_iconos_animados_papiit.py  # Anima los iconos de diseño PAPIIT -> vendor/papiit-anim/
+    ├── generar_iconos_papiit.py  # Iconos triángulo propios de islas y portadas -> vendor/papiit-ui/
+    ├── limpieza_css/             # cssclean.py, dedupe.py y fmt.py: limpieza y formato de los style.css
     └── legacy/                   # Scripts de un solo uso ya aplicados (rutas d:/OMEKAS obsoletas)
 ```
 
@@ -442,7 +562,8 @@ IBII-Omeka-Frontend/
   3. **La IA** verifica con `curl` que cada archivo responda **HTTP 200** y con el tipo correcto en `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/...`, y después borra la carpeta temporal `~/<carpeta>`.
 * **Regla:** solo **agregar** carpetas nuevas en `vendor/`; no modificar ni borrar archivos existentes de Omeka S sin confirmación explícita del usuario.
 * **Ya instalado (noviembre de 2026):** `vendor/papiit-hero/` (13 archivos), `vendor/pdfjs/` (171 archivos) y `vendor/papiit-difusion/` (15 archivos), `vendor/papiit-publicaciones/` (5 archivos) y `vendor/papiit-fotos/` (3 archivos).
-* **Por instalar (subido a `~/tamazola-ui/`, SHA-256 verificado):** `vendor/tamazola-ui/` (23 archivos).
+* **Por instalar (subidos a `~/tamazola-ui/` y `~/papiit-anim/`, SHA-256 verificado):** `vendor/tamazola-ui/` (23 archivos), `vendor/papiit-anim/` (32 archivos) y `vendor/papiit-ui/` (42 archivos, en `~/papiit-ui/`).
+* **Commits:** los hace **siempre el usuario**. La IA nunca ejecuta `git commit`.
 * **Archivos nuevos en una carpeta ya instalada** (por ejemplo, los 3 `icono_*_reposo.svg` de `papiit-hero/`): se suben a una carpeta temporal (`~/papiit-hero-reposo/`) y el usuario los copia con `sudo cp ~/<temporal>/*.svg /var/www/omeka/application/asset/vendor/<carpeta>/` más `chown www-data:www-data` solo de esos archivos. No se sobrescriben los existentes.
 * **DigitalOcean Spaces** (PDF de Tamazola): la IA sí puede escribir con `s3cmd`, pero **solo en `web/`**. Nunca en `original/`, salvo instrucción explícita del usuario.
 * **Contenido de páginas:** el HTML y el CSS **no** se suben por SSH. El usuario los pega en el panel de administración de Omeka S (CSS Editor del sitio y bloques HTML de cada página), quitando el bloque marcado `BORRAR PARA PRODUCCIÓN` (`<!DOCTYPE>`, `<head>`, `<body>` y el `<script>` final).
@@ -459,7 +580,7 @@ IBII-Omeka-Frontend/
 * Verificar visualmente cada cambio (captura en Firefox headless servida con `python3 -m http.server`) antes de darlo por terminado.
 * **Documentación por sesión (entregable):** cada sesión de trabajo nueva termina con **su propio `.md` nuevo** que recoge todos los cambios de esa sesión, en `docs/papiit/` (o `docs/tamazola/`), con un nombre del tipo `actualizacion_<tema>.md`. **No se agregan secciones a los `.md` de sesiones anteriores**, porque cada uno es documentación que el usuario entrega por separado. Al terminar la sesión también hay que **actualizar este `agents.md`**.
   * Documentos de sesiones anteriores, todos cerrados: `docs/papiit/actualizacion Iconos.md` y `docs/papiit/actualizacion_responsables_participantes.md`.
-  * Sesión del 22 de noviembre de 2026: `docs/papiit/actualizacion_hero_iconos.md` (Hero compacto, iconos de reposo y animación) y `docs/tamazola/optimizacion_pdfs_tamazola.md` (este último, pedido expresamente como `.md` individual).
+  * Sesión del 22 de noviembre de 2026: `docs/papiit/actualizacion_hero_iconos.md` (Hero compacto, iconos de reposo y animación) y `docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md` (este último, pedido expresamente como `.md` individual).
 * **El banner de Lively (`.main-banner`) se queda visible** en las páginas PAPIIT: el usuario decidió no ocultarlo. No volver a proponerlo.
 * **Si el servidor local está bloqueado** por permisos, las capturas se pueden hacer con `file://` y un perfil temporal de Firefox (`--no-remote --profile <scratchpad>/ffprof`). Las fuentes locales cargaron bien así.
 * **Diseño:** a partir de ahora el diseño lo definen el usuario y la IA. La paleta y los iconos ya establecidos (secciones 3 y 4) son la base que hay que respetar; cualquier cambio o excepción lo decide el usuario (por ejemplo, Ponencias en rojo YouTube).
@@ -472,7 +593,8 @@ IBII-Omeka-Frontend/
   * Confirmar el cargo del Dr. Salvador Enrique Vázquez Moctezuma (FFyL). En `participantes.html` figura como «Académico» dentro de Profesores.
   * Instalar en el servidor los 3 `icono_{difusion|responsables|participantes}_reposo.svg` (ya están en `~/papiit-hero-reposo/`, con SHA-256 verificado). Después, comprobar con `curl` que respondan HTTP 200 y borrar la carpeta temporal.
   * Pegar en Omeka el `style.css` de PAPIIT y el HTML del Home actualizados.
-  * ~~Optimizar los 82 PDF~~: **hecho**. Los 82 están en `web/` (1 525 → 255 MB) y verificados con 206; la documentación está en `docs/tamazola/optimizacion_pdfs_tamazola.md`.
+  * ~~Optimizar los 82 PDF~~: **hecho**. Los 82 están en `web/` (1 525 → 255 MB) y verificados con 206; la documentación está en `docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md`.
   * Instalar `vendor/tamazola-ui/` (`sudo cp -r ~/tamazola-ui /var/www/omeka/application/asset/vendor/` y `chown`). Después, comprobar con `curl` y borrar `~/tamazola-ui`.
   * Pegar en Omeka el `style.css` de Tamazola (CSS Editor de `/s/museo-Tamazola/`) y las 3 páginas rediseñadas.
   * Escribir el `.md` de la sesión del rediseño de Tamazola.
+  * Instalar `vendor/papiit-anim/` y `vendor/papiit-ui/`, y pegar en Omeka el `style.css` de PAPIIT y las 5 páginas (con las clases `papiit-enter`, `papiit-reveal`, `pp-island` y `pp-head`).

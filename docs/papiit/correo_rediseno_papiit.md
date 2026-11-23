@@ -1,58 +1,48 @@
-# Correos del rediseño del sitio PAPIIT
+# Propuesta de Correo: Avances y Rediseño de Sitios (PAPIIT y Tamazola)
 
 ---
 
-## Correo 1: para la Mtra. Diana
+**Para:** Dra. Georgina Araceli Torres Vargas  
+**Asunto:** Actualización y rediseño en la Mediateca: Sitios PAPIIT y Museo Tamazola  
 
-**Asunto:** Rediseño del sitio PAPIIT listo para revisión de la Dra. Torres
+Estimada Dra. Torres:
 
-Estimada Mtra. Diana:
+Espero que se encuentre muy bien. Me pongo en contacto con usted para presentarle los avances y el rediseño integral que he llevado a cabo en los sitios del proyecto **PAPIIT IG300724** y del **Museo y Archivo Digital San Juan Tamazola** en la plataforma Mediateca.
 
-Le comparto el resumen de los cambios realizados en el sitio del proyecto PAPIIT IG300724 en la Mediateca (https://mediateca.iibi.cisan.unam.mx/s/papiit/). El trabajo se basó en el diseño elaborado por Liliana.
-
-**1. Rediseño de iconos y encabezados**
-
-- **Página principal:** sustituí el GIF anterior por un encabezado interactivo con los logos institucionales (UNAM, IIBI, CISAN y DGAPA), el título del proyecto y cuatro iconos que llevan a cada sección. Al pasar el cursor, los iconos crecen y cambian de color. También rediseñé la caja de texto institucional y la etiqueta del proyecto.
-- **Encabezados de las colecciones** (Publicaciones, Difusión y divulgación, Responsables y Participantes): cada página tiene ahora un encabezado con el color de su sección, su icono como elemento principal, una marca de «Estás aquí» y una barra de navegación entre secciones.
-- **Difusión y divulgación:** las seis islas (Sitios web, Ponencias, Presentaciones, Podcast, Glosarios y Bibliografías) tienen los iconos y colores propuestos por Liliana. Ponencias conserva el rojo y el icono de YouTube.
-- **Publicaciones:** Libros, Capítulos y Artículos tienen su propio color e icono. Los libros que aún no se publican llevan el sello «En proceso».
-- **Ajustes técnicos:**
-  - El diseño ocupa todo el ancho de la pantalla dentro del tema de Omeka.
-  - Funciona en celular.
-  - Los enlaces usan el dominio oficial.
-  - Los iconos, las fuentes y el visor de PDF quedaron instalados en el servidor.
-
-**2. Actualización de Responsables y Participantes**
-
-- **Participantes:** agregué a las 19 personas nuevas de la lista, para un total de 28 integrantes, organizados por cargo de mayor a menor nivel:
-  1. Responsables del proyecto, con foto.
-  2. Investigadores.
-  3. Profesores.
-  4. Técnicos académicos.
-  5. Estudiantes de posgrado y de licenciatura.
-- **Responsables:** las tarjetas de la Dra. Torres, la Dra. Martínez-Zalce y el Dr. Mercado ahora tienen el nuevo estilo, con foto, cargo, institución y semblanza.
-- **Fotos:** las optimicé para que carguen rápido. La del Dr. Mercado pasó de 10.5 MB a 54 KB.
-
-Liliana ya revisó y aprobó todos los cambios, así que el sitio está listo para enviárselo a la Dra. Torres.
-
-Queda pendiente un dato: en la lista no aparece el cargo del Dr. Salvador Enrique Vázquez Moctezuma (FFyL). Por ahora figura como «Académico». Le agradecería que me lo confirmara para corregirlo.
-
-Quedo atento a sus comentarios.
-
-Saludos cordiales,
-Aldo Gutierrez
+A continuación, le comparto un resumen de las mejoras más importantes realizadas en ambos espacios:
 
 ---
 
-## Correo 2: para Liliana
+### 1. Proyecto PAPIIT IG300724
+El rediseño del Hero (encabezado interactivo) de la página principal se implementó gracias al diseño gráfico propuesto por la diseñadora Liliana. Tomando esa excelente propuesta como base y guía de estilo, extendí y adapté toda la identidad visual hacia las demás páginas del sitio:
 
-**Asunto:** RE: Diseño del sitio PAPIIT
+- **Estandarización de sub-héroes:** Desarrollé encabezados coherentes para las colecciones (*Publicaciones*, *Difusión y divulgación*, *Responsables* y *Participantes*), incorporando los colores institucionales de cada sección, indicadores de ubicación («Estás aquí») y navegación contextual.
+- **Rediseño integral de iconografía:** Con base en las líneas gráficas de la diseñadora, rediseñé y vectoricé en formato SVG nativo los iconos de todas las páginas del sitio (tanto en reposo como interactivos al pasar el cursor). Esto dota de una identidad visual unificada y profesional a cada sección e isla de contenido (Sitios web, Ponencias, Presentaciones, Podcasts, Glosarios, Bibliografías, Libros, etc.).
+- **Optimización del Hero principal:** Ajusté la escala y proporciones a resolución 1080p para su correcta visualización sin desplazamientos forzados, afiné las interacciones y transiciones de los botones y dejé el cuerpo del contenedor en blanco limpio para un contraste óptimo.
+- **Actualización de integrantes y optimización de medios:** Incorporé a los 28 participantes jerarquizados adecuadamente (Responsables, Investigadores, Profesores, Técnicos y Estudiantes) y comprimí las fotografías y recursos multimedia para garantizar una carga casi instantánea.
 
-Hola, Liliana:
+🔗 **Enlace de consulta:**  
+https://mediateca.iibi.cisan.unam.mx/s/papiit/page/inicio
 
-Muchas gracias por el diseño del PAPIIT. Tu propuesta fue la base para definir el diseño de los encabezados de cada una de las páginas del sitio: la página principal, Publicaciones, Difusión y divulgación, Responsables y Participantes. Tus iconos y tu paleta de colores le dieron al sitio una identidad clara y coherente en todas sus secciones.
+---
 
-También te agradezco la revisión y la aprobación de los cambios finales. Con eso, el sitio ya está listo para presentarse a la Dra. Torres.
+### 2. Museo y Archivo Digital San Juan Tamazola
+En el caso de Tamazola, rediseñé el sistema visual por completo para darle una identidad propia, solemne y comunitaria:
 
-Saludos y gracias nuevamente,
-Aldo Gutierrez
+- **Nueva identidad visual («Tierra y grana»):** Diseñé e implementé una nueva paleta inspirada en elementos tradicionales (tonos barro, grana cochinilla, maíz, agave, papel y tinta) que sustituye el antiguo esquema genérico.
+- **Sustitución de recursos pesados por vectores CSS:** Reemplacé el GIF anterior (que pesaba más de 30 MB y ralentizaba el sitio) por un paquete de emblemas e iconografía vectorial SVG nativa con animaciones sutiles por CSS, aligerando drásticamente el peso de la página.
+- **Sub-héroes y migas de pan comunitarias:** Diseñé la estructura y navegación de las colecciones (*Archivo de Bienes Comunales* y *Museo Digital Comunitario*), integrando bloques de cabecera contextuales y marcadores de ubicación.
+- **Optimización masiva de documentos (PDFs):** Desarrollé un proceso de compresión automatizado para los documentos históricos del archivo comunal, reduciendo su peso entre un 70% y 85% sin perder legibilidad, lo que permite consultas mucho más ágiles desde cualquier conexión o dispositivo móvil.
+- **Autonomía tipográfica:** Aloje e integré localmente las fuentes institucionales (Cinzel y Source Sans 3) para garantizar una carga rápida e independiente de conexiones a servicios externos.
+
+🔗 **Enlace de consulta:**  
+https://mediateca.iibi.cisan.unam.mx/s/museo-Tamazola/page/archivo-bienes-comunales
+
+---
+
+Quedo a su entera disposición para revisar cualquier detalle, y cualquier corrección o ajuste que considere conveniente, la hago con mucho gusto.
+
+Le envío un cordial saludo,
+
+**Aldo Aaron Gutierrez Cruz**  
+Mediateca IIBI - CISAN / UNAM

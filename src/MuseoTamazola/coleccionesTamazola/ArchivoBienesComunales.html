@@ -2121,7 +2121,7 @@
             clean = clean.replace('http://132.248.159.9/files/original/', 'https://omeka-tamazola-media.sfo3.digitaloceanspaces.com/original/');
           }
           // Copias optimizadas para web (150 ppi, linealizadas) en la carpeta web/ del bucket.
-          // Los escaneos maestros de original/ no se usan en el visor (ver docs/tamazola/optimizacion_pdfs_tamazola.md).
+          // Los escaneos maestros de original/ no se usan en el visor (ver docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md).
           clean = clean.replace('.digitaloceanspaces.com/original/', '.digitaloceanspaces.com/web/');
           return clean;
         }
