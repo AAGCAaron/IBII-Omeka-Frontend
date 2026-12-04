@@ -36,6 +36,7 @@ ESCALA_MOTIVO = 1.2
 TONOS = {
     "petroleo": "#013E4C", "difusion": "#00546C", "dorado": "#B08900", "vino": "#91230D",
     "naranja": "#D3530F", "verdeazul": "#00837B", "rojo": "#D32F2F", "amarillo": "#C9B800",
+    "codigo": "#EA5B0C",  # naranja del código IG300724 (Posdoctorantes)
 }
 
 
@@ -341,6 +342,23 @@ MOTIVOS = {
 .borla{{transform-box:fill-box;transform-origin:50% 0;animation:borla {D(1.7)} ease-in-out infinite}}
 @keyframes borla{{0%,100%{{transform:rotate(14deg)}}50%{{transform:rotate(-14deg)}}}}
 """),
+    # Posdoctorantes: diploma con renglones que se escriben, sello que late y cintas
+    "diploma": (f"""
+<rect class="sf" x="-42" y="-34" width="74" height="50" rx="4"/>
+<rect class="ln" x="-42" y="-34" width="74" height="50" rx="4"/>
+<path class="lf esc e1" d="M-32-20h44"/><path class="lf esc e2" d="M-32-8h36"/><path class="lf esc e3" d="M-32 4h24"/>
+<g class="an cintas"><path class="fl" d="M18 26l-8 20 9-4 5 8 4-22z"/><path class="fl" d="M30 26l8 20-9-4-5 8-4-22z" fill-opacity=".8"/></g>
+<g class="an sello"><circle class="fl" cx="24" cy="18" r="14"/>
+<path d="M24 9l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#EA5B0C"/></g>
+{chispa(-34, -42, 5, 0)}
+""", f"""
+.esc{{stroke-dasharray:44;animation:esc {D(4.4)} ease-in-out infinite}}.e2{{animation-delay:{D(.35)}}}.e3{{animation-delay:{D(.7)}}}
+@keyframes esc{{0%{{stroke-dashoffset:44}}30%,80%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:-44}}}}
+.sello{{animation:sello {D(2.4)} ease-in-out infinite}}
+@keyframes sello{{0%,100%{{transform:scale(1) rotate(0)}}50%{{transform:scale(1.15) rotate(12deg)}}}}
+.cintas{{transform-origin:50% 0;animation:cintas {D(2.4)} ease-in-out infinite}}
+@keyframes cintas{{0%,100%{{transform:rotate(-4deg)}}50%{{transform:rotate(4deg)}}}}
+"""),
     # Responsables: persona con anillo de liderazgo que gira y estrella que destella
     "persona": (f"""
 <circle class="lf an anillo" cx="0" cy="2" r="42" stroke-dasharray="6 9" stroke-opacity=".7"/>
@@ -364,7 +382,7 @@ ICONOS = [
     ("caballete", "dorado"), ("microfono", "verdeazul"), ("ondas", "verdeazul"),
     ("abc", "amarillo"), ("lista", "vino"), ("caja", "vino"), ("reloj", "vino"),
     ("persona", "naranja"), ("lupa", "difusion"), ("pizarron", "dorado"),
-    ("engrane", "verdeazul"), ("birrete", "vino"),
+    ("engrane", "verdeazul"), ("birrete", "vino"), ("diploma", "codigo"),
 ]
 
 HEX = ("M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100"

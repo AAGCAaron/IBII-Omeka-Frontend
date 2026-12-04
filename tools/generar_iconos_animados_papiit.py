@@ -17,7 +17,7 @@ transform-box: fill-box el centro de giro es el de ese círculo.
 Iconos simples (Difusión/Publicaciones): se envuelve todo el dibujo con un
 movimiento propio de cada icono (girar, latir, balancearse...).
 
-Uso: python3 tools/generar_iconos_animados_papiit.py
+Uso: python3 tools/generar_iconos_animados_papiit.py [--solo proyectos]
 """
 import re
 import subprocess
@@ -223,10 +223,63 @@ def animar_simple(carpeta, nombre, clase):
     return with_style(t)
 
 
+# ------------------------------------------- icono «Proyectos anteriores»
+# Lo dibuja tools/generar_icono_proyectos_papiit.py con id en las piezas:
+#   #pp-red (líneas de red), #pp-nodos (círculos de los 3 países), #pp-cult-1..4.
+# Movimiento «pulsos por la red»: un destello recorre cada línea desde el icono
+# cultural hasta su nodo del globo; el nodo late al recibirlo y los iconos
+# culturales flotan. Sin animar, el dibujo es idéntico al estático: el destello
+# empieza fuera de la línea (dashoffset 10 con patrón 10/200 y pathLength 100).
+PROYECTOS_CSS = """
+.pp-flujo path{stroke-dasharray:10 200;stroke-dashoffset:10;animation:pp-flujo 2s cubic-bezier(.45,0,.55,1) infinite}
+.pp-flujo path:nth-child(2){animation-delay:.5s}
+.pp-flujo path:nth-child(3){animation-delay:1s}
+.pp-flujo path:nth-child(4){animation-delay:1.5s}
+@keyframes pp-flujo{0%{stroke-dashoffset:10}70%,100%{stroke-dashoffset:-100}}
+#pp-nodos circle{transform-box:fill-box;transform-origin:center;animation:pp-nodo 2s ease-out infinite}
+#pp-nodos circle:nth-child(1){animation-delay:.4s}
+#pp-nodos circle:nth-child(2){animation-delay:.9s}
+#pp-nodos circle:nth-child(3){animation-delay:1.4s}
+@keyframes pp-nodo{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.35)}}
+.pa-d3{animation-delay:1.2s}
+"""
+# Color y grosor relativo del destello: blanco sobre las líneas oscuras del activo,
+# tono oscuro sobre las líneas blancas del reposo (el claro casi no se veía).
+PROYECTOS_FLUJO = {"icono_proyectos_activo": ("#FFFFFF", 1.5), "icono_proyectos_reposo": ("#00504B", 1.6)}
+
+
+def animar_proyectos(nombre):
+    t = (ROOT / "papiit-hero" / f"{nombre}.svg").read_text(encoding="utf-8")
+    color, factor = PROYECTOS_FLUJO[nombre]
+    # Iconos culturales: flotan con retardos distintos
+    for i, d in zip(range(1, 5), ("", " pa-d1", " pa-d2", " pa-d3")):
+        t = t.replace(f'<g id="pp-cult-{i}">', f'<g id="pp-cult-{i}" class="pa pa-bob{d}">', 1)
+    # Destellos: copia de la red encima de ella, con trazo claro y discontinuo
+    m = re.search(r'<g id="pp-red"([^>]*)>(.*?)</g>', t)
+    attrs = m.group(1)
+    ancho = float(re.search(r'stroke-width="([\d.]+)"', attrs).group(1)) * factor
+    attrs = re.sub(r'stroke="[^"]+"', f'stroke="{color}"', attrs)
+    attrs = re.sub(r'stroke-width="[^"]+"', f'stroke-width="{ancho:.1f}"', attrs)
+    rutas = m.group(2).replace('<path ', '<path pathLength="100" ')
+    flujo = f'<g class="pp-flujo"{attrs}>{rutas}</g>'
+    t = t[:m.end()] + flujo + t[m.end():]
+    t = t.replace('</style>', KEYFRAMES + PROYECTOS_CSS + '</style>', 1)
+    return t
+
+
+PROYECTOS = ["icono_proyectos_activo", "icono_proyectos_reposo"]
+
 PREFIJO = {"papiit-hero": "hero", "papiit-difusion": "dif", "papiit-publicaciones": "pub"}
 
 if __name__ == "__main__":
+    import sys
     OUT.mkdir(parents=True, exist_ok=True)
+    for nombre in PROYECTOS:
+        (OUT / f"hero_{nombre}.svg").write_text(animar_proyectos(nombre), encoding="utf-8")
+    if sys.argv[1:] == ["--solo", "proyectos"]:
+        # Solo el icono nuevo; no toca los animados ya instalados.
+        print("Icono «Proyectos anteriores» animado generado en", OUT)
+        sys.exit(0)
     for nombre in HERO:
         (OUT / f"hero_{nombre}.svg").write_text(animar_hero(nombre), encoding="utf-8")
     for (carpeta, nombre), clase in SIMPLE.items():

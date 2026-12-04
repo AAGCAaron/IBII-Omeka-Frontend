@@ -249,6 +249,12 @@ nav.sub-menu {
   --papiit-theme-dark: var(--papiit-part-dark);
 }
 
+/* Proyectos anteriores (PAPIIT IN303820): verde azulado de la paleta 2026 */
+.papiit-theme-wrapper .papiit-sec-proyectos {
+  --papiit-theme: #00837B;
+  --papiit-theme-dark: #00504B;
+}
+
 /* --- Contenedor (isla flotante) --- */
 .papiit-theme-wrapper .papiit-hero {
   position: relative;
@@ -966,6 +972,12 @@ nav.sub-menu {
   --papiit-theme-glow: rgba(239, 122, 78, 0.32);
 }
 
+.papiit-theme-wrapper .papiit-sec-proyectos {
+  --papiit-theme-light: #3FBFB3;
+  /* Halo claro, como en Difusión: el verde azulado casi se funde con el petróleo */
+  --papiit-theme-glow: rgba(180, 232, 226, 0.6);
+}
+
 /* --- Contenedor --- */
 .papiit-theme-wrapper .papiit-subhero {
   position: relative;
@@ -1533,6 +1545,11 @@ nav.sub-menu {
   --tone-ink: #866900;
 }
 
+.papiit-theme-wrapper .papiit-tone-posdoctorantes {
+  --tone: #EA5B0C;    /* naranja del código IG300724 */
+  --tone-ink: #B8470A;
+}
+
 .papiit-theme-wrapper .papiit-tone-tecnicos {
   --tone: #00837B;
   --tone-ink: #006A63;
@@ -1735,6 +1752,12 @@ nav.sub-menu {
   --tone-ink: #91230D;
 }
 
+/* --- Página de Proyectos anteriores --- */
+.papiit-theme-wrapper .papiit-tone-proyectos {
+  --tone: #00837B;
+  --tone-ink: #006A63;
+}
+
 /* Filete centrado bajo el título de la introducción */
 .papiit-theme-wrapper .papiit-lead-inst {
   font-weight: 600;
@@ -1859,6 +1882,30 @@ nav.sub-menu {
 .papiit-theme-wrapper .papiit-ico-participantes.is-live,
 .papiit-theme-wrapper .papiit-subnav-item:hover .papiit-ico-participantes {
   background-image: url("/application/asset/vendor/papiit-anim/hero_icono_participantes_activo.svg"), url("../../assets/vendor/papiit-anim/hero_icono_participantes_activo.svg");
+}
+
+/* Proyectos anteriores: icono generado con tools/generar_icono_proyectos_papiit.py */
+.papiit-theme-wrapper .papiit-sec-proyectos .papiit-icon-rest {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_proyectos_reposo.svg"), url("../../assets/vendor/papiit-hero/icono_proyectos_reposo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-proyectos .papiit-icon-rest.is-live {
+  background-image: url("/application/asset/vendor/papiit-anim/hero_icono_proyectos_reposo.svg"), url("../../assets/vendor/papiit-anim/hero_icono_proyectos_reposo.svg");
+}
+
+.papiit-theme-wrapper .papiit-sec-proyectos .papiit-icon-active,
+.papiit-theme-wrapper .papiit-sec-proyectos .papiit-hub-icon,
+.papiit-theme-wrapper .papiit-ico-proyectos {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_proyectos_activo.svg"), url("../../assets/vendor/papiit-hero/icono_proyectos_activo.svg");
+}
+
+/* Capa activa del Hero (sólo visible con cursor/foco), hub, sub-hero y mini navegación */
+.papiit-theme-wrapper .papiit-nav-card.papiit-sec-proyectos:hover .papiit-icon-active,
+.papiit-theme-wrapper .papiit-nav-card.papiit-sec-proyectos:focus-within .papiit-icon-active,
+.papiit-theme-wrapper .papiit-sec-proyectos .papiit-hub-icon.is-live,
+.papiit-theme-wrapper .papiit-ico-proyectos.is-live,
+.papiit-theme-wrapper .papiit-subnav-item:hover .papiit-ico-proyectos {
+  background-image: url("/application/asset/vendor/papiit-anim/hero_icono_proyectos_activo.svg"), url("../../assets/vendor/papiit-anim/hero_icono_proyectos_activo.svg");
 }
 
 /* --- Movimiento: entrada del Hero y aparición de islas al hacer scroll --- */
@@ -1999,6 +2046,23 @@ nav.sub-menu {
 .papiit-theme-wrapper :is(.card, .horizontal-card):hover .pp-ico-birrete_vino.is-static,
 .papiit-theme-wrapper :is(.card, .horizontal-card):focus-within .pp-ico-birrete_vino.is-static {
   background-image: url("/application/asset/vendor/papiit-ui/icono_birrete_vino.svg"), url("../../assets/vendor/papiit-ui/icono_birrete_vino.svg");
+}
+
+.papiit-theme-wrapper .pp-ico-diploma_codigo {
+  background-image: url("/application/asset/vendor/papiit-ui/icono_diploma_codigo_estatico.svg"), url("../../assets/vendor/papiit-ui/icono_diploma_codigo_estatico.svg");
+}
+
+.papiit-theme-wrapper .pp-ico-diploma_codigo.is-live {
+  background-image: url("/application/asset/vendor/papiit-ui/icono_diploma_codigo.svg"), url("../../assets/vendor/papiit-ui/icono_diploma_codigo.svg");
+}
+
+.papiit-theme-wrapper .pp-ico-diploma_codigo.is-static.is-live {
+  background-image: url("/application/asset/vendor/papiit-ui/icono_diploma_codigo.svg"), url("../../assets/vendor/papiit-ui/icono_diploma_codigo.svg");
+}
+
+.papiit-theme-wrapper :is(.card, .horizontal-card):hover .pp-ico-diploma_codigo.is-static,
+.papiit-theme-wrapper :is(.card, .horizontal-card):focus-within .pp-ico-diploma_codigo.is-static {
+  background-image: url("/application/asset/vendor/papiit-ui/icono_diploma_codigo.svg"), url("../../assets/vendor/papiit-ui/icono_diploma_codigo.svg");
 }
 
 .papiit-theme-wrapper .pp-ico-blog_difusion {
@@ -2346,6 +2410,18 @@ nav.sub-menu {
   height: 118px;
 }
 
+/* Icono del Hero de «Proyectos anteriores» usado en una cabecera de isla
+   (Publicaciones relacionadas): se agranda dentro de su caja y lleva un halo
+   claro detrás, porque el verde azulado casi se funde con la banda petróleo. */
+.papiit-theme-wrapper .pp-head .papiit-ico-proyectos {
+  background-image: url("/application/asset/vendor/papiit-hero/icono_proyectos_activo.svg"), url("../../assets/vendor/papiit-hero/icono_proyectos_activo.svg"), radial-gradient(closest-side, rgba(180, 232, 226, 0.55), rgba(180, 232, 226, 0));
+  background-size: 135%, 135%, 100%;
+}
+
+.papiit-theme-wrapper .pp-head .papiit-ico-proyectos.is-live {
+  background-image: url("/application/asset/vendor/papiit-anim/hero_icono_proyectos_activo.svg"), url("../../assets/vendor/papiit-anim/hero_icono_proyectos_activo.svg"), radial-gradient(closest-side, rgba(180, 232, 226, 0.55), rgba(180, 232, 226, 0));
+}
+
 .papiit-theme-wrapper .pp-title {
   font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif !important;
   font-weight: 700;
@@ -2476,6 +2552,87 @@ nav.sub-menu {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(1, 62, 76, 0.18);
   color: #ffffff !important;
+}
+
+/* --- Plataformas del podcast: rótulo «Escuchar en» + botones compactos ---
+   Sobrios en reposo (borde celeste, texto petróleo, solo el logo en el color
+   de su marca); al pasar el cursor se rellenan con el color de la marca.
+   Rejilla fija de 3 columnas: los botones miden igual en todas las tarjetas. */
+.papiit-theme-wrapper .pp-listen {
+  margin-top: 1.5rem;
+}
+
+.papiit-theme-wrapper .pp-listen-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  font-family: 'Antonio PAPIIT', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--tone-ink, var(--pp-petroleo));
+}
+
+.papiit-theme-wrapper .pp-listen-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--pp-borde);
+}
+
+.papiit-theme-wrapper .pp-listen-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.papiit-theme-wrapper .pp-island .pp-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid var(--pp-borde) !important;
+  border-radius: 0.35rem !important;
+  background-color: #ffffff;
+  color: var(--pp-petroleo) !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.papiit-theme-wrapper .pp-listen-btn .bi {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--brand);
+  transition: color 0.25s ease;
+}
+
+.papiit-theme-wrapper .pp-island .pp-listen-btn:hover,
+.papiit-theme-wrapper .pp-island .pp-listen-btn:focus {
+  border-color: var(--brand) !important;
+  background-color: var(--brand);
+  color: #ffffff !important;
+}
+
+.papiit-theme-wrapper .pp-listen-btn:hover .bi,
+.papiit-theme-wrapper .pp-listen-btn:focus .bi {
+  color: #ffffff;
+}
+
+.papiit-theme-wrapper .pp-brand-spotify {
+  --brand: #168D40;
+  /* verde Spotify oscurecido: el texto blanco del hover mantiene contraste AA */
+}
+
+.papiit-theme-wrapper .pp-brand-apple {
+  --brand: #872EC4;
+}
+
+.papiit-theme-wrapper .pp-brand-youtube {
+  --brand: #D32F2F;
 }
 
 /* --- Directorio (Participantes y Responsables) --- */
