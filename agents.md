@@ -1,18 +1,19 @@
-# CONTEXTO DE DESARROLLO FRONTEND · SITIOS IIBI/CISAN EN OMEKA S
+# CONTEXTO DE DESARROLLO FRONTEND · SITIO PAPIIT EN OMEKA S
 **Propósito:** base de conocimiento para que cualquier asistente de IA continúe el frontend de este repositorio sin perder coherencia visual, técnica ni de procedimiento. **Léelo completo antes de tocar nada.**
-**Última revisión:** 4 de diciembre de 2026.
+**Última revisión:** 11 de diciembre de 2026.
 
 ---
 
-## 1. Proyecto y sitios
+## 1. Proyecto y sitio
 * **Proyecto:** PAPIIT IG300724 «Comunidades digitales emergentes de creación de conocimiento» (UNAM · IIBI · CISAN).
-* **CMS:** Omeka S v4.2.0 con el tema **Lively**. El CSS de cada sitio se pega en el módulo **CSS Editor** (`/s/<sitio>/css-editor`), que se carga después del tema; el HTML se pega en bloques HTML de cada página.
+* **CMS:** Omeka S v4.2.0 con el tema **Lively**. El CSS del sitio se pega en el módulo **CSS Editor** (`/s/<sitio>/css-editor`), que se carga después del tema; el HTML se pega en bloques HTML de cada página.
 * **Dominio:** `https://mediateca.iibi.cisan.unam.mx`. **Usar siempre este dominio** en enlaces absolutos; la IP `132.248.159.9` es solo para SSH.
 
 | Sitio | Ruta | Código | Páginas |
 | :--- | :--- | :--- | :--- |
 | PAPIIT | `/s/papiit/` | `src/PAPIIT/` | Home `papiit.html`; `coleccionesPAPIIT/`: `publicaciones`, `productosDeDifusionYDivulgacion` (página `ProductosDeDifusionYDivulgacion`), `responsables`, `participantes`; **en prueba:** `coleccionesPAPIIT/test/proyectos-anteriores.html` (página prevista `proyectos-anteriores`) |
-| Museo y Archivo de San Juan Tamazola | `/s/museo-Tamazola/` | `src/MuseoTamazola/` | Home `museoTamazola.html` (página **`inicio`**; `museo-tamazola` da 404); `coleccionesTamazola/`: `ArchivoBienesComunales` (página `archivo-bienes-comunales`), `museoDigitalComunitario` |
+
+* **Tamazola ya no se desarrolla aquí (11-dic-2026).** El sitio del Museo y Archivo de San Juan Tamazola se separa a **un repositorio propio** (sitio estático con Vite, GitHub Actions y un Droplet de DigitalOcean con Nginx). El procedimiento está en `prompt_separar_tamazola.md` (raíz del repo, **ignorado por git**). Hasta que el repo nuevo esté en producción siguen aquí, **solo como origen de la migración**, `src/MuseoTamazola/`, `assets/vendor/tamazola-ui/`, `assets/vendor/pdfjs/` (solo lo usa Tamazola), `docs/tamazola/`, `tools/generar_iconos_tamazola.py` y `tools/optimizar_pdfs_tamazola.sh`. **No modificarlos**; se borran en el último paso del prompt, cuando el usuario lo confirme. Su contexto técnico (rediseño «Tierra y grana», visor PDF, Spaces) está en la sección 6 de este archivo en el commit `6da3c39` y pasará al `agents.md` del repo nuevo.
 
 * **Contenido:** usar solo los textos y enlaces que ya están en las páginas o que da el usuario. **No inventar** textos de relleno, métricas ni secciones. (`docs/papiit/Omeka_colecciones.md`, la antigua fuente de textos, se borró en el commit `c897329`; se puede recuperar del historial de git si hace falta.)
 
@@ -24,25 +25,25 @@
 * **No redactar ni ofrecer correos** salvo que se pidan.
 * **Decisiones de diseño** (colores, jerarquías, qué mostrar, comportamiento de animaciones): **preguntar antes** con 2–3 opciones y una recomendación. Lo ya decidido no se vuelve a proponer (ver la sección 10).
 * **Verificar cada cambio visualmente** (capturas; ver la sección 9) antes de darlo por terminado, y contar los problemas encontrados con honestidad.
-* **Documentación por sesión:** cada sesión de trabajo termina con **su propio `.md` nuevo** en `docs/papiit/` o `docs/tamazola/` (nombre tipo `actualizacion_<tema>.md`). No se agregan secciones a documentos de sesiones anteriores, porque cada uno se entrega por separado. Al terminar, **actualizar este `agents.md`**.
+* **Documentación por sesión:** cada sesión de trabajo termina con **su propio `.md` nuevo** en `docs/papiit/` (nombre tipo `actualizacion_<tema>.md`). No se agregan secciones a documentos de sesiones anteriores, porque cada uno se entrega por separado. Al terminar, **actualizar este `agents.md`**.
 * **No mencionar a personas del equipo de diseño** en la documentación: solo se describe el trabajo del usuario y de la IA.
 * **Credenciales:** nunca pedir, escribir, mostrar ni guardar contraseñas, ni leer `~/.s3cfg`.
 
 ---
 
 ## 3. Reglas técnicas de Omeka S (obligatorias)
-* **Estructura del HTML:** sin `<html>`, `<head>` ni `<body>` en producción. Cada archivo de `src/` trae un bloque «BORRAR PARA PRODUCCIÓN» (doctype, head, body y el `<script>` de Bootstrap final) que se quita al pegar. Todo el contenido va dentro de `<div class="container-fluid px-0 papiit-theme-wrapper">` (o `tamazola-theme-wrapper`).
-* **Todo el CSS va prefijado con el wrapper** del sitio, para no afectar al tema ni a la administración. Lo único sin prefijo son los ajustes al propio tema (`nav.sub-menu`, `#content:has(...)`, `html:has(...)`).
+* **Estructura del HTML:** sin `<html>`, `<head>` ni `<body>` en producción. Cada archivo de `src/` trae un bloque «BORRAR PARA PRODUCCIÓN» (doctype, head, body y el `<script>` de Bootstrap final) que se quita al pegar. Todo el contenido va dentro de `<div class="container-fluid px-0 papiit-theme-wrapper">`.
+* **Todo el CSS va prefijado con el wrapper**, para no afectar al tema ni a la administración. Lo único sin prefijo son los ajustes al propio tema (`nav.sub-menu`, `#content:has(...)`, `html:has(...)`).
 * **HTML Purifier:**
   * Borra `<svg>`: los gráficos van como `background-image` desde `vendor/` o como data URI en el CSS.
   * Borra etiquetas vacías: los iconos llevan `&zwj;` dentro (no `&nbsp;`, que descentra en flex).
   * Borra `<header>`/`<footer>`: usar `<div>`.
   * Mutila los estilos en línea: **prohibido `style="..."`** para cualquier cosa recurrente; en el raro caso de usarlo, solo hex puros (sin `var()` ni `rgba()`), y nunca `object-fit` ni `overflow` (usar `rounded-circle object-fit-cover` de Bootstrap en `<img>`).
-  * Desarma bloques dentro de `<a>`: para tarjetas clicables usar `.stretched-link` en el enlace + `.position-relative` en la tarjeta. **No** usar `.stretched-link` en tarjetas con dos acciones (Original / Transcripción del Archivo).
+  * Desarma bloques dentro de `<a>`: para tarjetas clicables usar `.stretched-link` en el enlace + `.position-relative` en la tarjeta. **No** usar `.stretched-link` en tarjetas con dos acciones del mismo peso.
 * **Anclas `#id` no funcionan** con el enrutador de Omeka: no hacer menús internos ni botones a secciones de la misma página.
-* **Lively no carga el JavaScript de Bootstrap:** modales, cierres, etc. se hacen con Vanilla JS propio (ver el visor PDF). Los **`<script>` dentro de los bloques HTML sí se ejecutan** (el visor PDF y el script de rendimiento de PAPIIT lo usan). Preferir CSS para hover/foco/transiciones y reservar JS para lo que CSS no puede hacer.
-* **Bootstrap 5.3.8 y Bootstrap Icons 1.13** se cargan con `@import` al inicio de cada `style.css` desde `/application/asset/vendor/` (Lively no trae Bootstrap).
-* **Ancho completo en Lively** (`#content.container` limita a 1440 px + relleno): técnica *full-bleed* ya aplicada en ambos CSS: `html:has(wrapper), body:has(wrapper) { overflow-x: clip }`, wrapper con `width: 100vw` y `margin-left/right: calc(50% - 50vw)`, y `#content:has(wrapper) { padding-top: 1.5rem; padding-bottom: 0 }`. Usar `clip`, **no** `hidden` (rompe los `sticky` del tema).
+* **Lively no carga el JavaScript de Bootstrap:** modales, cierres, etc. se hacen con Vanilla JS propio. Los **`<script>` dentro de los bloques HTML sí se ejecutan** (el script de rendimiento lo usa). Preferir CSS para hover/foco/transiciones y reservar JS para lo que CSS no puede hacer.
+* **Bootstrap 5.3.8 y Bootstrap Icons 1.13** se cargan con `@import` al inicio de `style.css` desde `/application/asset/vendor/` (Lively no trae Bootstrap).
+* **Ancho completo en Lively** (`#content.container` limita a 1440 px + relleno): técnica *full-bleed* ya aplicada en el CSS: `html:has(wrapper), body:has(wrapper) { overflow-x: clip }`, wrapper con `width: 100vw` y `margin-left/right: calc(50% - 50vw)`, y `#content:has(wrapper) { padding-top: 1.5rem; padding-bottom: 0 }`. Usar `clip`, **no** `hidden` (rompe los `sticky` del tema).
 * **Rutas de recursos propios (patrón obligatorio):** cada `url()` declara dos capas, servidor y local; el navegador ignora la que no existe:
   ```css
   background-image: url("/application/asset/vendor/papiit-ui/icono_libro_dorado.svg"), url("../../assets/vendor/papiit-ui/icono_libro_dorado.svg");
@@ -58,31 +59,28 @@
 ```text
 IBII-Omeka-Frontend/
 ├── README.md · agents.md · .gitignore
-├── src/                              # Lo que se pega en Omeka (HTML de páginas + CSS de cada sitio)
-│   ├── PAPIIT/  (papiit.html, style.css, coleccionesPAPIIT/*.html)
-│   └── MuseoTamazola/  (museoTamazola.html, style.css, coleccionesTamazola/*.html + Archivo_LinksPDFs.csv)
+├── src/PAPIIT/                       # Lo que se pega en Omeka (papiit.html, style.css, coleccionesPAPIIT/*.html)
 ├── assets/
 │   ├── vendor/                       # ESPEJO EXACTO de /application/asset/vendor/ del servidor
-│   │   ├── bootstrap-5.3.8-dist/ · bootstrap-icons-1.13.1/ · pdfjs/
+│   │   ├── bootstrap-5.3.8-dist/ · bootstrap-icons-1.13.1/
 │   │   ├── papiit-hero/              # Iconos de diseño del Hero (activo/reposo), logos y fuentes TTF
 │   │   ├── papiit-anim/              # Iconos del Hero animados + fuentes WOFF2 de PAPIIT
 │   │   ├── papiit-ui/                # Iconos triángulo propios (islas y portadas): normal + _estatico
 │   │   ├── papiit-fotos/             # Fotos optimizadas de los 3 responsables
 │   │   ├── papiit-pdf/               # PDF propios servidos desde Omeka (libro «Mapas», Voices of Mexico 122)
-│   │   ├── papiit-difusion/ · papiit-publicaciones/   # SIN USO desde el rediseño de islas (respaldo)
-│   │   └── tamazola-ui/              # Iconos animados, emblema y fuentes de Tamazola
+│   │   └── papiit-difusion/ · papiit-publicaciones/   # SIN USO desde el rediseño de islas (respaldo)
 │   └── img/                          # Imágenes de referencia
 ├── design/                           # Insumos de diseño (no se publican tal cual)
 │   ├── papiit-2026/                  # PDF maestro (en .gitignore, >100 MB), SVG de Illustrator, fuentes
 │   ├── pdf-originales/               # Originales de los PDF de papiit-pdf/ (fuera de git)
 │   └── iconos-extras/                # Iconos de diseño de Difusión (origen de papiit-difusion/)
 ├── docs/
-│   ├── papiit/                       # Entregables por sesión (ver la sección 10)
-│   └── tamazola/                     # Visor PDF, optimización de PDF, limpieza de PDF en Omeka, informe CSV
+│   └── papiit/                       # Entregables por sesión (ver la sección 10)
 └── tools/                            # Ver la sección 8
 ```
 * **Nombres:** sin espacios ni acentos en carpetas nuevas (`camelCase` para páginas, `kebab-case` para recursos); los acentos se guardan distinto en macOS y Linux.
-* **Rutas locales:** desde `src/<Sitio>/x.html` → `../../assets/vendor/...`; desde `src/<Sitio>/colecciones<Sitio>/x.html` → `../../../assets/vendor/...`; desde `src/<Sitio>/style.css` → `../../assets/vendor/...`.
+* **Rutas locales:** desde `src/PAPIIT/x.html` → `../../assets/vendor/...`; desde `src/PAPIIT/coleccionesPAPIIT/x.html` → `../../../assets/vendor/...`; desde `src/PAPIIT/style.css` → `../../assets/vendor/...`.
+* Los archivos de Tamazola que aún quedan (ver la sección 1) no aparecen en este árbol porque están de salida.
 
 ---
 
@@ -137,7 +135,7 @@ IBII-Omeka-Frontend/
 * **Podcast (Difusión):** una tarjeta por episodio de «Culturas Contemporáneas · CISAN-eando América del Norte» (5 episodios a nov-2026), con resumen breve como el resto de tarjetas (el texto completo queda en Spotify). Sus plataformas van en el componente **`.pp-listen`** (rótulo «Escuchar en» + rejilla de 3 columnas con `a.btn.btn-sm.pp-listen-btn.pp-brand-{spotify|apple|youtube}`, nombre corto y nombre completo en `title`/`aria-label`): botones sobrios (borde celeste, texto petróleo, logo en color de marca) que se rellenan con `--brand` al pasar el cursor. Spotify lleva `.stretched-link`; los demás, `position-relative z-2`. Detalle en `docs/papiit/cambiosSolicitado.md` y `actualizacion_cambios_26nov.md`.
 * **Libros (Publicaciones):** tras los publicados, los no publicados por avance: *Cartografías… Estados del arte* (en prensa) → *Mapas hacia el conocimiento digital…* (en prensa; es la antigua bibliografía «Compilación comentada de textos», ya retirada de Difusión) → *Cartografías… Estudios de caso* (en dictamen). Todos con reloj dorado y cinta «En proceso».
 
-* **PDF propios (dic-2026):** cuando no hay enlace al Repositorio UNAM, el PDF se sirve desde `vendor/papiit-pdf/` (servidor de Omeka; **nunca en DigitalOcean, que es solo de Tamazola**). Si pesa mucho, se hace una copia web con los parámetros de `optimizar_pdfs_tamazola.sh` (150 ppi, JPEG 75, linealizada) y el original va a `design/pdf-originales/`. Botón `Leer PDF` (`btn-outline-danger` + `bi-file-earmark-pdf`) con URL absoluta del dominio.
+* **PDF propios (dic-2026):** cuando no hay enlace al Repositorio UNAM, el PDF se sirve desde `vendor/papiit-pdf/` (servidor de Omeka; **nunca en DigitalOcean, que es solo de Tamazola**). Si pesa mucho, se hace una copia web con `tools/optimizar_pdf_papiit.sh entrada.pdf assets/vendor/papiit-pdf/salida.pdf` (Ghostscript: 150 ppi, JPEG calidad 75, linealizada) y el original va a `design/pdf-originales/`. Botón `Leer PDF` (`btn-outline-danger` + `bi-file-earmark-pdf`) con URL absoluta del dominio.
 * **Publicaciones relacionadas** (sección 1.4 de `publicaciones.html`, 4-dic-2026): isla final con obras del proyecto antecedente IN303820, con el estilo de «Proyectos anteriores» (tono `.papiit-tone-proyectos` y el icono del globo en la cabecera, agrandado y con halo por `.pp-head .papiit-ico-proyectos`). La descripción del rubro es texto del equipo: no se cambia.
 
 ### 5.6 Rendimiento — REGLAS OBLIGATORIAS
@@ -163,24 +161,11 @@ Las páginas se trababan al desplazarse en PC modestas y en celular. Las causas 
 
 ---
 
-## 6. Tamazola (`src/MuseoTamazola/`)
-
-### 6.1 Rediseño «Tierra y grana» (prefijo `tz-`)
-* **Paleta:** barro `#3B2416` (base), grana `#9B1B30`, maíz `#D9A21B` (texto `#8A6410`), agave `#4F6F52`, papel `#F5EDE0`, tinta `#2B1B10`. Tonos `.tz-tone-{grana|maiz|agave}`: Archivo y Fundacionales grana, Consolidación Territorial maíz, Época Contemporánea agave; Museo agave, Memoria Oral grana, Música maíz, Tradiciones agave.
-* **Tipografías:** `'Cinzel TZ'` (títulos) y `'Source Sans TZ'` (texto), WOFF2 locales con licencia OFL. **Patrón:** greca escalonada en data URI.
-* **Iconos** (`tamazola-ui/`, `tools/generar_iconos_tamazola.py`): marco escalonado + motivo blanco animado: `archivo`, `museo`, `fundacionales`, `territorio`, `contemporanea`, `memoria-oral`, `musica`, `tradiciones` y `emblema_tamazola.svg`; cada uno con versión `_estatico`. Clase `span.tz-icon.tz-ico-<nombre>`; en portadas `.is-static` dentro de `.tz-anim-host` (se anima al pasar el cursor).
-* **Componentes:** Home `.tz-hero` (cabezal barro con emblema, cuerpo papel, `.tz-nav-card` con iconos grandes; **sin el GIF** antiguo, decisión del usuario) + hub `.tz-hub-card`; subpáginas `.tz-subhero` + `.tz-subnav` («Inicio» → `/page/inicio`); islas `.tz-section` con `.tz-section-head` y `.tz-count-chip`; tarjetas del Archivo `card-doc-*` con portada `.tz-doc-cover`; tarjetas del Museo `.tz-cover-h`; «Pendiente» es `span.tz-status-pending`.
-* **`style.css`:** índice A Base · B Archivo y visor · C Tema · D Rediseño `tz-` (1 Hero, 2 Hub, 3 Sub-hero, 4 Encabezado, 5 Tarjetas del Archivo, 6 Tarjetas del Museo, 7 Visor, 8 Movimiento, 9 Responsive).
-* **Rendimiento:** Tamazola **aún no tiene** las optimizaciones de PAPIIT (sección 5.6): su sub-hero flota sin parar (`tz-float`), los iconos de cabecera se animan siempre y `.tz-reveal` usa `animation-timeline: view()`. Si el usuario nota tirones, aplicar las mismas reglas.
-
-### 6.2 Archivo de Bienes Comunales y visor PDF
-* Tarjetas con **soporte dual** (Manuscrito original / Transcripción paleográfica): `.btn-doc-orig`, `.btn-doc-trans`, `.btn-doc-disabled`, insignias `.badge-doc-both` / `.badge-doc-single`. Sin `.stretched-link`.
-* **Visor:** modal propio en Vanilla JS que pinta el PDF en `<canvas>` con **PDF.js** (`/application/asset/vendor/pdfjs/`, respaldo local), sin botones de descarga ni impresión y con el menú contextual bloqueado. Configuración: `disableStream: true`, `disableAutoFetch: true`, `rangeChunkSize: 262144`, precarga de la página siguiente y lienzo limitado a densidad 2×.
-* **PDF en DigitalOcean Spaces** (bucket `omeka-tamazola-media`, `sfo3`, CORS GET/HEAD `*`, rangos HTTP):
-  * `original/` = escaneos maestros a 300 ppi que usa Omeka. **No se modifican ni se borran.**
-  * `web/` = copias con el **mismo nombre** a 150 ppi, JPEG 75, imágenes deduplicadas y **linealizadas** (`tools/optimizar_pdfs_tamazola.sh`): 82 PDF, 1 525 → 255 MB.
-  * El visor usa siempre `web/` (`normalizePdfUrl()`) con **respaldo automático a `original/`** si la copia falla (Spaces responde **403** cuando un archivo no existe). El CSV `Archivo_LinksPDFs.csv` sigue apuntando a `original/`. Un PDF nuevo se sube a `original/` y se pasa por el script antes de enlazarlo.
-  * Documentación: `docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md`, `optimizaciones_visor_pdf.md`, `documentacion_limpieza_y_borrado_de_archivos_pdf_en_omeka.md` e `informe_optimizacion_pdfs.csv`.
+## 6. Tamazola (fuera de este repositorio)
+Tamazola se separa a su propio repositorio (ver la sección 1 y `prompt_separar_tamazola.md`). Lo único que sigue afectando a este repo:
+* **DigitalOcean es solo de Tamazola:** nada de PAPIIT se sube a DigitalOcean (ni Spaces ni el Droplet).
+* No editar los archivos de Tamazola que quedan aquí: cualquier cambio se hace en el repo nuevo.
+* Su documentación técnica histórica está en el commit `6da3c39` (sección 6 de este archivo y `docs/tamazola/`).
 
 ---
 
@@ -191,9 +176,8 @@ Las páginas se trababan al desplazarse en PC modestas y en celular. Las causas 
   2. **El usuario** ejecuta el paso con `sudo`: `ssh -t omekaadmin@132.248.159.9 'V=/var/www/omeka/application/asset/vendor; sudo cp -r ~/<carpeta> $V/ && sudo chown -R www-data:www-data $V/<carpeta>'` (para reemplazar, antes `sudo rm -rf $V/<carpeta>`).
   3. **La IA** comprueba con `curl` que respondan HTTP 200 en `https://mediateca.iibi.cisan.unam.mx/application/asset/vendor/<carpeta>/...` y borra la carpeta temporal.
 * **Regla:** no modificar ni borrar archivos existentes de Omeka sin confirmación del usuario.
-* **Instalado (24-nov-2026):** `papiit-hero` (16), `papiit-anim` (32), `papiit-ui` (42, sin los 2 del diploma), `papiit-fotos` (3), `tamazola-ui` (23), `pdfjs`, y los ya sin uso `papiit-difusion` (15) y `papiit-publicaciones` (5).
-* **Spaces:** la IA puede escribir con `s3cmd`, **solo en `web/`**.
-* **HTML y CSS** no se suben por SSH: el usuario los pega en Omeka (CSS Editor y bloques HTML), quitando el bloque «BORRAR PARA PRODUCCIÓN». El `<script>` de rendimiento de PAPIIT va **dentro** del contenido y sí se pega.
+* **Instalado (24-nov-2026):** `papiit-hero` (16), `papiit-anim` (32), `papiit-ui` (42, sin los 2 del diploma), `papiit-fotos` (3) y los ya sin uso `papiit-difusion` (15) y `papiit-publicaciones` (5). En el mismo `vendor/` están `tamazola-ui` (23) y `pdfjs`, que usa el sitio de Tamazola en Omeka: **no tocarlos**; se decidirá con el usuario cuando Tamazola deje Omeka.
+* **HTML y CSS** no se suben por SSH: el usuario los pega en Omeka (CSS Editor y bloques HTML), quitando el bloque «BORRAR PARA PRODUCCIÓN». El `<script>` de rendimiento va **dentro** del contenido y sí se pega.
 
 ---
 
@@ -203,9 +187,8 @@ Las páginas se trababan al desplazarse en PC modestas y en celular. Las causas 
 | `generar_iconos_papiit.py` | Iconos triángulo de islas y portadas → `assets/vendor/papiit-ui/` |
 | `generar_iconos_animados_papiit.py` | Versiones animadas de los iconos de diseño del Hero → `papiit-anim/` (`--solo proyectos`: solo el icono de «Proyectos anteriores») |
 | `generar_icono_proyectos_papiit.py` | Icono de «Proyectos anteriores» (activo y reposo) → `papiit-hero/`; `--bocetos DIR` escribe las variantes A y B |
-| `generar_iconos_tamazola.py` | Iconos y emblema de Tamazola → `tamazola-ui/` |
-| `optimizar_pdfs_tamazola.sh` | Copias web de los PDF (`original/` → `web/`), reanudable, con informe CSV |
-| `limpieza_css/cssclean.py`, `dedupe.py`, `fmt.py` | Quitar reglas sin uso, declaraciones sobrescritas y formatear los `style.css`. Solo evalúan lo que va dentro del wrapper. Si el JS crea clases nuevas, añadirlas a `JS_CLASSES`. Verificar siempre con capturas antes/después |
+| `optimizar_pdf_papiit.sh` | Copia web de un PDF propio (150 ppi, JPEG 75, linealizada), solo en local → `papiit-pdf/` |
+| `limpieza_css/cssclean.py`, `dedupe.py`, `fmt.py` | Quitar reglas sin uso, declaraciones sobrescritas y formatear `style.css` (aún reconoce también el wrapper de Tamazola en `WRAPPERS`; se quita en la limpieza final). Solo evalúan lo que va dentro del wrapper. Si el JS crea clases nuevas, añadirlas a `JS_CLASSES`. Verificar siempre con capturas antes/después |
 | `legacy/` | Scripts de un solo uso ya aplicados |
 
 Los SVG generados **no se editan a mano**: se cambia el generador y se regenera.
@@ -214,26 +197,26 @@ Los SVG generados **no se editan a mano**: se cambia el generador y se regenera.
 
 ## 9. Verificación y pruebas locales
 * **Capturas:** Firefox headless con perfil temporal (`firefox --headless --no-remote --profile <dir> --window-size=1600,2400 --screenshot salida.png file://...`). Con `file://`, reescribir las rutas relativas a absolutas en una copia de la página (en el scratchpad). También sirve `python3 -m http.server` desde la raíz.
-* **Animaciones en capturas:** la captura se toma al cargar, cuando las entradas (`.papiit-enter`, `.tz-enter`) todavía están en opacidad 0: añadir en la copia `<style>*{animation:none!important;transition:none!important}</style>`.
+* **Animaciones en capturas:** la captura se toma al cargar, cuando las entradas (`.papiit-enter`) todavía están en opacidad 0: añadir en la copia `<style>*{animation:none!important;transition:none!important}</style>`.
 * **Interacción real:** Firefox con `--marionette` y un cliente Python mínimo. El puntero simulado **no genera `:hover`**: probar con `:focus-within` (enfocar el enlace de la tarjeta). `html` tiene `scroll-behavior: smooth`: desplazarse con `behavior: 'instant'` o los saltos se interrumpen.
 * **Comparación:** `magick compare -metric AE` (los iconos animados dan unos pocos cientos de píxeles de ruido entre capturas idénticas).
 * **Cuidado con scripts que reescriben archivos:** proteger con `if __name__ == "__main__"` y comprobar el balance de `<div>` (contando también los `<div` partidos en dos líneas) después de cualquier transformación del HTML.
 
 ---
 
-## 10. Estado y decisiones vigentes (1-dic-2026)
-**Decisiones del usuario que no se vuelven a proponer:** banner de Lively visible; Hero e iconos de diseño de PAPIIT intactos; Ponencias en rojo YouTube; Responsables sin icono de isla; sin GIF en el Home de Tamazola; iconos «al aparecer y al tocar»; nombres del directorio sin grado; Posdoctorantes en naranja `#EA5B0C`; «Mercado-Celis» solo en Responsables y Participantes; foto sustituida con nombre nuevo; botones del podcast «Escuchar en»; sección «Proyectos anteriores» en verde azulado con icono de globo + iconos culturales (variante A), 5.ª tarjeta del Hero en 5 columnas iguales y tarjeta del hub a ancho completo (estas dos aún sin aplicar).
+## 10. Estado y decisiones vigentes (11-dic-2026)
+**Decisiones del usuario que no se vuelven a proponer:** banner de Lively visible; Hero e iconos de diseño de PAPIIT intactos; Ponencias en rojo YouTube; Responsables sin icono de isla; iconos «al aparecer y al tocar»; nombres del directorio sin grado; Posdoctorantes en naranja `#EA5B0C`; «Mercado-Celis» solo en Responsables y Participantes; foto sustituida con nombre nuevo; botones del podcast «Escuchar en»; sección «Proyectos anteriores» en verde azulado con icono de globo + iconos culturales (variante A), 5.ª tarjeta del Hero en 5 columnas iguales y tarjeta del hub a ancho completo (estas dos aún sin aplicar).
 
-**Documentos de sesión** (todos cerrados): `docs/papiit/actualizacion Iconos.md`, `docs/papiit/actualizacion_responsables_participantes.md`, `docs/tamazola/Rediseño_y_optimizacion_pdfs_tamazola.md`, `docs/papiit/cambiosSolicitado.md` (solicitud de cambios del equipo con lo pedido y lo hecho, 25-nov-2026), `docs/papiit/actualizacion_cambios_26nov.md` (solicitud `cambiosSolicitados_26Nov.md`: Mercado-Celis, Apple Podcasts, Tsanda Nieto a posgrado, foto nueva, libros y bibliografía), `docs/papiit/plan_seccion_proyectos_anteriores.md` (plan por fases de la sección nueva) y `docs/papiit/actualizacion_proyectos_anteriores.md` (icono y página de prueba, 1-dic-2026), `docs/papiit/actualizacion_publicaciones_relacionadas.md` (libro «Mapas» publicado, rubro «Publicaciones relacionadas» y PDF propios, 4-dic-2026).
+**Documentos de sesión** (todos cerrados): `docs/papiit/actualizacion Iconos.md`, `docs/papiit/actualizacion_responsables_participantes.md`, `docs/papiit/cambiosSolicitado.md` (solicitud de cambios del equipo con lo pedido y lo hecho, 25-nov-2026), `docs/papiit/actualizacion_cambios_26nov.md` (solicitud `cambiosSolicitados_26Nov.md`: Mercado-Celis, Apple Podcasts, Tsanda Nieto a posgrado, foto nueva, libros y bibliografía), `docs/papiit/plan_seccion_proyectos_anteriores.md` (plan por fases de la sección nueva) y `docs/papiit/actualizacion_proyectos_anteriores.md` (icono y página de prueba, 1-dic-2026), `docs/papiit/actualizacion_publicaciones_relacionadas.md` (libro «Mapas» publicado, rubro «Publicaciones relacionadas» y PDF propios, 4-dic-2026), `docs/papiit/actualizacion_separacion_tamazola.md` (README y agents.md solo de PAPIIT y prompt de separación, 11-dic-2026).
 
 **Pendiente:**
+* **Separar Tamazola:** ejecutar `prompt_separar_tamazola.md` (repo nuevo con `git filter-repo`, Vite, GitHub Actions, Droplet). Al final, y solo con confirmación del usuario, borrar de aquí los archivos de Tamazola (lista en la fase 7 del prompt), sacar del índice `tools/limpieza_css/__pycache__/`.
 * **Proyectos anteriores:** aprobar la página de prueba; recibir el contenido del IN303820; después aplicar las fases 4 a 7 del plan (Hero en 5 columnas, hub, mini navegación de las 4 subpáginas, mover la página fuera de `test/`, crear la página en Omeka y subir los 4 SVG nuevos al servidor). **No tocar las demás páginas hasta que el usuario lo pida.**
 * Instalar en el servidor `papiit-fotos/responsable_graciela_martinez_zalce_2026.jpg` (la IA no pudo subirla en la sesión del 26-nov: permiso de SSH denegado) y luego pegar en Omeka `responsables.html`, `participantes.html`, `publicaciones.html` y `productosDeDifusionYDivulgacion.html`.
 * Instalar en el servidor los 2 iconos nuevos del diploma (`icono_diploma_codigo*.svg`): ya están en `~/papiit-ui/` (44 archivos, SHA-256 verificado); reemplazar `vendor/papiit-ui` con el comando de la sección 7.
-* Borrar las carpetas temporales del servidor `~/papiit-anim`, `~/papiit-hero-reposo`, `~/papiit-ui` y `~/tamazola-ui` (tras comprobar con `curl`).
+* Borrar las carpetas temporales del servidor `~/papiit-anim`, `~/papiit-hero-reposo`, `~/papiit-ui` y `~/tamazola-ui` (tras comprobar con `curl`; la última es una copia temporal, no la instalada en `vendor/`).
 * Pegar en Omeka el `style.css` de PAPIIT (incluye Posdoctorantes y el botón de Apple Podcasts), `participantes.html` (grados, Posdoctorantes, Salvador, Oscar, Mercado primero), `responsables.html` (cargos) y `productosDeDifusionYDivulgacion.html` (5 episodios de podcast).
 * **Subir al servidor** (no se pudo el 4-dic: el servidor no respondía): `papiit-pdf/` y los 4 SVG de `proyectos` (`papiit-hero/icono_proyectos_*`, `papiit-anim/hero_icono_proyectos_*`); luego pegar `style.css` y `publicaciones.html` (libro «Mapas» publicado, isla «Publicaciones relacionadas»). Detalle en `docs/papiit/actualizacion_publicaciones_relacionadas.md`.
 * Pregunta abierta al usuario: en `responsables.html` la isla se titula «Investigadores» aunque las insignias ya dicen «Responsable / Responsable asociada»; decidir si se cambia a «Responsables del proyecto».
 * Escribir el `.md` de sesión del rediseño de islas, iconos y rendimiento de PAPIIT (23-24 nov) si el usuario lo quiere como entregable.
-* Opcional: aplicar a Tamazola las reglas de rendimiento de la sección 5.6.
 * Opcional: decidir si se borran del repositorio y del servidor `papiit-difusion/` y `papiit-publicaciones/`, que ya no se usan.
