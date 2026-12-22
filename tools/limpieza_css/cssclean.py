@@ -4,7 +4,9 @@ Uso: python3 cssclean.py <css> <out_css|-> <html...>
 import re, sys
 from pathlib import Path
 
-JS_CLASSES = {'show', 'modal-open', 'modal-backdrop', 'fade', 'd-none', 'btn-dark', 'text-white-50', 'disabled',
+# Clases que añade el JavaScript (no aparecen en el HTML). Las tres primeras las pone
+# el script de rendimiento de cada página: sin ellas se borrarían sus reglas.
+JS_CLASSES = {'is-live', 'is-visible', 'papiit-js', 'show', 'modal-open', 'modal-backdrop', 'fade', 'd-none', 'btn-dark', 'text-white-50', 'disabled',
               'btn-info', 'text-dark', 'btn-light', 'btn-warning', 'btn-version-toggle', 'text-white', 'shadow-sm', 'btn'}
 
 
@@ -114,7 +116,7 @@ def required_classes(sel):
     return set(re.findall(r'\.([A-Za-z_][\w-]*)', s)), groups
 
 
-WRAPPERS = ('papiit-theme-wrapper', 'tamazola-theme-wrapper')
+WRAPPERS = ('papiit-theme-wrapper',)
 
 
 def selector_alive(sel, used):

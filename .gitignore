@@ -28,5 +28,7 @@ yarn-error.log*
 # Insumos de diseño muy pesados (GitHub rechaza archivos > 100 MB)
 design/**/*.pdf
 
-# Prompt de trabajo para separar Tamazola en su propio repositorio (no se versiona)
-prompt_separar_tamazola.md
+
+# Caché de Python
+__pycache__/
+*.pyc

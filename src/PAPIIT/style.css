@@ -8,13 +8,16 @@
      1. Base: imports, variables, ajuste de ancho para Lively y tipografía
      2. Islas y tarjetas horizontales (estructura base)
      3. Ajustes al tema (submenú de Omeka)
-     4. Hero interactivo del Home ................ componente H (agents.md)
-     5. Hero de subpáginas e iconos de sección ... componentes I y J
-     6. Tonos de Difusión y Publicaciones ........ componentes K y L
-     7. Directorio de Participantes/Responsables . componentes M y N
-     8. Iconos animados y movimiento ............. componente P
-     9. Rediseño de islas (prefijo pp-) .......... componente Q
-    10. Fondo de marca y cabecera petróleo ....... componente Q
+     4. Hero interactivo del Home
+     5. Hero de subpáginas e iconos de sección
+     6. Tonos de Difusión y Publicaciones
+     7. Directorio de Participantes/Responsables
+     8. Iconos animados y movimiento
+     9. Rediseño de islas (prefijo pp-)
+    10. Fondo de marca y cabecera petróleo
+
+   Documentación: docs/componentes.md (qué hay en cada sección) y
+   docs/diseno.md (paleta, tonos, tipografías e iconos).
 
    Convenciones:
      - Recursos propios con dos rutas: /application/asset/vendor/... (servidor)
@@ -1967,7 +1970,7 @@ nav.sub-menu {
 /* ==========================================================================
    9. REDISEÑO DE ISLAS (prefijo pp-)
    --------------------------------------------------------------------------
-   Mismo nivel que el rediseño de Tamazola, con identidad PAPIIT:
+   Sistema de islas con identidad PAPIIT:
    petróleo + celeste + colores por sección, patrón de hexágonos del Hero,
    corte diagonal de las pestañas y tipografías Antonio / Roboto.
    - Los HERO (Home y sub-héroes) y sus iconos de diseño NO se tocan.
@@ -2719,7 +2722,7 @@ nav.sub-menu {
    10. FONDO DE MARCA Y CABECERA PETRÓLEO DE LAS ISLAS
    --------------------------------------------------------------------------
    - Fondo celeste de marca (#E4F0F2) con el patrón de hexágonos tenue en toda
-     la página (equivale al «papel» de Tamazola).
+     la página.
    - Cada isla abre con una banda petróleo con hexágonos (como el cabezal del
      Hero) que contiene el icono triángulo y el título en blanco; debajo, la
      franja de 4 colores y el cuerpo blanco con las tarjetas.

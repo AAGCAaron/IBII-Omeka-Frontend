@@ -4,8 +4,6 @@ Genera versiones ANIMADAS de los iconos de diseño de PAPIIT, sin redibujarlos.
 
 Lee los SVG originales (que se conservan como versión estática) de
   assets/vendor/papiit-hero/        iconos de sección (activo y reposo)
-  assets/vendor/papiit-difusion/    cajas y portadas de Difusión
-  assets/vendor/papiit-publicaciones/ cajas y portadas de Publicaciones
 y escribe en assets/vendor/papiit-anim/ copias con la animación DENTRO del SVG
 (<style> con @keyframes): funciona como background-image, sin JavaScript, y
 respeta prefers-reduced-motion.
@@ -14,8 +12,6 @@ Iconos del Hero: se envuelven grupos concretos del arte de Illustrator
 (libro, globo, nodos, engrane, personas en órbita). Para girar alrededor de un
 centro común se añade al envoltorio un círculo invisible centrado: con
 transform-box: fill-box el centro de giro es el de ese círculo.
-Iconos simples (Difusión/Publicaciones): se envuelve todo el dibujo con un
-movimiento propio de cada icono (girar, latir, balancearse...).
 
 Uso: python3 tools/generar_iconos_animados_papiit.py [--solo proyectos]
 """
@@ -186,43 +182,6 @@ def animar_hero(nombre):
     return with_style(t)
 
 
-# ------------------------------------------------------- iconos simples
-SIMPLE = {
-    # Difusión
-    ("papiit-difusion", "seccion_sitios_web"): "pa-globe",
-    ("papiit-difusion", "seccion_ponencias"): "pa-beat",
-    ("papiit-difusion", "seccion_presentaciones"): "pa-swing",
-    ("papiit-difusion", "seccion_podcast"): "pa-bob",
-    ("papiit-difusion", "seccion_glosarios"): "pa-tilt",
-    ("papiit-difusion", "seccion_bibliografias"): "pa-tilt",
-    ("papiit-difusion", "tarjeta_sitio_web"): "pa-globe",
-    ("papiit-difusion", "tarjeta_medium"): "pa-pulse",
-    ("papiit-difusion", "tarjeta_video"): "pa-beat",
-    ("papiit-difusion", "tarjeta_presentacion"): "pa-swing",
-    ("papiit-difusion", "tarjeta_spotify"): "pa-beat",
-    ("papiit-difusion", "tarjeta_youtube"): "pa-beat",
-    ("papiit-difusion", "tarjeta_glosario"): "pa-tilt",
-    ("papiit-difusion", "tarjeta_zotero"): "pa-bounce",
-    ("papiit-difusion", "tarjeta_en_prensa"): "pa-flip",
-    # Publicaciones
-    ("papiit-publicaciones", "seccion_libros"): "pa-tilt",
-    ("papiit-publicaciones", "seccion_capitulos"): "pa-tilt",
-    ("papiit-publicaciones", "tarjeta_libro"): "pa-tilt",
-    ("papiit-publicaciones", "tarjeta_libro_dictamen"): "pa-flip",
-    ("papiit-publicaciones", "tarjeta_capitulo"): "pa-tilt",
-}
-
-
-def animar_simple(carpeta, nombre, clase):
-    t = (ROOT / carpeta / f"{nombre}.svg").read_text(encoding="utf-8")
-    ini = t.index('>', t.index('<svg')) + 1
-    if '</style>' in t:
-        ini = t.index('</style>') + 8
-    fin = t.rindex('</svg>')
-    t = t[:ini] + f'<g class="pa {clase}">' + t[ini:fin] + '</g>' + t[fin:]
-    return with_style(t)
-
-
 # ------------------------------------------- icono «Proyectos anteriores»
 # Lo dibuja tools/generar_icono_proyectos_papiit.py con id en las piezas:
 #   #pp-red (líneas de red), #pp-nodos (círculos de los 3 países), #pp-cult-1..4.
@@ -269,8 +228,6 @@ def animar_proyectos(nombre):
 
 PROYECTOS = ["icono_proyectos_activo", "icono_proyectos_reposo"]
 
-PREFIJO = {"papiit-hero": "hero", "papiit-difusion": "dif", "papiit-publicaciones": "pub"}
-
 if __name__ == "__main__":
     import sys
     OUT.mkdir(parents=True, exist_ok=True)
@@ -282,6 +239,4 @@ if __name__ == "__main__":
         sys.exit(0)
     for nombre in HERO:
         (OUT / f"hero_{nombre}.svg").write_text(animar_hero(nombre), encoding="utf-8")
-    for (carpeta, nombre), clase in SIMPLE.items():
-        (OUT / f"{PREFIJO[carpeta]}_{nombre}.svg").write_text(animar_simple(carpeta, nombre, clase), encoding="utf-8")
     print("Iconos animados generados en", OUT)

@@ -1,0 +1,24 @@
+# <tipo>(<ámbito>): <descripción en imperativo, minúsculas, sin punto final>
+#
+# Cuerpo opcional: qué cambia y POR QUÉ (no cómo). Líneas de ~72 caracteres.
+#
+# ── Tipos ────────────────────────────────────────────────────────────
+#  feat      funcionalidad o contenido nuevo visible en el sitio
+#  fix       corrección de un error
+#  style     solo aspecto visual / CSS sin cambiar comportamiento
+#  refactor  reorganizar código o archivos sin cambiar lo que se ve
+#  perf      mejora de rendimiento
+#  docs      documentación (README, CHANGELOG, agents.md, docs/)
+#  chore     mantenimiento (herramientas, servidor, limpieza)
+#  revert    deshace un commit anterior
+#
+# ── Ámbitos ──────────────────────────────────────────────────────────
+#  inicio · publicaciones · difusion · responsables · participantes
+#  proyectos · hero · estilos · iconos · fuentes · fotos · pdf
+#  rendimiento · tools · servidor · docs · repo
+#
+# ── Ejemplos ─────────────────────────────────────────────────────────
+#  feat(publicaciones): añadir la isla «Publicaciones relacionadas»
+#  fix(estilos): recuperar el foco de las tarjetas del hub
+#  perf(iconos): animar solo al aparecer y al tocar
+#  docs(despliegue): actualizar el inventario del servidor
